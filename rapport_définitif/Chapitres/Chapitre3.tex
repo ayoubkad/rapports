@@ -1,0 +1,409 @@
+\chapter{Conception du système}
+
+\section{Introduction}
+\label{sec:intro3}
+Après avoir analysé les besoins fonctionnels et non fonctionnels de la plateforme dans le chapitre précédent, cette partie est consacrée à la conception de la solution proposée.
+
+L’objectif de cette étape est de définir la structure générale du système ainsi que les différents composants nécessaires à son fonctionnement. Nous présentons dans ce chapitre l’architecture globale de l’application, l’organisation du frontend et du backend, la conception de la base de données ainsi que les principaux diagrammes utilisés pour représenter le fonctionnement du système.
+
+Les choix de conception présentés dans ce chapitre constituent la base de la phase de réalisation décrite dans le chapitre suivant.
+\section{Technologies et outils utilisés}
+\begin{table}[H]
+    \centering
+    \caption{Technologies utilisées dans le projet}
+    \label{tab:technologies}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|X|}
+        \hline
+        \textbf{Composant} & \textbf{Technologie} & \textbf{Rôle} \\
+        \hline
+        Frontend & React & Développement de l’interface utilisateur \\
+        \hline
+        Outil de développement & Vite & Lancement du serveur de développement et génération du build \\
+        \hline
+        Communication API & Axios & Envoi des requêtes HTTP vers le backend \\
+        \hline
+        Backend & Spring Boot & Développement du serveur et de la logique métier \\
+        \hline
+        Langage backend & Java & Implémentation du backend \\
+        \hline
+        Base de données & PostgreSQL & Stockage des données \\
+        \hline
+        Hébergement BDD & Supabase & Hébergement et gestion de la base PostgreSQL \\
+        \hline
+        Authentification & JWT / Spring Sec. & Authentification et sécurisation des accès \\
+        \hline
+        Gestion des dépendances & Maven & Gestion et construction du projet Java \\
+        \hline
+        Gestion de versions & Git / GitHub & Gestion du code source et travail en équipe \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\section{Architecture générale du système}
+\label{sec:arch}
+La plateforme Helpdesk repose sur une architecture séparant les différentes parties de l’application afin de faciliter son développement, sa maintenance et son évolution.
+
+L’application est composée principalement de trois couches : le frontend, le backend et la base de données.
+
+Le \textbf{frontend}, développé avec React et Vite, constitue l’interface avec laquelle les utilisateurs interagissent. Il permet d’afficher les différentes pages de l’application et de transmettre les actions des utilisateurs au backend.
+
+Le \textbf{backend}, développé avec Java et Spring Boot, assure la logique métier de l’application. Il reçoit les requêtes provenant du frontend, effectue les traitements nécessaires, applique les règles de sécurité et communique avec la base de données.
+
+La communication entre le frontend et le backend est réalisée à travers une \textbf{API REST} utilisant le protocole HTTP.
+
+Enfin, les données de l’application sont stockées dans une base de données \textbf{ PostgreSQL hébergée sur Supabase}.
+
+Cette séparation permet d’avoir une architecture modulaire dans laquelle chaque partie possède un rôle clairement défini.
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.2cm,
+      box/.style={
+          draw,
+          rectangle,
+          minimum width=5.5cm,
+          align=center,
+          inner sep=8pt,
+          font=\sffamily
+      },
+      arrow/.style={
+          -{Stealth[scale=1.2]},
+          thick
+      }
+  ]
+
+    % Noeuds
+    \node (user) [box] {
+        \textbf{Utilisateur}\\[2pt]
+        Navigateur Web
+    };
+
+    \node (front) [box, below=of user] {
+        \textbf{Frontend}\\[2pt]
+        React + Vite
+    };
+
+    \node (back) [box, below=of front] {
+        \textbf{Backend}\\[2pt]
+        Spring Boot\\[6pt]
+        \small Controller\\[2pt]
+        \small Service\\[2pt]
+        \small Repository
+    };
+
+    \node (db) [box, below=of back] {
+        \textbf{Supabase}\\[2pt]
+        PostgreSQL
+    };
+
+    % Flèches
+    \draw [arrow] (user) -- node[right, font=\sffamily\small] {HTTP / REST} (front);
+    \draw [arrow] (front) -- node[right, font=\sffamily\small] {API REST} (back);
+    \draw [arrow] (back) -- (db);
+
+  \end{tikzpicture}
+  \caption{Architecture générale de la plateforme Helpdesk}
+  \label{fig:architecture}
+\end{figure}
+\section{Architecture du Backend}
+\label{sec:archback}
+Le backend de la plateforme a été développé avec \textbf{Java et Spring Boot}. Il est organisé selon une architecture permettant de séparer les responsabilités entre les différentes couches de l’application
+\subsection{Couche Controller}
+\label{subsec:controller}
+Les contrôleurs constituent le point d’entrée des requêtes HTTP provenant du frontend. Ils exposent les différentes routes de l’API REST et transmettent les requêtes aux services correspondants.
+\subsection{Couche Service}
+\label{subsec:service}
+La couche Service contient la logique métier de l’application. Elle assure le traitement des données et applique les différentes règles nécessaires avant d’effectuer les opérations demandées.
+\subsection{Couche Repository}
+\label{subsec:repo}
+La couche Repository permet d’assurer l’accès aux données stockées dans la base de données. Elle fournit les opérations nécessaires pour récupérer, ajouter, modifier ou supprimer les informations.
+\subsection{Couche Entity}
+\label{subsec:entity}
+Les entités représentent les principales données manipulées par l’application et correspondent aux éléments persistants de la base de données, tels que les utilisateurs, les tickets, les catégories et les commentaires.
+\subsection{DTO}
+\label{subsec:DTO}
+Les Data Transfer Objects (DTO) sont utilisés pour transférer les données entre les différentes couches de l’application et notamment entre le backend et le frontend. Ils permettent de contrôler les informations échangées par l’API.
+\subsection{Sécurité}
+\label{subsec:Sécurité}
+La sécurité du backend repose notamment sur Spring Security et l’utilisation de JSON Web Tokens (JWT). Le mécanisme d’authentification permet d’identifier les utilisateurs et de contrôler l’accès aux ressources selon leurs rôles.
+\section{Architecture du Frontend}
+\label{sec:archfront}
+Le frontend de la plateforme a été développé avec \textbf{React} et \textbf{Vite}. Il constitue la partie visible de l’application et permet aux utilisateurs d’interagir avec les différentes fonctionnalités du système.
+
+L’interface est organisée sous forme de composants réutilisables afin de faciliter la maintenance et d’éviter la duplication du code.
+
+Les principales parties du frontend comprennent :
+\begin{itemize}
+    \item les pages d’authentification ;
+    \item les tableaux de bord ;
+    \item les composants de gestion des tickets ;
+    \item les interfaces de consultation des détails d’un ticket ;
+    \item les composants de commentaires ;
+    \item les composants de gestion des pièces jointes ;
+    \item les composants de navigation ;
+    \item les formulaires de création et de modification.
+    
+\end{itemize}
+La navigation entre les différentes pages est assurée par le système de routage de l’application. Les communications avec le backend sont réalisées à l’aide de requêtes HTTP vers l’API REST, notamment à travers la bibliothèque Axios.
+
+La gestion de l’authentification permet également de conserver les informations nécessaires à l’identification de l’utilisateur et de contrôler l’accès aux différentes fonctionnalités selon son rôle.
+\section{Conception de la base de données}
+\label{sec:conception}
+La base de données constitue un élément essentiel de la plateforme puisqu’elle permet de stocker et de gérer l’ensemble des informations nécessaires au fonctionnement du système.
+
+Nous avons utilisé \textbf{ PostgreSQL}, accessible à travers la plateforme \textbf{Supabase}. La conception de la base de données a été réalisée de manière à représenter les principales relations entre les différents éléments de l’application.
+
+Parmi les principales données manipulées figurent les utilisateurs, les tickets, les catégories, les commentaires et les pièces jointes. Les tickets sont associés à différentes informations permettant leur suivi, notamment leur catégorie, leur priorité, leur statut et les utilisateurs concernés.
+
+Les relations entre les différentes entités permettent d’assurer la cohérence des données et de faciliter leur exploitation par le backend.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/supabase.png}
+    \caption{Modèle de données de la plateforme Helpdesk}
+    \label{fig:SUPABASE}
+\end{figure}
+\subsection{Principales entités}
+Les principales entités de la base de données sont les suivantes :
+\begin{itemize}
+    \item \textbf{app\_users :} contient les informations relatives aux utilisateurs de la plateforme ainsi que leur rôle.
+    \item \textbf{tickets :} représente les demandes et incidents informatiques déclarés sur la plateforme.
+    \item \textbf{categories :} permet de classer les tickets selon leur type.
+    \item \textbf{commentaires :} contient les échanges associés aux tickets.
+    \item \textbf{attachements :} permet d’associer des fichiers aux tickets.
+    \item \textbf{roles :} permet d’associer à chaque utilisateur un rôle parmi les suivants : utilisateur, technicien ou administrateur.
+\end{itemize}
+\section{Diagramme de classes}
+Le diagramme de classes représente la structure statique de la plateforme. Il permet de visualiser les principales classes du système, leurs attributs, leurs méthodes ainsi que les relations qui existent entre elles.
+
+Les principales classes correspondent aux éléments métier de l’application, notamment les utilisateurs, les tickets, les catégories, les commentaires et les pièces jointes.
+
+Ce diagramme permet ainsi de mieux comprendre l’organisation des données et les relations entre les différents composants métier avant leur implémentation dans le backend.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/classeD1.png}
+    \caption{Diagramme de classes de la plateforme Helpdesk}
+    
+\end{figure}
+\section{Diagrammes de séquence}
+Les diagrammes de séquence permettent de représenter le déroulement chronologique d’une fonctionnalité et les échanges entre les différents composants du système.
+
+Ils permettent notamment de montrer les interactions entre l’utilisateur, le frontend, le backend, les services et la base de données lors de l’exécution d’une opération.
+
+Plusieurs diagrammes de séquence ont été réalisés afin de représenter les principales fonctionnalités de la plateforme.
+\subsection{Diagramme de Séquence d’Authentification}
+Le scénario d’authentification et de gestion des accès suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Création du compte :} L’utilisateur effectue son inscription. Le compte est initialement créé avec un statut indiquant que l’adresse e-mail n’est pas vérifiée, puis un code de vérification est transmis à l’adresse e-mail renseignée.
+     \item\textbf{Vérification de l’adresse e-mail : } L’utilisateur saisit le code reçu dans l’application. Le Backend vérifie sa validité et, en cas de succès, valide l'adresse e-mail du compte.
+     \item\textbf{Authentification de l’utilisateur :}  L’utilisateur soumet ses identifiants (adresse e-mail et mot de passe). Le Backend contrôle les informations d’authentification et vérifie le mot de passe via l'algorithme BCrypt.
+     \item\textbf{Génération du token JWT :}  Si les identifiants sont valides et que l’adresse e-mail est confirmée, le Backend génère un jeton d'accès (JWT) et le renvoie au Front-end.
+     \item\textbf{Gestion du token et autorisation : }Le Front-end stocke le token JWT pour l’attacher aux requêtes nécessitant une authentification, permettant à l’utilisateur d’accéder aux fonctionnalités associées à son rôle.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/Untitled.png}
+    \caption{Diagramme de séquence du processus d’authentification sécurisée}
+    \label{fig:sequenceD1}
+\end{figure}
+\subsection{Diagramme de Séquence de Création d’un Ticket}
+Le scénario de déclaration d’un nouvel incident par un utilisateur suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Saisie des informations :}  L’utilisateur saisit les informations nécessaires, notamment le titre, la description, la priorité et la catégorie, depuis l’interface React.
+     \item\textbf{Émission de la requête : } Le Front-end transmet une requête HTTP POST vers l’endpoint /api/tickets.
+     \item\textbf{Authentification et traitement métier : } Le Backend Spring Boot reçoit la requête, vérifie l’authentification de l’utilisateur à partir du token JWT, valide les données fournies et associe le ticket à l’utilisateur connecté ainsi qu’à la catégorie sélectionnée.
+     \item\textbf{Persistance en base de données:} L’entité Ticket est créée et les informations sont enregistrées dans la base de données PostgreSQL.
+   \item\textbf{Retour et actualisation de l’affichage :}  Une fois l’opération terminée, le Backend retourne les informations du ticket créé au Front-end, permettant à l’interface React d’actualiser la liste et d’afficher le nouveau ticket à l’utilisateur.
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD2.png}
+    \caption{Diagramme de séquence du processus de création d’un ticket}
+    \label{fig:sequenceD2}
+\end{figure}
+\subsection{Séquence de consultation d'un ticket}
+Le scénario de consultation des détails d’un ticket suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Sélection du ticket :} L’utilisateur sélectionne le ticket qu'il souhaite consulter depuis l’interface React.
+     \item\textbf{Émission de la requête : } Le Front-end transmet une requête HTTP GET vers l’endpoint /api/tickets/\{id\}.
+     \item\textbf{Authentification et contrôle d’accès : } Le Backend Spring Boot vérifie l’authentification de l’utilisateur à l’aide du token JWT et contrôle ses droits d’accès au ticket demandé.
+     \item\textbf{Recherche en base de données :} Si l’accès est autorisé, le ticket est extrait de la base de données PostgreSQL puis converti en objet DTO.
+   \item\textbf{Affichage des détails :} Le DTO est retourné au Front-end, permettant à l’interface React d’afficher l’ensemble des détails du ticket (titre, description, priorité, catégorie, statut et informations associées).
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD3.png}
+    \caption{Diagramme de séquence du processus de consultation d’un ticket}
+    \label{fig:sequenceD2}
+\end{figure}
+\subsection{Séquence de recherche des tickets}
+Le scénario de recherche de tickets suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Saisie des critères de recherche :} L’utilisateur saisit un mot-clé et applique les filtres souhaités (notamment le statut) depuis l’interface React.
+     \item\textbf{Émission de la requête : }Le Front-end transmet ces critères via une requête HTTP GET vers l’endpoint /api/tickets/search, accompagnée des paramètres keyword, status, page et size.
+     \item\textbf{Authentification et traitement métier : }Le Backend Spring Boot vérifie l’authentification de l’utilisateur, applique les critères de recherche et interroge la base de données PostgreSQL.
+     \item\textbf{Retour des données paginées :} Le Backend formate les résultats correspondants sous forme de données paginées et les retourne au Front-end.
+   \item\textbf{Affichage des résultats:}Le Front-end récupère les données, met à jour la liste des tickets et affiche les informations relatives à la pagination.
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD4.png}
+    \caption{Diagramme de séquence du processus de recherche d’un ticket}
+    \label{fig:sequenceD2}
+\end{figure}
+\subsection{Séquence d'assignation d'un ticket}
+Le scénario de prise en charge d’un ticket suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Demande d’assignation:}Le technicien sélectionne l’action d’assignation depuis l’interface React.
+     \item\textbf{Émission de la requête : }Le Front-end transmet une requête HTTP PUT vers l’endpoint /api/tickets/\{id\}/assigner.
+     \item\textbf{Authentification et traitement métier : }Le Backend Spring Boot vérifie l’authentification de l’utilisateur ainsi que son rôle de technicien, contrôle l’existence du ticket et procède à son attribution au technicien connecté.
+     \item\textbf{Persistance en base de données:} La modification est enregistrée dans la base de données PostgreSQL.
+   \item\textbf{Retour et actualisation de l’affichage:} Le Backend retourne les informations mises à jour au Front-end, qui actualise l’affichage du ticket afin de refléter son nouveau responsable.
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD5.png}
+    \caption{Diagramme de séquence du processus d'assignation d’un ticket}
+    \label{fig:sequenceD2}
+\end{figure}
+\subsection{Séquence de changement de statut}
+Le scénario de changement de statut d’un ticket suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Sélection du nouveau statut :}Le technicien sélectionne le nouveau statut du ticket depuis l’interface React.
+     \item\textbf{Émission de la requête : }Le Front-end transmet cette modification via une requête HTTP PUT vers l’endpoint /api/tickets/\{id\}/statut.
+     \item\textbf{Authentification et traitement métier : }Le Backend vérifie l’authentification de l’utilisateur, son rôle ainsi que la validité de la modification demandée.
+     \item\textbf{Persistance en base de données:} Le statut du ticket est mis à jour dans la base de données PostgreSQL selon le workflow prévu (« NOUVEAU », « EN\_COURS », « RESOLU », « CLOTURE »).
+   \item\textbf{Retour et actualisation de l’affichage:}Une fois la modification effectuée, le Backend retourne le ticket mis à jour au Front-end, qui actualise son affichage.
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD6.png}
+    \caption{Diagramme de séquence du processus de changement de statut}
+    \label{fig:sequenceD2}
+\end{figure}
+\subsection{Séquence des commentaires}
+Le scénario de gestion des commentaires d’un ticket suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Récupération des commentaires :}Lors de la consultation d’un ticket, le Front-end React transmet une requête HTTP GET vers l’endpoint /api/tickets/\{ticketId\}/comments.
+     \item\textbf{Authentification et filtrage : }Le Backend Spring Boot vérifie l’authentification et les droits d’accès de l’utilisateur, puis applique un filtrage sur les notes internes pour ne les rendre accessibles qu’aux rôles autorisés (techniciens et administrateurs).
+     \item\textbf{Émission d’un nouveau commentaire  : }Lorsqu’un utilisateur autorisé ajoute un commentaire, le Front-end transmet son contenu via une requête HTTP POST vers l’endpoint /api/tickets/{ticketId}/comments.
+     \item\textbf{Validation et persistance:}Le Backend valide les données reçues et enregistre le commentaire dans la base de données PostgreSQL.
+   \item\textbf{Retour et actualisation :}Une fois l'enregistrement effectué, le Backend retourne le résultat au Front-end afin d'actualiser l'affichage de la discussion.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD7.png}
+    \caption{Diagramme de séquence du gestion des commentaires}
+    \label{fig:sequenceD2}
+\end{figure}
+\subsection{Séquence de gestion des catégories}
+Le scénario de récupération des catégories suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Demande de récupération : }  Pour permettre à l'utilisateur de sélectionner une catégorie lors de la création d'un ticket, le Front-end React transmet une requête HTTP GET vers l’endpoint /api/categories.
+     \item\textbf{Extraction en base de données : }Le Backend Spring Boot traite la requête et récupère les catégories enregistrées dans la base de données PostgreSQL.
+     \item\textbf{Retour des données :} Le Backend retourne les informations extraites au Front-end sous forme de liste.
+     \item\textbf{Alimentation dynamique du formulaire : } L’interface React utilise ces données pour alimenter dynamiquement le champ de sélection de catégorie du formulaire, évitant ainsi de figer la liste directement dans le code Front-end
+   
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD8.png}
+    \caption{ Diagramme de séquence du gestion des catégories}
+    \label{fig:sequenceD3}
+\end{figure}
+\subsection{Séquence d’upload d’une pièce jointe}
+Le scénario d’ajout d’une pièce jointe à un ticket suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Sélection du fichier : }  Depuis l’interface React, l’utilisateur sélectionne la pièce jointe destinée à fournir des informations complémentaires sur l’incident.
+     \item\textbf{Émission de la requête : }Le Front-end transmet le fichier au format multipart/form-data via une requête HTTP POST vers l’endpoint /api/tickets/\{ticketId\}/attachments.
+     \item\textbf{Contrôle d’accès et traitement :}Le Backend Spring Boot identifie l’utilisateur authentifié à partir du contexte de sécurité, vérifie ses droits d’accès au ticket et traite le fichier reçu.
+     \item\textbf{Stockage et persistance : } Le fichier est enregistré dans le système de stockage prévu par l’application, tandis que ses métadonnées sont enregistrées dans la base de données PostgreSQL.
+     \item\textbf{Retour et actualisation de l’affichage : } Une fois l’opération effectuée, le Backend retourne un objet AttachementDTO accompagné du code HTTP 201 Created, permettant au Front-end d’actualiser la liste des fichiers et d’afficher la nouvelle pièce jointe.
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD9.png}
+    \caption{ Diagramme de séquence du processus d'upload  d’une pièce jointe}
+    \label{fig:sequenceD3}
+\end{figure}
+\subsection{Séquence de téléchargement d’une pièce jointe}
+Le scénario de téléchargement d’une pièce jointe suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Demande de téléchargement : } L’utilisateur autorisé sélectionne le bouton de téléchargement depuis l’interface React.
+     \item\textbf{Émission de la requête : }Le Front-end transmet une requête HTTP GET vers l’endpoint /api/attachments/\{id\}/download.
+     \item\textbf{Contrôle d’accès et extraction  :} Le Backend Spring Boot identifie l’utilisateur authentifié, vérifie ses droits d’accès à la pièce jointe, puis charge le fichier physique depuis le système de stockage à l’aide du service FileStorageService.
+     \item\textbf{Génération de la réponse HTTP :} Le Backend configure le type MIME, définit l’en-tête Content-Disposition et retourne le fichier au Front-end sous forme de ressource avec le code HTTP 200 OK.
+     \item\textbf{Réception et téléchargement : } Le navigateur exploite l’en-tête reçu pour déclencher le téléchargement direct du fichier avec son nom d’origine, garantissant un accès sécurisé après vérification des habilitations
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD11.png}
+    \caption{ Diagramme de séquence de téléchargement d’une pièce jointe}
+    \label{fig:sequenceD3}
+\end{figure}
+\subsection{Séquence de liste des pièces jointes d'un ticket}
+Le scénario de récupération des pièces jointes d’un ticket suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Demande de récupération : } Lors de la consultation des détails d’un ticket, le Front-end React transmet une requête HTTP GET vers l’endpoint /api/tickets/\{ticketId\}/attachments.
+     \item\textbf{Contrôle d’accès :}Le Backend Spring Boot identifie l’utilisateur authentifié et vérifie ses droits d’accès au ticket.
+     \item\textbf{Recherche et conversion :} Le service FileStorageService recherche les pièces jointes associées en base de données et extrait leurs métadonnées sous forme d’une liste d’objets AttachementDTO.
+     \item\textbf{Retour de la réponse :}Le Backend renvoie la liste au Front-end accompagnée du code HTTP 200 OK.
+     \item\textbf{Affichage et actions : }L’interface React exploite ces informations pour afficher les fichiers associés (noms, caractéristiques) et proposer les fonctionnalités disponibles, telles que le téléchargement.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD13.png}
+    \caption{ Diagramme de séquence de liste des pièces jointes d'un ticket}
+    \label{fig:sequenceD3}
+\end{figure}
+\subsection{Séquence de suppression d'une pièce jointe}
+Le scénario de suppression d’une pièce jointe suit la séquence ci-dessous :
+\begin{enumerate}
+    \item \textbf{Demande de suppression : } L’utilisateur autorisé sélectionne l’action de suppression depuis l’interface React.
+     \item\textbf{Émission de la requête : }Le Front-end transmet une requête HTTP DELETE vers l’endpoint /api/attachments/\{id\}.
+     \item\textbf{Contrôle d’accès et sécurité :} Le Backend Spring Boot identifie l’utilisateur authentifié et vérifie ses droits d’accès à la pièce jointe.
+     \item\textbf{Suppression physique et persistance :} Le service FileStorageService procède à la suppression du fichier physique ainsi que des métadonnées associées en base de données, selon les règles de sécurité définies.
+     \item\textbf{Retour et actualisation de l’affichage : } Une fois la suppression effectuée, le Backend retourne le code HTTP 204 No Content, permettant au Front-end d’actualiser la liste des pièces jointes afin d'en retirer le fichier.
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD12.png}
+    \caption{ Diagramme de séquence de suppression d'une pièce jointe}
+    \label{fig:sequenceD3}
+\end{figure}
+
+\subsection{Séquence du dashboard administrateur}
+Le scénario de consultation du dashboard administrateur suit la séquence ci-dessous :
+\begin{enumerate}
+     \item \textbf{Accès au dashboard :}L’administrateur accède à l’interface dédiée aux statistiques depuis le Front-end React.
+     \item\textbf{Émission de la requête : }Le Front-end transmet une requête HTTP GET vers l’endpoint /api/admin/metrics.
+     \item\textbf{Contrôle d’accès et d’habilitation: }Le Backend Spring Boot vérifie le token JWT et contrôle que l’utilisateur possède bien le rôle ADMIN.
+     \item\textbf{Extraction et calcul des métriques :} Les données nécessaires sont récupérées depuis la base de données PostgreSQL, puis traitées par le Backend afin de générer les différents indicateurs.
+   \item\textbf {Restitution et affichage :} Les résultats sont retournés au Front-end React, qui les présente sous forme de cartes statistiques et de graphiques pour permettre à l’administrateur de suivre l’état global des tickets.
+     
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/sequencD10.png}
+    \caption{Diagramme de séquence du dashboard administrateur}
+    \label{fig:sequenceD4}
+\end{figure}
+\section{ Conclusion}
+
+Dans ce chapitre, nous avons présenté la conception de la plateforme Helpdesk. Nous avons décrit son architecture générale ainsi que l’organisation du frontend et du backend. Nous avons également présenté la conception de la base de données et les principaux modèles permettant de représenter la structure du système.
+
+Les diagrammes de séquence ont permis de représenter le déroulement de plusieurs fonctionnalités importantes et les interactions entre les différents composants de l’application.
+
+Cette conception constitue la base technique nécessaire à la réalisation de la solution. Le chapitre suivant sera consacré à la mise en œuvre de la plateforme, aux technologies utilisées ainsi qu’à la présentation des principales fonctionnalités développées.
+
+
+
+

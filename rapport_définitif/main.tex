@@ -1,0 +1,191 @@
+\documentclass[12pt,a4paper]{report}
+
+% =========================================================
+% PACKAGES INDISPENSABLES
+% =========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{listings}
+
+
+% =========================================================
+% DÉFINITION DES COULEURS
+% =========================================================
+\definecolor{primaryColor}{RGB}{43, 91, 138}   % Bleu professionnel exact de la photo
+\definecolor{secondaryColor}{RGB}{100, 100, 100} 
+\definecolor{statusgreen}{HTML}{41C88E}
+\definecolor{codebg}{RGB}{245, 247, 250}
+\definecolor{codegreen}{RGB}{46, 139, 87}
+\definecolor{codegray}{RGB}{100, 100, 100}
+
+% Configuration de l'environnement lstlisting
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    breakatwhitespace=true,
+    frame=single,
+    rulecolor=\color{lightgray},
+    keywordstyle=\color{primaryColor}\bfseries,
+    commentstyle=\color{codegray}\itshape,
+    stringstyle=\color{codegreen},
+    showstringspaces=false,
+    tabsize=2
+}
+
+% Commandes personnalisées
+\newcommand{\reussi}{%
+  \tikz[baseline=-0.5ex]{\node[fill=statusgreen, inner sep=1.5pt, rounded corners=1.5pt, text=white] {\tiny\bfseries\checkmark};}%
+  ~\textsf{Réussi}%
+}
+
+% =========================================================
+% CHEMIN D'ACCÈS DES IMAGES
+% =========================================================
+\graphicspath{{Images/}}
+
+% =========================================================
+% CONFIGURATION DES LIENS HYPERTEXTE + MÉTADONNÉES PDF
+% =========================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryColor,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={Conception et Développement de Helpdesk Application Web de Gestion des Tickets d'Incidents}
+}
+
+% =========================================================
+% ESPACEMENT DES LIGNES ET DES LISTES
+% =========================================================
+\onehalfspacing
+\setlist{noitemsep}
+
+% =========================================================
+% EN-TÊTES ET PIEDS DE PAGE
+% =========================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% =========================================================
+% PAGE DE GARDE (TITLE PAGE)
+% =========================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    
+    % --- EN-TÊTE : LOGOS ET INFOS (GAUCHE & DROITE) ---
+    \begin{minipage}[t]{0.58\textwidth}
+        % Remplacez 'logo_umi.png' par le nom exact de votre image
+        \includegraphics[height=1.6cm]{Images/fstelogo.png} 
+        \vspace{0.2cm}\par
+        \textbf{\large Université Moulay Ismail}\\[0.1cm]
+        \textbf{\large Faculté des Sciences et Techniques}\\[0.1cm]
+        \textit{Cycle d'Ingénieur : Génie Informatique (GI)}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.38\textwidth}
+        \raggedleft
+        % Remplacez 'logo_company.png' par le nom exact de votre image
+        \includegraphics[height=1.6cm]{Images/adoptailogo.png} 
+        \vspace{0.2cm}\par
+        \textbf{\large Ahdigital Automation}\\[0.1cm]
+        \textit{AdoptAI}
+    \end{minipage}
+
+    \vfill
+
+    % --- SECTION TITRES ---
+    \begin{center}
+        {\color{primaryColor}\Large\bfseries RAPPORT DE CONCEPTION ET DÉVELOPPEMENT}\\[0.8em]
+
+        {\color{black}\rule{\textwidth}{1.2pt}}\\[0.9em]
+
+        {\Huge\bfseries Conception et Développement de Helpdesk \\[0.4cm] Application Web de Gestion des Tickets d'Incidents}\\[0.9em]
+
+        {\color{black}\rule{\textwidth}{1.2pt}}\\[1.1em]
+
+        {\color{primaryColor}\Large\itshape Plateforme Centralisée de Helpdesk / IT Service Desk}
+    \end{center}
+
+    \vfill
+
+    % --- SECTION ÉQUIPE & ENCADRANTS ---
+    \noindent
+    \begin{minipage}[t]{0.50\textwidth}
+        \raggedright
+        \textbf{\Large Réalisé par :}
+        \vspace{0.3cm}
+        \begin{itemize}[leftmargin=1.2em, label=$\bullet$, itemsep=3pt, parsep=0pt]
+            \item Ayoub KADDIOUI
+            \item Khadija KHOUJMANI
+            \item Ibtissam AIT LBAZ
+            \item Iymane MOKHTCHI
+        \end{itemize}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \raggedright
+        \textbf{\Large Encadrants de stage:}
+        \vspace{0.3cm}
+        \begin{itemize}[leftmargin=1.2em, label=$\bullet$, itemsep=3pt, parsep=0pt]
+            \item M. Ouedraogo Brice
+        \end{itemize}
+    \end{minipage}
+
+    \vfill
+
+    % --- PIED DE PAGE ---
+    \begin{center}
+        \textbf{\Large Année Universitaire : 2025/2026}
+    \end{center}
+
+\end{titlepage}
+
+% =========================================================
+% SOMMAIRE / TABLE DES MATIÈRES
+% =========================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+% =========================================================
+% CORPS DU DOCUMENT (CHAPITRES)
+% =========================================================
+\pagenumbering{arabic}
+\input{tkhrbi9at/Remerciements}
+\input{tkhrbi9at/Resumé}
+\input{tkhrbi9at/Abstract}
+\input{Chapitres/Chapitre1}
+\input{Chapitres/Chapitre2}
+\input{Chapitres/Chapitre3}
+\input{Chapitres/Chapitre4}
+\input{Chapitres/Chapitre5}
+\input{Chapitres/Chapitre6}
+\input{tkhrbi9at/Conclusion générale}
+
+\end{document}

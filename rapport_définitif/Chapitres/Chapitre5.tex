@@ -1,0 +1,140 @@
+\chapter{Tests et validation}
+\section{Introduction}
+Après avoir présenté la réalisation de l’application dans le chapitre précédent, ce chapitre est consacré aux tests et à la validation de la solution développée.
+
+L’objectif de cette phase est de vérifier le bon fonctionnement des différentes fonctionnalités de l’application et de s’assurer que le système répond aux besoins fonctionnels définis lors de l’analyse.
+
+Les tests ont porté principalement sur l’authentification, la gestion des utilisateurs, la création et le traitement des tickets, les commentaires, les pièces jointes ainsi que les fonctionnalités propres aux différents rôles. Les résultats obtenus ont permis d’identifier et de corriger les éventuelles erreurs avant la validation finale de l’application.
+\section{Stratégie de test}
+Afin de garantir la qualité et le bon fonctionnement de l’application, différentes fonctionnalités ont été testées individuellement puis dans leur fonctionnement global.
+
+Les tests ont principalement consisté à effectuer des actions représentatives de l’utilisation réelle de la plateforme et à vérifier que le résultat obtenu correspondait au résultat attendu.
+
+Une attention particulière a été accordée aux fonctionnalités critiques telles que l’authentification, la gestion des droits d’accès, la création et la modification des tickets ainsi que les échanges entre les utilisateurs et les techniciens.
+
+Les tests ont également permis de vérifier le comportement de l’application dans le cas de données invalides ou d’actions non autorisées.
+\section{Types de tests réalisés}
+\subsection{Tests fonctionnels}
+Les tests fonctionnels ont pour objectif de vérifier que chaque fonctionnalité de l’application produit le résultat attendu.
+
+Pour chaque fonctionnalité, une action est effectuée par un utilisateur et le résultat obtenu est comparé au comportement attendu. Ces tests permettent notamment de vérifier la création d’un compte, la connexion, la création d’un ticket, la consultation d’un ticket, la modification de son statut et les différentes opérations accessibles selon le rôle de l’utilisateur.
+\subsection{Tests de validation des rôles}
+Des tests ont été réalisés afin de vérifier que les fonctionnalités accessibles correspondent au rôle de l’utilisateur connecté.
+
+Les trois rôles de l’application, à savoir l’Utilisateur, le Technicien et l’Administrateur, ont été testés séparément.
+
+L’objectif est de s’assurer qu’un utilisateur ne puisse pas accéder aux fonctionnalités réservées aux autres rôles et que chaque acteur dispose uniquement des droits nécessaires à l’accomplissement de ses tâches.
+\section{Cas de tests}
+\renewcommand{\arraystretch}{1.6}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|l|X|X|X|l|}
+\hline
+\textbf{N°} & \textbf{Fonctionnalité} & \textbf{Action effectuée} & \textbf{Résultat attendu} & \textbf{Résultat obtenu} & \textbf{Statut} \\
+\hline
+T01 & Inscription & Créer un compte avec des informations valides & Le compte est créé & Compte créé & \reussi \\
+\hline
+T02 & Vérification e-mail & Saisir le code reçu par e-mail & Adresse e-mail vérifiée & Adresse e-mail vérifiée & \reussi \\
+\hline
+T03 & Connexion & S'authentifier avec des identifiants valides & Accès au dashboard & Dashboard affiché & \reussi \\
+\hline
+T04 & Connexion & Utiliser un mot de passe incorrect & Message d'erreur & Message affiché & \reussi \\
+\hline
+T05 & Création ticket & Créer un ticket valide & Ticket enregistré & Ticket enregistré & \reussi \\
+\hline
+T06 & Ticket & Consulter un ticket & Détails affichés & Détails affichés & \reussi \\
+\hline
+T07 & Commentaire & Ajouter un commentaire & Commentaire enregistré & Commentaire affiché & \reussi \\
+\hline
+T08 & Statut & Modifier le statut d'un ticket & Statut mis à jour & Statut mis à jour & \reussi \\
+\hline
+T09 & Recherche & Rechercher un ticket & Résultats correspondants affichés & Résultats affichés & \reussi \\
+\hline
+T10 & Pièce jointe & Ajouter un fichier & Fichier associé au ticket & Fichier ajouté & \reussi \\
+\hline
+\end{tabularx}
+\end{table}
+\section{Tests de l’authentification}
+L’authentification constitue une fonctionnalité importante de l’application puisqu’elle permet de sécuriser l’accès à la plateforme.
+
+Plusieurs scénarios ont été testés afin de vérifier le comportement du système lors de la connexion. Les tests ont notamment porté sur l’utilisation d’identifiants valides, d’identifiants incorrects ainsi que l’accès aux fonctionnalités après authentification.
+
+Les résultats obtenus montrent que les utilisateurs authentifiés peuvent accéder à leur espace correspondant à leur rôle, tandis que les tentatives d’authentification avec des informations incorrectes sont correctement rejetées.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/cnxvalid.png}
+    \caption{Test de connexion avec des identifiants valides}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/cnxinvalid.png}
+    \caption{Message affiché lors d'une authentification incorrecte}
+    \label{fig:classD}
+\end{figure}
+\section{Tests de gestion des tickets}
+La gestion des tickets a fait l’objet de plusieurs tests afin de vérifier l’ensemble de leur cycle de traitement.
+
+Les scénarios testés comprennent notamment la création d’un ticket, la consultation de ses informations, la modification de son statut et son traitement par le technicien.
+
+Ces tests permettent de vérifier que les informations saisies sont correctement enregistrées dans la base de données et que les modifications effectuées sont correctement prises en compte par l’application.
+
+Les résultats obtenus confirment le bon fonctionnement du processus de gestion des tickets.
+
+\renewcommand{\arraystretch}{1.6}
+
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|r|}
+\hline
+\textbf{Test} & \textbf{Résultat} \\
+\hline
+Création d'un ticket & \reussi \\
+\hline
+Affichage du ticket & \reussi \\
+\hline
+Modification du statut & \reussi \\
+\hline
+Traitement par le technicien & \reussi \\
+\hline
+Résolution du ticket & \reussi \\
+\hline
+\end{tabularx}
+\end{table}
+\section{Tests des tableaux de bord}
+Les différents tableaux de bord ont également été testés afin de vérifier l’affichage des informations correspondant à chaque rôle.
+
+Pour le tableau de bord utilisateur, les tests ont principalement porté sur l’affichage et le suivi des tickets de l’utilisateur connecté.
+
+Pour le tableau de bord technicien, les tests ont permis de vérifier l’affichage des tickets à traiter ainsi que les informations nécessaires à leur prise en charge.
+
+Enfin, le tableau de bord administrateur a été testé afin de vérifier l’affichage des indicateurs et des statistiques relatives à l’activité de la plateforme.
+
+Les résultats obtenus montrent que les informations affichées sont cohérentes avec les données enregistrées dans le système.
+\section{Tests des cas d'erreur}
+Des tests supplémentaires ont été réalisés afin de vérifier le comportement de l’application lorsque l’utilisateur fournit des informations incorrectes ou effectue une action non valide.
+
+Par exemple, des champs obligatoires laissés vides, des informations d’authentification incorrectes ou des tentatives d’accès à des fonctionnalités non autorisées ont été testés.
+
+L’objectif de ces tests est de s’assurer que l’application ne se bloque pas et qu’elle fournit des messages permettant à l’utilisateur de comprendre l’erreur rencontrée.
+
+Les erreurs identifiées au cours de cette phase ont été corrigées avant la validation finale de l’application.
+\section{Validation finale}
+À l’issue des différentes phases de test et de correction, une validation finale de l’application a été réalisée.
+
+Cette validation a consisté à vérifier le fonctionnement global de la plateforme ainsi que l’intégration des différentes fonctionnalités. Les principaux scénarios d’utilisation ont été exécutés afin de s’assurer que les différents acteurs peuvent utiliser l’application conformément à leurs besoins.
+
+Les tests réalisés ont permis de confirmer le bon fonctionnement des principales fonctionnalités développées et de valider la solution avant sa livraison finale.
+\section{Conclusion}
+
+Ce chapitre a présenté la démarche de tests et de validation mise en œuvre pour vérifier la qualité et le bon fonctionnement de l’application Helpdesk.
+
+Les différents tests réalisés ont permis de vérifier les fonctionnalités principales, la gestion des rôles et des permissions ainsi que le comportement de l’application dans différentes situations.
+
+Les anomalies identifiées durant cette phase ont été corrigées puis vérifiées à nouveau. La validation finale a ainsi permis de confirmer que la solution développée répond aux principaux besoins fonctionnels définis au début du projet.
+
+Le chapitre suivant sera consacré au bilan général du projet, aux objectifs
+atteints, aux principaux apports de cette expérience ainsi qu’aux perspectives
+d’évolution de la solution développée.

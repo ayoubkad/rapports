@@ -1,0 +1,213 @@
+\chapter{Réalisation de l'application}
+\section{Introduction}
+Après avoir présenté dans le chapitre précédent les technologies utilisées ainsi que la conception et l’architecture du système, ce chapitre est consacré à la réalisation de l’application Helpdesk.
+
+Nous présentons les principales étapes de développement ainsi que les fonctionnalités mises en œuvre. Cette partie décrit notamment la réalisation du frontend et du backend, l’authentification et la gestion des utilisateurs, la gestion des tickets, des catégories, des commentaires et des pièces jointes, ainsi que les différents tableaux de bord selon les rôles des utilisateurs.
+
+Des captures d’écran sont également présentées afin d’illustrer les principales interfaces et fonctionnalités développées.
+\section{Environnement de développement}
+La réalisation de l’application a été effectuée dans un environnement de développement basé sur plusieurs outils et technologies adaptés au développement d’une application web moderne.
+
+Le frontend a été développé avec \textbf{React}, en utilisant \textbf{Vite} comme outil de développement et de construction. Les échanges avec le backend sont réalisés à l’aide d’\textbf{Axios}, tandis que \textbf{ React Router} permet de gérer la navigation entre les différentes interfaces de l’application.
+
+Le backend a été développé en \textbf{Java avec Spring Boot}. Il expose des API REST permettant au frontend de communiquer avec les différentes fonctionnalités de l’application. La sécurité et l’authentification sont assurées à l’aide de \textbf{Spring Security} et des \textbf{JWT (JSON Web Tokens)}.
+
+Les données sont stockées dans une base de données \textbf{PostgreSQL hébergée avec Supabase.}
+
+Pour le développement et la collaboration, nous avons principalement utilisé \textbf{Visual Studio Code, IntelliJ IDEA, Git et GitHub.}
+\section{Réalisation du backend}
+Le backend constitue la partie serveur de l’application. Il assure la gestion de la logique métier, le traitement des requêtes envoyées par le frontend et l’accès aux données stockées dans la base de données.
+
+L’application backend a été développée avec Spring Boot en suivant une organisation en plusieurs couches. Les contrôleurs reçoivent les requêtes HTTP, les services assurent le traitement de la logique métier et les repositories permettent d’interagir avec la base de données.
+
+Plusieurs API REST ont été développées afin de gérer les principales fonctionnalités de l’application, notamment l’authentification, les utilisateurs, les tickets, les catégories, les commentaires et les pièces jointes.
+
+Cette organisation permet de séparer les responsabilités entre les différentes parties du backend et facilite ainsi la maintenance et l’évolution de l’application.
+\subsection{Authentification et gestion des utilisateurs}
+L’application intègre un système d’authentification permettant aux utilisateurs de créer un compte et d’accéder à l’application à l’aide de leurs identifiants.
+
+Après l’inscription, l’adresse e-mail de l’utilisateur doit être vérifiée avant de pouvoir accéder à l’application. Un code de vérification est envoyé à l’adresse e-mail fournie lors de la création du compte, puis l’utilisateur doit saisir ce code afin de confirmer son adresse e-mail. Une fois la vérification réussie, l’utilisateur peut se connecter à l’application et accéder à l’espace correspondant à son rôle.
+
+La sécurité est assurée par Spring Security et l’utilisation de JSON Web Tokens (JWT). Après une authentification réussie, un token est généré et utilisé pour authentifier les requêtes suivantes envoyées au serveur.
+La gestion des rôles permet également d'adapter les fonctionnalités accessibles à chaque utilisateur. Trois rôles principaux sont pris en compte : \textbf{Utilisateur, Technicien et Administrateur.}
+
+Cette gestion permet de contrôler l’accès aux différentes fonctionnalités de l’application selon les responsabilités de chaque acteur.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/Screenshot 2026-09-07 215224.png}
+    \caption{Interface de connexion}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/registre.png}
+    \caption{Interface d'inscription}
+    \label{fig:classD}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/verificationemail.png}
+    \caption{Interface de vérification de l’adresse e-mail}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/userdashboard.png}
+    \caption{Dashboard de l'utilisateur}
+    \label{fig:classD}
+\end{figure}
+\section{Réalisation du frontend}
+Le frontend constitue la partie visible de l’application avec laquelle les utilisateurs interagissent. Il a été développé avec React afin de créer une interface dynamique, organisée et adaptée aux différents rôles.
+
+L’interface est composée de plusieurs pages et composants réutilisables. La navigation entre les différentes pages est assurée par React Router, tandis qu’Axios est utilisé pour communiquer avec les API REST du backend.
+
+Une attention particulière a été accordée à l’organisation des composants et à la séparation des différentes fonctionnalités afin de faciliter la maintenance et l’évolution de l’application.
+
+Les interfaces proposées sont adaptées au rôle de l’utilisateur connecté et permettent d’accéder aux fonctionnalités qui lui sont autorisées.
+\section{Gestion des tickets}
+
+La gestion des tickets constitue la fonctionnalité principale de l’application Helpdesk. Elle permet aux utilisateurs de signaler un problème ou de formuler une demande d’assistance informatique.
+
+Lors de la création d’un ticket, l’utilisateur renseigne les informations nécessaires, notamment le titre, la description, la priorité et la catégorie du ticket.
+
+Une fois créé, le ticket est enregistré dans la base de données et peut être consulté et traité selon les droits de l’utilisateur connecté.
+
+Les techniciens peuvent consulter les tickets qui leur sont destinés, modifier leur état et assurer leur traitement jusqu’à leur résolution. Les administrateurs disposent également de fonctionnalités permettant de superviser et de gérer les tickets.
+
+L’application permet ainsi d’assurer un suivi du ticket tout au long de son cycle de traitement.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/creeticket.png}
+    \caption{Interface de création d’un ticket}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/listeticket.png}
+    \caption{Liste des tickets}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/ticketdetails.png}
+    \caption{Détails d’un ticket}
+    \label{fig:classD}
+\end{figure}
+\section{Gestion des catégories et priorités}
+Afin de faciliter l’organisation et le traitement des demandes, l’application permet de classer les tickets selon différentes catégories et niveaux de priorité.
+
+Lors de la création d’un ticket, l’utilisateur peut sélectionner la catégorie correspondant à son problème ainsi que son niveau de priorité.
+
+Les catégories permettent de regrouper les demandes par type de problème, tandis que la priorité permet d’indiquer le niveau d’urgence du ticket.
+
+Ces informations facilitent le travail des techniciens et permettent une meilleure organisation des demandes d’assistance.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/categorie.png}
+    \caption{Catégorie et priorité d’un ticket}
+    \label{fig:classD}
+\end{figure}
+\section{Gestion des commentaires et des échanges}
+L’application intègre un système de commentaires permettant aux différents acteurs d’échanger autour d’un ticket.
+
+Les utilisateurs peuvent ajouter des informations complémentaires à leur demande, tandis que les techniciens peuvent communiquer avec eux afin de demander des précisions ou d’apporter des informations concernant le traitement du problème.
+
+Un mécanisme de notes internes peut également être utilisé pour permettre aux techniciens et aux administrateurs d’échanger des informations qui ne sont pas destinées à l’utilisateur.
+
+Cette fonctionnalité facilite la communication et permet de conserver l’historique des échanges associés à chaque ticket.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/commentaire.png}
+    \caption{creation d'un commentaire}
+    \label{fig:classD}
+\end{figure}
+\section{Gestion des pièces jointes}
+
+L’application permet d’associer des pièces jointes aux tickets afin de faciliter
+la transmission d’informations nécessaires au traitement des incidents.
+
+Lors de la création ou du suivi d’un ticket, un utilisateur autorisé peut ajouter
+un fichier à l’aide d’une interface de téléchargement ou par glisser-déposer.
+Les fichiers associés au ticket sont ensuite affichés dans la section dédiée
+aux pièces jointes.
+
+Pour des raisons de sécurité et de maîtrise de l’espace de stockage, certaines
+extensions de fichiers sont autorisées et une taille maximale est appliquée.
+Les métadonnées du fichier, telles que son nom, son type, sa taille et son
+emplacement, sont enregistrées dans la base de données, tandis que le fichier
+est conservé dans le système de stockage prévu par l’application.
+
+Les utilisateurs autorisés peuvent consulter et télécharger les fichiers associés
+à leurs tickets. Les droits d’accès aux pièces jointes sont contrôlés côté backend
+afin d’empêcher l’accès à des fichiers appartenant à des tickets non autorisés.
+
+Cette fonctionnalité facilite ainsi l’échange de documents et d’informations
+complémentaires nécessaires au traitement des demandes d’assistance.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/attachement.png}
+    \caption{zone de téléchargement/drag et drop.}
+    \label{fig:classD}
+\end{figure}
+\section{Tableaux de bord}
+
+Afin de faciliter le suivi de l’activité, plusieurs tableaux de bord ont été développés en fonction du rôle de l’utilisateur.
+
+Le tableau de bord de l’utilisateur permet notamment de consulter ses tickets et de suivre leur état.
+
+Le tableau de bord du technicien fournit une vue adaptée au traitement des demandes qui lui sont attribuées. Il permet de suivre les tickets et leur évolution.
+
+Le tableau de bord administrateur offre une vision globale de l’activité de la plateforme. Il permet notamment de consulter différents indicateurs concernant les tickets, leur état et leur répartition.
+
+Des indicateurs et représentations graphiques peuvent être utilisés afin de faciliter la compréhension des données et d’offrir une vue synthétique de l’activité du service Helpdesk.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/userdashboard.png}
+    \caption{Dashboard de l'utilisateur.}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/dashboardtech.png}
+    \caption{Dashboard de techencien.}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/cat+prio.png}
+    \caption{graphique des tickets par catégorie et par priorité.}
+    \label{fig:classD}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Images/dahsboardadmin.png}
+    \caption{Dashboard de l'administrateur.}
+    \label{fig:classD}
+\end{figure}
+\section{Gestion des droits d'accès}
+La gestion des droits d’accès permet de garantir que chaque utilisateur accède uniquement aux fonctionnalités correspondant à son rôle.
+
+L’utilisateur dispose d’un accès aux fonctionnalités liées à la création et au suivi de ses demandes. Le technicien dispose de fonctionnalités supplémentaires liées au traitement des tickets. L’administrateur bénéficie d’un accès plus large aux fonctionnalités de gestion et de supervision de la plateforme.
+
+Cette séparation des responsabilités permet de renforcer la sécurité de l’application et d’éviter les accès non autorisés aux fonctionnalités sensibles.
+\section{Exemple de fonctionnement complet}
+
+
+Pour illustrer le fonctionnement global de l’application, considérons le scénario de création et de traitement d’un ticket.
+
+L’utilisateur commence par s’authentifier sur la plateforme. Après connexion, il accède à son espace personnel et crée un nouveau ticket en renseignant son titre, sa description, sa catégorie et sa priorité.
+
+Le ticket est ensuite enregistré dans la base de données et devient disponible pour son traitement. Le technicien peut consulter les informations du ticket, échanger avec l’utilisateur à travers les commentaires et modifier son statut en fonction de l’avancement du traitement.
+
+Une fois le problème résolu, le ticket peut être marqué comme résolu. L’utilisateur peut alors consulter l’évolution et l’état final de sa demande.
+
+Ce scénario montre l’interaction entre les différentes composantes de l’application : interface frontend, API backend, système d’authentification et base de données.
+\section{Conclusion}
+Ce chapitre a présenté la réalisation de l’application Helpdesk ainsi que les principales fonctionnalités développées.
+
+La mise en œuvre a permis d’intégrer les différents composants du système, notamment l’authentification, la gestion des utilisateurs, la création et le suivi des tickets, les commentaires, les pièces jointes, les tableaux de bord ainsi que les mécanismes de recherche et de filtrage.
+
+Les différentes interfaces ont été adaptées aux rôles des utilisateurs afin de proposer une expérience cohérente et de garantir une gestion appropriée des droits d’accès.
+
+Le chapitre suivant sera consacré aux tests réalisés afin de vérifier le bon fonctionnement de l’application et de valider les fonctionnalités développées.
