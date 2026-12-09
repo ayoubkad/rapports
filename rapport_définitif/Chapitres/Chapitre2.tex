@@ -49,7 +49,7 @@ Le système doit garantir la cohérence des données persistantes dans PostgreSQ
 
 \subsection{Maintenabilité}
 \label{subsec:Maintenabilité}
-La séparation nette entre le frontend React (organisé en pages, composants, contexte et services) et le backend Spring Boot (architecture en couches Controller, Service, Repository, Entity, DTO) facilite l'évolution du code et l'ajout de tests automatisés.
+La séparation nette entre le front-end React (organisé en pages, composants, contexte et services) et le back-end Spring Boot (architecture en couches Controller, Service, Repository, Entity, DTO) facilite l'évolution du code et l'ajout de tests automatisés.
 
 \subsection{Compatibilité}
 \label{subsec:Compatibilité}
@@ -58,18 +58,16 @@ En tant qu'application web monopage (SPA), la plateforme doit fonctionner sur le
 \section{Diagramme de cas d'utilisation}
 \label{sec:usecaseD}
 
-Le diagramme de cas d'utilisation représente les interactions principales entre les trois acteurs et la plateforme Helpdesk.
+Le diagramme de cas d'utilisation (figure~\ref{fig:use_case_diagram}) représente les interactions principales entre les trois acteurs et la plateforme Helpdesk.
 
-L'Utilisateur peut s'inscrire, vérifier son e-mail, s'authentifier, créer un ticket, consulter ses tickets, suivre leur statut, commenter et gérer ses pièces jointes. Le Technicien intervient sur la prise en charge des tickets disponibles, le traitement des tickets qui lui sont assignés, la mise à jour des statuts, la rédaction de notes internes et la consultation en lecture seule des tickets de ses collègues. L'Administrateur supervise l'ensemble des tickets (affectation, changement de statut, clôture, réouverture), administre les utilisateurs et les catégories, et consulte les statistiques globales.
+L'Utilisateur peut s'inscrire, vérifier son e-mail, s'authentifier, créer un ticket, consulter ses tickets, suivre leur statut, rechercher/filtrer, commenter et gérer ses pièces jointes. Le Technicien intervient sur la prise en charge des tickets disponibles, le traitement des tickets qui lui sont assignés, la mise à jour des statuts, la rédaction de notes internes et la consultation en lecture seule des tickets de ses collègues. L'Administrateur supervise l'ensemble des tickets (affectation, changement de statut, clôture, réouverture), administre les utilisateurs et les catégories, et consulte les statistiques globales.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Gemini_Generated_Image_mpzk6mmpzk6mmpzk.jpg}
+    \includegraphics[width=0.72\textwidth]{usecase-diagram.png}
     \caption{Diagramme des cas d'utilisation du système de gestion des tickets}
     \label{fig:use_case_diagram}
 \end{figure}
-
-\todo{Remplacer la capture actuelle par l'image générée depuis \texttt{diagrams\_fixed/usecaseD.puml}, qui corrige la faute « Créer une ticket », supprime la flèche \texttt{<<include>>} orpheline et ajoute les cas d'utilisation manquants (inscription/OTP, pièces jointes, recherche, clôture/réouverture, supervision admin).}
 
 \section{Description des principaux cas d'utilisation}
 \label{sec:principauxusecases}
@@ -86,8 +84,8 @@ Afin de compléter le diagramme précédent, nous détaillons ci-dessous les sc�
     \item Il renseigne le titre et la description détaillée du problème.
     \item Il sélectionne la catégorie et le niveau de priorité (\texttt{BASSE}, \texttt{MOYENNE} ou \texttt{HAUTE}).
     \item Il peut éventuellement joindre des pièces justificatives (PNG, JPG, PDF, DOCX, $\le 5$~Mo).
-    \item Il valide le formulaire ; le frontend envoie une requête \texttt{POST} vers l'API REST.
-    \item Le backend valide les données, enregistre le ticket avec le statut initial \texttt{NOUVEAU} et, le cas échéant, stocke les pièces jointes associées.
+    \item Il valide le formulaire ; le front-end envoie une requête \texttt{POST} vers l'API REST.
+    \item Le back-end valide les données, enregistre le ticket avec le statut initial \texttt{NOUVEAU} et, le cas échéant, stocke les pièces jointes associées.
     \item Le système confirme la création et actualise la liste des tickets.
 \end{enumerate}
 \textbf{Postcondition :} Le ticket est enregistré en base de données et visible dans la file des tickets disponibles pour les techniciens.
@@ -100,7 +98,7 @@ Afin de compléter le diagramme précédent, nous détaillons ci-dessous les sc�
 \textbf{Scénario principal :}
 \begin{enumerate}
     \item L'acteur accède à la liste des tickets et sélectionne le ticket souhaité.
-    \item Le frontend récupère les détails du ticket, ses commentaires et ses pièces jointes.
+    \item Le front-end récupère les détails du ticket, ses commentaires et ses pièces jointes.
     \item Le système affiche le titre, la description, le statut, la priorité, la catégorie, les dates, les pièces jointes et l'historique des échanges (en masquant les notes internes aux utilisateurs standards).
 \end{enumerate}
 \textbf{Postcondition :} Les informations du ticket et ses échanges autorisés sont affichés selon le rôle de l'utilisateur.
@@ -122,7 +120,7 @@ Afin de compléter le diagramme précédent, nous détaillons ci-dessous les sc�
 
 \section{Matrice des droits}
 \label{sec:matrice}
-Le tableau~\ref{tab:matricedesdroits} synthétise les habilitations fonctionnelles par profil, alignées sur les annotations de sécurité backend (\texttt{@PreAuthorize}, \texttt{SecurityConfig}, \texttt{FileStorageService}, \texttt{CommentaireService}) et les contrôles des portails React.
+Le tableau~\ref{tab:matricedesdroits} synthétise les habilitations fonctionnelles par profil, alignées sur les annotations de sécurité back-end (\texttt{@PreAuthorize}, \texttt{SecurityConfig}, \texttt{FileStorageService}, \texttt{CommentaireService}) et les contrôles des portails React.
 
 \begin{table}[H]
 \centering
@@ -165,7 +163,7 @@ Consulter le tableau de bord dédié & Oui & Oui & Oui \\
 \end{tabularx}
 \end{table}
 
-\noindent\textit{* Précision technique sur l'implémentation backend :} au niveau du code actuel, les routes de lecture \nolinkurl{GET /api/tickets}, \nolinkurl{GET /api/tickets/search}, \nolinkurl{GET /api/tickets/{id}} et \nolinkurl{GET /api/tickets/user/{userId}} exigent une authentification JWT mais n'appliquent pas encore de vérification d'appartenance (\textit{ownership}) côté serveur ; de même, dans \texttt{CommentaireService}, la vérification restreignant les techniciens aux seuls tickets assignés est commentée dans le service Java et assurée côté interface via le mode lecture seule (\textit{Autres techniciens}). En revanche, \texttt{FileStorageService} et le filtrage des commentaires pour le rôle \texttt{USER} appliquent strictement le contrôle d'accès côté backend. Le durcissement complet de ces endpoints figure dans les perspectives de sécurité (chapitres~5 et~6).
+\noindent\textit{* Précision technique sur l'implémentation back-end :} au niveau du code actuel, les routes de lecture \nolinkurl{GET /api/tickets}, \nolinkurl{GET /api/tickets/search}, \nolinkurl{GET /api/tickets/{id}} et \nolinkurl{GET /api/tickets/user/{userId}} exigent une authentification JWT mais n'appliquent pas encore de vérification d'appartenance (\textit{ownership}) côté serveur ; de même, dans \texttt{CommentaireService}, la vérification restreignant les techniciens aux seuls tickets assignés est commentée dans le service Java et assurée côté interface via le mode lecture seule (\textit{Autres techniciens}). En revanche, \texttt{FileStorageService} et le filtrage des commentaires pour le rôle \texttt{USER} appliquent strictement le contrôle d'accès côté back-end. Le durcissement complet de ces endpoints figure dans les perspectives de sécurité (chapitres~5 et~6).
 
 \section{Conclusion}
 \label{sec:conclusion}

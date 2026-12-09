@@ -9,7 +9,7 @@ Ce dernier chapitre présente le bilan global du travail accompli durant le stag
 \label{sec:bilan}
 Au cours de ce stage au sein d'Ahdigital Automation (AdoptAI), nous avons conçu et développé une plateforme web complète de gestion des demandes et incidents informatiques.
 
-La solution couvre l'ensemble du cycle de vie d'un ticket grâce à une architecture découplée associant un frontend React 19 / Vite 8 et un backend Java 17 / Spring Boot 3.2.5 connecté à PostgreSQL sur Supabase. Les fonctionnalités essentielles ont été intégrées : inscription avec vérification d'e-mail par code OTP, authentification stateless par jeton JWT, gestion des rôles (\texttt{USER}, \texttt{TECHNICIEN}, \texttt{ADMIN}), catégories, priorités, commentaires publics et notes internes, gestion sécurisée des pièces jointes sur disque local, ainsi que tableaux de bord et graphiques de suivi.
+La solution couvre l'ensemble du cycle de vie d'un ticket grâce à une architecture découplée associant un front-end React 19 / Vite 8 et un back-end Java 17 / Spring Boot 3.2.5 connecté à PostgreSQL sur Supabase. Les fonctionnalités essentielles ont été intégrées : inscription avec vérification d'e-mail par code OTP, authentification stateless par jeton JWT, gestion des rôles (\texttt{USER}, \texttt{TECHNICIEN}, \texttt{ADMIN}), catégories, priorités, commentaires publics et notes internes, gestion sécurisée des pièces jointes sur disque local, ainsi que tableaux de bord et graphiques de suivi.
 
 \section{Objectifs atteints}
 \label{sec:objectifs-atteints}
@@ -18,7 +18,7 @@ Les objectifs définis au lancement du projet ont été globalement atteints :
     \item Les demandeurs disposent d'un portail autonome pour soumettre, filtrer et suivre leurs tickets et leurs échanges.
     \item Les techniciens bénéficient d'une file dédiée, de l'auto-assignation des tickets disponibles, d'un mode consultation seule sur les tickets des collègues et de notes internes.
     \item Les administrateurs supervisent les utilisateurs, les catégories, l'affectation des tickets et les indicateurs clés de performance.
-    \item Le projet intègre une base de tests automatisés backend (79 tests JUnit~5 / Mockito / MockMvc) et des suites d'API Postman / \texttt{.http}.
+    \item Le projet intègre une base de tests automatisés back-end (79 tests JUnit~5 / Mockito / MockMvc) et des suites d'API Postman / \texttt{.http}.
 \end{itemize}
 
 \section{Apports du projet}
@@ -32,8 +32,8 @@ Sur le plan organisationnel, la conduite du projet selon une démarche Agile it�
 Afin de faire évoluer la plateforme vers une mise en production complète et industrielle, plusieurs axes prioritaires se dégagent des tests et de l'audit technique :
 \begin{enumerate}
     \item \textbf{Durcissement de la sécurité et du contrôle d'accès (RBAC / Ownership) :} extraire systématiquement l'utilisateur créateur depuis le \texttt{SecurityContext} sur \nolinkurl{POST /api/tickets}, ajouter des contrôles d'appartenance côté serveur sur les routes \nolinkurl{GET /api/tickets/**}, réactiver la vérification technicien dans \texttt{CommentaireService}, retirer tout secret par défaut de \texttt{application.yaml} et affiner la gestion des codes HTTP dans \texttt{GlobalExceptionHandler}.
-    \item \textbf{Alignement frontend/backend et correction d'anomalies :} exposer \texttt{date\-Publication} dans \texttt{CommentaireDTO}, aligner \texttt{AdminStatistics.jsx} et \texttt{AdminDashboard.jsx} sur \texttt{AdminMetricsDTO}, connecter le filtrage frontend à l'endpoint serveur \nolinkurl{/api/tickets/search} et harmoniser la priorité \texttt{URGENTE} entre React et Java.
+    \item \textbf{Alignement front-end / back-end et correction d'anomalies :} exposer \texttt{date\-Publication} dans \texttt{CommentaireDTO}, aligner les pages d'administration (\texttt{Admin\-Statistics.jsx}, \texttt{Admin\-Dashboard.jsx}) sur \texttt{AdminMetricsDTO}, connecter le filtrage front-end à l'endpoint serveur \nolinkurl{/api/tickets/search} et harmoniser la priorité \texttt{URGENTE} entre React et Java.
     \item \textbf{Externalisation du stockage des pièces jointes :} migrer le stockage local (\nolinkurl{./uploads/tickets/}) vers un stockage objet cloud (ex. Supabase Storage ou Amazon S3) afin de permettre un déploiement sans état (\textit{stateless}) en conteneurs.
-    \item \textbf{Extension des tests automatisés et CI/CD :} compléter la couverture backend existante par des tests sur \texttt{AdminMetricsService}, \texttt{CategorieController}, \texttt{CommentaireController}, \texttt{AttachementController} et \texttt{JwtAuthenticationFilter}, et mettre en place des tests frontend unitaires et bout-en-bout (Vitest / Playwright) automatisés via un pipeline CI/CD.
+    \item \textbf{Extension des tests automatisés et CI/CD :} compléter la couverture back-end existante par des tests sur \texttt{AdminMetricsService}, \texttt{CategorieController}, \texttt{CommentaireController}, \texttt{AttachementController} et \texttt{JwtAuthenticationFilter}, et mettre en place des tests front-end unitaires et bout-en-bout (Vitest / Playwright) automatisés via un pipeline CI/CD.
     \item \textbf{Nouvelles fonctionnalités métier :} intégration de notifications en temps réel (WebSocket / SSE), workflow de réinitialisation de mot de passe oublié et journal d'audit des actions administratives.
 \end{enumerate}

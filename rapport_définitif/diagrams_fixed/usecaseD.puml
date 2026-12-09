@@ -9,7 +9,8 @@ actor "Administrateur" as Admin
 
 rectangle "Plateforme Helpdesk (AdoptAI)" {
     usecase "S'inscrire et vérifier\nl'adresse e-mail (OTP)" as UC_Register
-    usecase "S'authentifier (JWT)" as UC_Auth
+    usecase "S'authentifier\n(e-mail / mot de passe)" as UC_Login
+    usecase "Contrôler le jeton JWT\net les rôles (RBAC)" as UC_Auth
 
     usecase "Créer un ticket" as UC_CreateTicket
     usecase "Consulter ses tickets" as UC_ViewOwnTickets
@@ -30,36 +31,36 @@ rectangle "Plateforme Helpdesk (AdoptAI)" {
     usecase "Consulter les statistiques\net tableaux de bord" as UC_Stats
 }
 
-User --> UC_Register
-User --> UC_Auth
-User --> UC_CreateTicket
-User --> UC_ViewOwnTickets
-User --> UC_Search
-User --> UC_PublicComment
-User --> UC_Attachments
+User -- UC_Register
+User -- UC_Login
+User -- UC_CreateTicket
+User -- UC_ViewOwnTickets
+User -- UC_Search
+User -- UC_PublicComment
+User -- UC_Attachments
 
-Tech --> UC_Auth
-Tech --> UC_TechTickets
-Tech --> UC_SelfAssign
-Tech --> UC_ReadOnlyOthers
-Tech --> UC_UpdateStatus
-Tech --> UC_CloseReopen
-Tech --> UC_PublicComment
-Tech --> UC_InternalNote
-Tech --> UC_Attachments
-Tech --> UC_Search
+Tech -- UC_Login
+Tech -- UC_TechTickets
+Tech -- UC_SelfAssign
+Tech -- UC_ReadOnlyOthers
+Tech -- UC_UpdateStatus
+Tech -- UC_CloseReopen
+Tech -- UC_PublicComment
+Tech -- UC_InternalNote
+Tech -- UC_Attachments
+Tech -- UC_Search
 
-Admin --> UC_Auth
-Admin --> UC_AdminTickets
-Admin --> UC_UpdateStatus
-Admin --> UC_CloseReopen
-Admin --> UC_ManageUsers
-Admin --> UC_ManageCategories
-Admin --> UC_Stats
-Admin --> UC_PublicComment
-Admin --> UC_InternalNote
-Admin --> UC_Attachments
-Admin --> UC_Search
+UC_Login -- Admin
+UC_AdminTickets -- Admin
+UC_UpdateStatus -- Admin
+UC_CloseReopen -- Admin
+UC_ManageUsers -- Admin
+UC_ManageCategories -- Admin
+UC_Stats -- Admin
+UC_PublicComment -- Admin
+UC_InternalNote -- Admin
+UC_Attachments -- Admin
+UC_Search -- Admin
 
 UC_CreateTicket ..> UC_Auth : <<include>>
 UC_ViewOwnTickets ..> UC_Auth : <<include>>

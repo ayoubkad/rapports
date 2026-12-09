@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Utilisateur / Technicien /\nAdministrateur" as Actor
+participant "React (FileDropzone)" as Front
+participant "AttachementController /\nFileStorageService" as Back
+participant "Stockage local\n(./uploads/tickets/)" as Disk
+database PostgreSQL
+
+Actor -> Front : Sélectionne ou glisse-dépose un fichier
+Front -> Back : POST /api/tickets/{ticketId}/attachments\n(multipart/form-data, Bearer JWT)
+activate Back
+Back -> PostgreSQL : Charge User (Authentication) et Ticket(ticketId)
+Back -> Back : verifierAccesAuTicket(ticket, currentUser)\n(ADMIN : tous ; USER : créateur ; TECH : assigné ou NOUVEAU)
+Back -> Back : Valide taille <= 5 Mo, extension (png, jpg, jpeg, pdf, docx),\ntype MIME autorisé et protection Path Traversal
+Back -> Disk : Crée ticket-{ticketId}/ et écrit\n{uuid}_{cleanFilename} (Files.copy)
+Disk -->> Back : Fichier écrit sur disque
+Back -> PostgreSQL : Enregistre métadonnées dans attachements\n(cheminRelatif, taille, typeMime, uploader_id)
+PostgreSQL -->> Back : Entité Attachement persistée
+Back -->> Front : 201 Created (AttachementDTO)
+deactivate Back
+Front -->> Actor : Actualise la liste des pièces jointes
+@enduml

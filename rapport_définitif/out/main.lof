@@ -1,39 +1,43 @@
 \babel@toc {french}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Cycle de développement itératif (approche Agile) adopté pour le projet}}{8}{figure.1.1}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Cycle de développement itératif (approche Agile) adopté pour le projet}}{5}{figure.1.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Diagramme des cas d'utilisation du système de gestion des tickets}}{13}{figure.2.1}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Diagramme des cas d'utilisation du système de gestion des tickets}}{10}{figure.2.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Architecture générale de la plateforme Helpdesk}}{20}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Modèle relationnel de la base de données PostgreSQL sous Supabase}}{22}{figure.3.2}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Diagramme de classes des entités métier de la plateforme Helpdesk}}{24}{figure.3.3}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Diagramme de séquence du processus d'authentification sécurisée}}{26}{figure.3.4}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Diagramme de séquence du processus de création d'un ticket}}{27}{figure.3.5}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Diagramme de séquence du processus de consultation d'un ticket}}{28}{figure.3.6}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Diagramme de séquence du mécanisme de recherche multi-critères des tickets}}{29}{figure.3.7}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Diagramme de séquence du processus d'assignation d'un ticket}}{30}{figure.3.8}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Diagramme de séquence du processus de changement de statut}}{31}{figure.3.9}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Diagramme de séquence de la gestion des commentaires}}{32}{figure.3.10}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Diagramme de séquence de la gestion des catégories}}{33}{figure.3.11}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Diagramme de séquence du processus d'upload d'une pièce jointe}}{34}{figure.3.12}%
-\contentsline {figure}{\numberline {3.13}{\ignorespaces Diagramme de séquence de téléchargement d'une pièce jointe}}{35}{figure.3.13}%
-\contentsline {figure}{\numberline {3.14}{\ignorespaces Diagramme de séquence de la liste des pièces jointes d'un ticket}}{36}{figure.3.14}%
-\contentsline {figure}{\numberline {3.15}{\ignorespaces Diagramme de séquence de suppression d'une pièce jointe}}{37}{figure.3.15}%
-\contentsline {figure}{\numberline {3.16}{\ignorespaces Diagramme de séquence du dashboard administrateur}}{38}{figure.3.16}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Architecture générale de la plateforme Helpdesk}}{17}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Modèle relationnel de la base de données PostgreSQL sous Supabase}}{19}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Diagramme de classes des entités métier de la plateforme Helpdesk}}{21}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Diagramme de séquence du processus d'authentification sécurisée}}{22}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Diagramme de séquence du processus de création d'un ticket}}{23}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Diagramme de séquence du processus de consultation d'un ticket}}{24}{figure.3.6}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Diagramme de séquence du mécanisme de recherche multi-critères des tickets}}{25}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Diagramme de séquence du processus d'assignation d'un ticket}}{26}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Diagramme de séquence du processus de changement de statut}}{27}{figure.3.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Diagramme de séquence de la gestion des commentaires}}{28}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Diagramme de séquence de la gestion des catégories}}{29}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Diagramme de séquence du processus de téléversement d'une pièce jointe}}{30}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Diagramme de séquence de téléchargement d'une pièce jointe}}{30}{figure.3.13}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Diagramme de séquence de la liste des pièces jointes d'un ticket}}{31}{figure.3.14}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Diagramme de séquence de suppression d'une pièce jointe}}{32}{figure.3.15}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Diagramme de séquence du tableau de bord administrateur}}{33}{figure.3.16}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Interface de connexion de la plateforme AdoptAI Helpdesk}}{41}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Interface d'inscription d'un nouvel utilisateur}}{42}{figure.4.2}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Interface de vérification de l'adresse e-mail par code OTP à 6 chiffres}}{43}{figure.4.3}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Interface modale de création d'un ticket}}{44}{figure.4.4}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Liste des tickets dans l'espace demandeur}}{45}{figure.4.5}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Fenêtre détaillée d'un ticket (\texttt {TicketDetailsModal})}}{45}{figure.4.6}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Sélection dynamique de la catégorie et de la priorité lors de la création d'un ticket}}{46}{figure.4.7}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Section d'historique et de rédaction d'un commentaire sur un ticket}}{47}{figure.4.8}%
-\contentsline {figure}{\numberline {4.9}{\ignorespaces Liste des pièces jointes associées à un ticket et actions disponibles}}{47}{figure.4.9}%
-\contentsline {figure}{\numberline {4.10}{\ignorespaces Tableau de bord de l'utilisateur demandeur}}{48}{figure.4.10}%
-\contentsline {figure}{\numberline {4.11}{\ignorespaces Tableau de bord du technicien}}{49}{figure.4.11}%
-\contentsline {figure}{\numberline {4.12}{\ignorespaces Graphiques de répartition des tickets par priorité (à gauche) et par catégorie (à droite)}}{49}{figure.4.12}%
-\contentsline {figure}{\numberline {4.13}{\ignorespaces Tableau de bord de supervision de l'administrateur}}{50}{figure.4.13}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Interface de connexion de la plateforme AdoptAI Helpdesk}}{35}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Interface d'inscription d'un nouvel utilisateur}}{36}{figure.4.2}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Interface de vérification de l'adresse e-mail par code OTP à 6 chiffres}}{37}{figure.4.3}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Interface modale de création d'un ticket}}{38}{figure.4.4}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Liste des tickets dans l'espace demandeur}}{39}{figure.4.5}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Fenêtre détaillée d'un ticket (\texttt {TicketDetailsModal})}}{39}{figure.4.6}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Sélection dynamique de la catégorie et de la priorité lors de la création d'un ticket}}{40}{figure.4.7}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Section d'historique et de rédaction d'un commentaire sur un ticket}}{41}{figure.4.8}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Liste des pièces jointes associées à un ticket et actions disponibles}}{41}{figure.4.9}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Tableau de bord de l'utilisateur demandeur}}{42}{figure.4.10}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Tableau de bord du technicien}}{43}{figure.4.11}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Graphiques de répartition des tickets par priorité (à gauche) et par catégorie (à droite)}}{43}{figure.4.12}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Tableau de bord de supervision de l'administrateur}}{43}{figure.4.13}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces Interface de gestion des utilisateurs (administrateur)}}{44}{figure.4.14}%
+\contentsline {figure}{\numberline {4.15}{\ignorespaces Interface de gestion des catégories}}{45}{figure.4.15}%
+\contentsline {figure}{\numberline {4.16}{\ignorespaces Interface de supervision des tickets}}{45}{figure.4.16}%
+\contentsline {figure}{\numberline {4.17}{\ignorespaces Interface de suivi des techniciens et de leur performance}}{46}{figure.4.17}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Message d'erreur affiché lors d'une tentative de connexion avec un identifiant non reconnu}}{57}{figure.5.1}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Message d'erreur affiché lors d'une tentative de connexion avec un mot de passe erroné}}{53}{figure.5.1}%
 \addvspace {10\p@ }

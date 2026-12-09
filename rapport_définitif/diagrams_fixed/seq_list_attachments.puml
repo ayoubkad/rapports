@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Utilisateur / Technicien /\nAdministrateur" as Actor
+participant "React (TicketDetailsModal)" as Front
+participant "AttachementController /\nFileStorageService" as Back
+database PostgreSQL
+
+Actor -> Front : Ouvre la fenêtre détaillée d'un ticket
+Front -> Back : GET /api/tickets/{ticketId}/attachments\n(Header: Authorization Bearer JWT)
+activate Back
+Back -> PostgreSQL : Charge User (Authentication) et Ticket(ticketId)
+Back -> Back : verifierAccesAuTicket(ticket, currentUser)\n(403 Forbidden si non autorisé)
+Back -> PostgreSQL : findByTicketIdOrderByDateUploadDesc(ticketId)
+PostgreSQL -->> Back : List<Attachement>
+Back -> Back : Convertit en List<AttachementDTO>
+Back -->> Front : 200 OK (List<AttachementDTO>)
+deactivate Back
+Front -->> Actor : Affiche les pièces jointes triées par date
+@enduml

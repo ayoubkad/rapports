@@ -3,7 +3,7 @@ skinparam shadowing false
 autonumber
 
 actor Utilisateur
-participant "React (Frontend)" as Front
+participant "React (Front-end)" as Front
 participant "JwtAuthenticationFilter" as Jwt
 participant "TicketController /\nTicketService" as Back
 database PostgreSQL

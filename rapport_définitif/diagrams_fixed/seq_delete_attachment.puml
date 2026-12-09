@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Uploader / Administrateur" as Actor
+participant "React (TicketDetailsModal)" as Front
+participant "AttachementController /\nFileStorageService" as Back
+database PostgreSQL
+participant "Stockage local\n(./uploads/tickets/)" as Disk
+
+Actor -> Front : Clique sur Supprimer une pièce jointe
+Front -> Back : DELETE /api/attachments/{id} (Bearer JWT)
+activate Back
+Back -> PostgreSQL : Charge User (Authentication) et Attachement(id)
+Back -> Back : Vérifie isUploader || isAdmin\n(sinon 403 Forbidden)
+Back -> Back : Vérifie confinement du chemin (anti-Path Traversal)
+Back -> Disk : Files.deleteIfExists(filePath)
+Disk -->> Back : Fichier physique supprimé
+Back -> PostgreSQL : attachementRepository.delete(attachement)
+PostgreSQL -->> Back : Métadonnées supprimées
+Back -->> Front : 204 No Content
+deactivate Back
+Front -->> Actor : Retire le fichier de la liste affichée
+@enduml

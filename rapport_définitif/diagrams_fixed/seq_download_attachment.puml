@@ -1,0 +1,22 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Utilisateur / Technicien /\nAdministrateur" as Actor
+participant "React (TicketDetailsModal)" as Front
+participant "AttachementController /\nFileStorageService" as Back
+database PostgreSQL
+participant "Stockage local\n(./uploads/tickets/)" as Disk
+
+Actor -> Front : Clique sur Télécharger ou Aperçu
+Front -> Back : GET /api/attachments/{id}/download\n(responseType: blob, Bearer JWT)
+activate Back
+Back -> PostgreSQL : Charge User (Authentication) et Attachement(id)
+Back -> Back : verifierAccesAuTicket(attachement.ticket, currentUser)
+Back -> Back : Résout rootLocation.resolve(cheminRelatif).normalize()\net vérifie le confinement (anti-Path Traversal)
+Back -> Disk : Lit la ressource physique (UrlResource)
+Disk -->> Back : Flux binaire lisible
+Back -->> Front : 200 OK (Content-Type + Content-Disposition: attachment)
+deactivate Back
+Front -->> Actor : Déclenche le téléchargement ou l'aperçu sécurisé
+@enduml

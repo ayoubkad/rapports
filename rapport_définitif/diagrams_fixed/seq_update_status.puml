@@ -3,7 +3,7 @@ skinparam shadowing false
 autonumber
 
 actor "Technicien / Administrateur" as Actor
-participant "React (Frontend)" as Front
+participant "React (Front-end)" as Front
 participant "Spring Security\n(@PreAuthorize)" as Sec
 participant "TicketController /\nTicketService" as Back
 database PostgreSQL

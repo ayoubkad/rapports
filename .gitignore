@@ -1,2 +1,12 @@
 .DS_Store
 .idea/
+rapport_définitif/out/
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls

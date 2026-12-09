@@ -5,20 +5,20 @@
 \label{sec:intro5}
 Après avoir présenté la réalisation de l'application dans le chapitre précédent, ce chapitre décrit la démarche de tests et de validation mise en œuvre pour vérifier la qualité, la sécurité et la conformité fonctionnelle de la plateforme Helpdesk.
 
-La validation combine des tests automatisés backend (tests unitaires JUnit~5 / Mockito et tests HTTP MockMvc), des suites de requêtes d'API (Postman et fichiers \texttt{.http}), des vérifications statiques et de build côté frontend, ainsi que des scénarios de tests fonctionnels de bout en bout. Nous dressons également un bilan transparent des limites et anomalies connues identifiées lors de l'audit du code.
+La validation combine des tests automatisés back-end (tests unitaires JUnit~5 \cite{junit5} / Mockito \cite{mockito} et tests HTTP MockMvc), des suites de requêtes d'API (Postman et fichiers \texttt{.http}), des vérifications statiques et de build côté front-end, ainsi que des scénarios de tests fonctionnels de bout en bout. Nous dressons également un bilan transparent des limites et anomalies connues identifiées lors de l'audit du code.
 
 \section{Stratégie de test}
 \label{sec:strategie-test}
 La stratégie de vérification s'est articulée autour de trois axes complémentaires :
 \begin{itemize}
-    \item \textbf{Tests unitaires et contrôleurs isolés (Backend) :} validation de la logique métier des services (authentification OTP, cycle de vie des tickets, gestion des utilisateurs, stockage sécurisé de fichiers, blocage des commentaires sur ticket clôturé) et des codes HTTP renvoyés par les contrôleurs.
+    \item \textbf{Tests unitaires et contrôleurs isolés (Back-end) :} validation de la logique métier des services (authentification OTP, cycle de vie des tickets, gestion des utilisateurs, stockage sécurisé de fichiers, blocage des commentaires sur ticket clôturé) et des codes HTTP renvoyés par les contrôleurs.
     \item \textbf{Tests de sécurité et d'API :} contrôle du chiffrement, des permissions par rôle (\texttt{@WithMockUser}, HTTP 200 vs 403), de la protection contre le \textit{Path Traversal} et des scénarios REST via Postman et fichiers \texttt{.http}.
-    \item \textbf{Tests fonctionnels et vérifications frontend :} exécution des parcours utilisateurs (Demandeur, Technicien, Administrateur) dans le navigateur et contrôle statique via \texttt{oxlint} et \texttt{vite build}.
+    \item \textbf{Tests fonctionnels et vérifications front-end :} exécution des parcours utilisateurs (Demandeur, Technicien, Administrateur) dans le navigateur et contrôle statique via \texttt{oxlint} et \texttt{vite build}.
 \end{itemize}
 
-\section{Tests automatisés (Backend) et tests d'API}
+\section{Tests automatisés (Back-end) et tests d'API}
 \label{sec:tests-automatises}
-Le dépôt backend (\nolinkurl{helpdesk-backend/src/test/}) intègre \textbf{10 classes de tests JUnit~5} totalisant \textbf{79 méthodes \texttt{@Test} actives} (dont 72 tests isolés sous Mockito / MockMvc exécutables sans base de données externe, et 7 tests d'intégration \texttt{@SpringBootTest}). Le tableau~\ref{tab:tests-automatises} en présente l'inventaire exact.
+Le dépôt back-end (\nolinkurl{helpdesk-backend/src/test/}) intègre \textbf{10 classes de tests JUnit~5} totalisant \textbf{79 méthodes \texttt{@Test} actives} (dont 72 tests isolés sous Mockito / MockMvc exécutables sans base de données externe, et 7 tests d'intégration \texttt{@SpringBootTest}). Le tableau~\ref{tab:tests-automatises} en présente l'inventaire vérifié (en excluant 4 anciens tests commentés dans les blocs \texttt{/* ... */} de \texttt{TicketServiceTest} et \texttt{TicketControllerTest}).
 
 \begin{table}[H]
 \centering
@@ -32,13 +32,13 @@ Le dépôt backend (\nolinkurl{helpdesk-backend/src/test/}) intègre \textbf{10 
 \hline
 \textbf{Suite / Artefact} & \textbf{Type / Framework} & \textbf{Tests} & \textbf{Périmètre couvert} \\
 \hline
-\texttt{TicketServiceTest} & Unitaire (JUnit 5, Mockito) & 15 & Création ticket, pagination, filtrage par créateur, assignation, statuts, clôture, réouverture \\
+\texttt{TicketServiceTest} & Unitaire (JUnit 5, Mockito) & 15 & Création ticket, pagination, filtrage par créateur, assignation, statuts, clôture, réouverture (+ 2 commentés) \\
 \hline
-\texttt{FileStorageServiceTest} & Unitaire + Sécurité (\texttt{@TempDir}) & 14 & Upload PDF/PNG, taille $\le 5$~Mo, extensions/MIME, RBAC, 4 tests \textit{Path Traversal}, lecture et suppression \\
+\texttt{FileStorageServiceTest} & Unitaire + Sécurité (\texttt{@TempDir}) & 14 & Téléversement PDF/PNG, taille $\le 5$~Mo, extensions/MIME, RBAC, 4 tests \textit{Path Traversal}, lecture et suppression \\
 \hline
 \texttt{AuthServiceTest} & Unitaire (JUnit 5, Mockito) & 13 & Inscription (\texttt{USER} forcé, OTP BCrypt), vérification e-mail, \textit{rate limit} 60 s (429), blocage compte non vérifié/désactivé (403) \\
 \hline
-\texttt{TicketControllerTest} & MockMvc isolé (Mockito) & 10 & Endpoints \nolinkurl{/api/tickets/**} (POST 201/400, GET paginé/ID/user, PUT assigner/statut/clôturer/rouvrir) \\
+\texttt{TicketControllerTest} & MockMvc isolé (Mockito) & 10 & Endpoints \nolinkurl{/api/tickets/**} (POST 201/400, GET paginé/ID/user, PUT assigner/statut/clôturer/rouvrir ; + 2 commentés) \\
 \hline
 \texttt{AuthControllerTest} & MockMvc isolé (Mockito) & 7 & Endpoints \nolinkurl{/api/auth/**} (\texttt{register}, \texttt{verify-email}, \texttt{resend-verification}, \texttt{login}, codes 200/201/400/403/429) \\
 \hline
@@ -54,16 +54,16 @@ Le dépôt backend (\nolinkurl{helpdesk-backend/src/test/}) intègre \textbf{10 
 \hline
 Collection Postman & API REST (\nolinkurl{postman/Helpdesk_Authentication.postman_collection.json}) & 7 & Scénario complet : inscription, blocage 403 avant OTP, code erroné 400, renvoi 429, OTP valide, login + JWT \\
 \hline
-Suites HTTP IDE & Fichiers \texttt{.http} (\nolinkurl{auth-email-verification-test.http}, \nolinkurl{attachments-test.http}) & -- & Tests manuels scriptés sur l'authentification OTP et les envois, téléchargements et suppressions de pièces jointes \\
+Suites HTTP IDE & Fichiers \texttt{.http} (\nolinkurl{auth-email-verification-test.http}, \nolinkurl{attachments-test.http}) & -- & Tests manuels scriptés sur l'authentification OTP et les téléversements, téléchargements et suppressions de pièces jointes \\
 \hline
 \end{tabularx}
 \end{table}
 
-Côté frontend, le projet utilise l'analyseur statique \texttt{oxlint} (\texttt{npm run lint}) et la compilation de production Vite (\texttt{npm run build}). En revanche, aucun framework de tests unitaires ou bout-en-bout automatisés côté frontend (Vitest, Jest ou Playwright) n'est encore configuré dans \texttt{package.json}, et certaines classes backend (\texttt{AdminMetricsService}, \texttt{AdminController}, \texttt{CategorieService}, \texttt{CategorieController}, \texttt{AttachementController}, \texttt{CommentaireController}, \texttt{TicketSpecification}, \texttt{JwtAuthenticationFilter}) ne disposent pas encore de suites de tests dédiées.
+Côté front-end, le projet utilise l'analyseur statique \texttt{oxlint} (\texttt{npm run lint}) et la compilation de production Vite (\texttt{npm run build}). En revanche, aucun framework de tests unitaires ou bout-en-bout automatisés côté front-end (Vitest, Jest ou Playwright) n'est encore configuré dans \texttt{package.json}, et certaines classes back-end (\texttt{AdminMetricsService}, \texttt{AdminController}, \texttt{CategorieService}, \texttt{CategorieController}, \texttt{AttachementController}, \texttt{CommentaireController}, \texttt{TicketSpecification}, \texttt{JwtAuthenticationFilter}) ne disposent pas encore de suites de tests dédiées.
 
 \section{Tests fonctionnels manuels et validation des rôles}
 \label{sec:tests-fonctionnels}
-En complément des tests automatisés backend, des scénarios manuels ont été exécutés sur l'application complète afin de vérifier le comportement de chaque profil (Utilisateur, Technicien, Administrateur) et les échanges entre React, Spring Boot et Supabase.
+En complément des tests automatisés back-end, des scénarios manuels ont été exécutés sur l'application complète afin de vérifier le comportement de chaque profil (Utilisateur, Technicien, Administrateur) et les échanges entre React, Spring Boot et Supabase.
 
 \subsection{Cas de tests fonctionnels}
 \label{subsec:cas-tests}
@@ -110,12 +110,10 @@ Les tests d'authentification ont permis de vérifier la redirection vers le port
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\textwidth]{cnxinvalid.png}
-    \caption{Message d'erreur affiché lors d'une tentative de connexion avec un identifiant non reconnu}
+    \includegraphics[width=0.48\textwidth]{cnxinvalid.png}
+    \caption{Message d'erreur affiché lors d'une tentative de connexion avec un mot de passe erroné}
     \label{fig:test-login-invalid}
 \end{figure}
-
-\todo{Si vous souhaitez illustrer précisément le scénario d'un mot de passe incorrect (en complément d'un utilisateur non trouvé), reprendre la capture \texttt{Images/cnxinvalid.png} avec un compte existant et un mot de passe erroné.}
 
 \subsection{Tests du cycle de vie des tickets}
 \label{subsec:tests-tickets}
@@ -148,22 +146,22 @@ Blocage de l'ajout de commentaires sur un ticket clôturé & \reussi \\
 \label{sec:limites-connues}
 Un audit technique approfondi du code source a permis de relever avec objectivité plusieurs limites et anomalies connues à corriger avant un déploiement en production :
 \begin{enumerate}
-    \item \textbf{Désalignement DTO dans \texttt{AdminStatistics.jsx} :} le composant lit les propriétés \texttt{kpis.total}, \texttt{kpis.nouveau}, \texttt{kpis.enCours} et \texttt{kpis.resolu}, alors que \texttt{AdminMetricsDTO} expose \texttt{totalTickets}, \texttt{ticketsEnCours}, \texttt{ticketsResolus} et \texttt{repartition\-ParStatut}. De son côté, \texttt{AdminDashboard.jsx} ne mappe pas \texttt{ticketsEnCours} et \texttt{ticketsResolus} dans \texttt{normalizeKpis()} et recourt à un calcul de repli limité aux 100 premiers tickets récupérés.
+    \item \textbf{Désalignement DTO dans \texttt{AdminStatistics.jsx} :} le composant lit les propriétés \texttt{kpis.total}, \texttt{kpis.nouveau}, \texttt{kpis.enCours} et \texttt{kpis.resolu}, alors que \texttt{AdminMetricsDTO} expose \texttt{totalTickets}, \texttt{ticketsEnCours}, \texttt{ticketsResolus} et \texttt{repartition\-Par\-Statut}. De son côté, \texttt{Admin\-Dashboard.jsx} ne mappe pas \texttt{tickets\-EnCours} et \texttt{tickets\-Resolus} dans \texttt{normalizeKpis()} et recourt à un calcul de repli limité aux 100 premiers tickets récupérés.
     \item \textbf{Horodatage des commentaires manquant dans \texttt{CommentaireDTO} :} l'entité \texttt{Commentaire} enregistre bien \texttt{datePublication}, mais \texttt{CommentaireDTO} omet ce champ, ce qui provoque l'affichage de \og Non défini \fg{} sur les commentaires dans \texttt{TicketDetailsModal.jsx}.
     \item \textbf{Paramètres d'URL partiellement ignorés dans \texttt{AdminTickets.jsx} :} certains liens du tableau de bord (\texttt{?priority=URGENTE}, \texttt{?keyword=...}, \texttt{?category=...}) ne sont pas tous initialisés dans l'état des filtres de \texttt{AdminTickets.jsx}.
-    \item \textbf{Incohérence de la priorité \texttt{URGENTE} :} plusieurs composants frontend et la contrainte SQL \texttt{V4} prévoient la valeur \texttt{URGENTE}, tandis que l'énumération backend \texttt{Priorite} ne définit que \texttt{BASSE}, \texttt{MOYENNE} et \texttt{HAUTE}.
+    \item \textbf{Incohérence de la priorité \texttt{URGENTE} :} plusieurs composants front-end et la contrainte SQL \texttt{V4} prévoient la valeur \texttt{URGENTE}, tandis que l'énumération back-end \texttt{Priorite} ne définit que \texttt{BASSE}, \texttt{MOYENNE} et \texttt{HAUTE}.
     \item \textbf{Durcissement sécuritaire et gestion d'erreurs à finaliser :}
     \begin{itemize}
-        \item \texttt{POST /api/tickets} accepte \texttt{createurId} en paramètre de requête au lieu de l'extraire du contexte de sécurité (\texttt{Authentication}) ;
+        \item \nolinkurl{POST /api/tickets} accepte \texttt{createurId} en paramètre de requête au lieu de l'extraire du contexte de sécurité (\texttt{Authentication}) ;
         \item les routes de lecture \nolinkurl{GET /api/tickets/**} ne vérifient pas encore l'appartenance côté serveur ;
         \item la garde restreignant les commentaires d'un technicien à ses propres tickets est commentée dans \texttt{CommentaireService} ;
-        \item \texttt{EmailService} intercepte les exceptions SMTP sans les propager, et \texttt{GlobalException\-Handler} mappe toute \texttt{RuntimeException} générique sur un code HTTP 404 ;
+        \item \texttt{EmailService} intercepte les exceptions SMTP sans les propager, et \texttt{Global\-ExceptionHandler} mappe toute \texttt{RuntimeException} générique sur un code HTTP 404 ;
         \item \texttt{application.yaml} conserve des valeurs de repli pour les identifiants de base de données et la clé JWT, qui doivent être exclusivement fournies par variables d'environnement en production.
     \end{itemize}
 \end{enumerate}
 
 \section{Conclusion}
 \label{sec:conclusion-chap5}
-Ce chapitre a présenté les tests automatisés backend (79 tests JUnit~5 / Mockito / MockMvc), les collections d'API (Postman et fichiers \texttt{.http}), les scénarios fonctionnels validés ainsi qu'une analyse rigoureuse des limites techniques identifiées dans le code actuel.
+Ce chapitre a présenté les tests automatisés back-end (79 tests JUnit~5 / Mockito / MockMvc), les collections d'API (Postman et fichiers \texttt{.http}), les scénarios fonctionnels validés ainsi qu'une analyse rigoureuse des limites techniques identifiées dans le code actuel.
 
 Le dernier chapitre dresse le bilan général du projet et expose les perspectives d'amélioration.

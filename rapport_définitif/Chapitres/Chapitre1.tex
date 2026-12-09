@@ -53,7 +53,7 @@ Pour atteindre cet objectif général, plusieurs objectifs spécifiques ont ét�
     \item Permettre l'ajout, la prévisualisation, le téléchargement et la suppression sécurisée des pièces jointes.
     \item Mettre en place des tableaux de bord adaptés aux trois profils ainsi que des graphiques et indicateurs de suivi pour l'administrateur.
     \item Faciliter la recherche et le filtrage multi-critères des tickets.
-    \item Assurer une communication structurée entre le frontend React et le backend Spring Boot via une API REST.
+    \item Assurer une communication structurée entre le front-end React et le back-end Spring Boot via une API REST.
 \end{itemize}
 
 \section{Acteurs du système}
@@ -97,7 +97,7 @@ L'administrateur assure la gestion globale et la supervision de la plateforme. I
 
 \section{Méthodologie de travail}
 \label{sec:methodologie}
-Pour mener à bien ce projet en équipe, nous avons adopté une approche \textbf{Agile itérative}, caractérisée par des livraisons progressives organisées par semaines et par fonctionnalités. À chaque itération, les besoins prioritaires ont été découpés en tâches réparties entre les quatre membres de l'équipe.
+Pour mener à bien ce projet en équipe, nous avons adopté une approche \textbf{Agile itérative}, caractérisée par des itérations courtes et des livraisons progressives par fonctionnalité. À chaque itération, les besoins prioritaires ont été découpés en tâches réparties entre les quatre membres de l'équipe.
 
 La collaboration et l'intégration continue du code ont été assurées grâce à \textbf{Git et GitHub}. Chaque module fonctionnel (modèle de données, authentification, workflow des tickets, catégories et commentaires, recherche et métriques, stockage des pièces jointes, tableaux de bord) a été développé sur une branche dédiée (\texttt{feature/...}) avant d'être vérifié puis fusionné dans la branche d'intégration \texttt{develop}, puis synchronisé sur \texttt{main}.
 
@@ -144,8 +144,8 @@ Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpe
         % Backlog initial
         \node (backlog) [box] {\textbf{Backlog Produit}\\[-1pt]\scriptsize Recueil et priorisation des besoins};
 
-        % Boucle Sprint itérative
-        \node (plan) [phase, below=0.9cm of backlog] {\textbf{1. Planification du Sprint}\\[-1pt]\scriptsize Découpage et répartition des tâches};
+        % Boucle d'itération
+        \node (plan) [phase, below=0.9cm of backlog] {\textbf{1. Planification de l'itération}\\[-1pt]\scriptsize Découpage et répartition des tâches};
         \node (conception) [phase, below left=0.8cm and -0.4cm of plan] {\textbf{2. Conception}\\[-1pt]\scriptsize API, modèle et maquettes};
         \node (dev) [phase, below right=0.8cm and -0.4cm of plan] {\textbf{3. Développement}\\[-1pt]\scriptsize Branches Git dédiées};
         \node (test) [phase, below=2.3cm of plan] {\textbf{4. Tests \& Intégration}\\[-1pt]\scriptsize Fusion sur \texttt{develop} et vérifications};
@@ -163,7 +163,7 @@ Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpe
         \draw[arrow] (revue) -- node[right, font=\scriptsize\sffamily] {Incrément validé} (release);
 
         % Boucle de rétroaction Agile
-        \draw[feedback] (revue.west) -- ++(-2.4cm,0) |- node[pos=0.25, left, align=center, font=\scriptsize\sffamily] {Sprint suivant\\(itération \&\\rétroaction)} (plan.west);
+        \draw[feedback] (revue.west) -- ++(-2.4cm,0) |- node[pos=0.25, left, align=center, font=\scriptsize\sffamily] {Itération suivante\\(rétroaction \&\\ajustements)} (plan.west);
 
     \end{tikzpicture}
     \caption{Cycle de développement itératif (approche Agile) adopté pour le projet}
@@ -177,9 +177,9 @@ Ce rapport est structuré en six chapitres présentant les différentes phases d
 \begin{itemize}[leftmargin=1.5em, itemsep=4pt]
     \item Le \textbf{chapitre 1} présente l'organisme d'accueil, le contexte général, la problématique, les objectifs, les acteurs et la méthodologie agile adoptée.
     \item Le \textbf{chapitre 2} est consacré à l'analyse et à la spécification des besoins fonctionnels et non fonctionnels, au diagramme des cas d'utilisation et à la matrice des droits d'accès.
-    \item Le \textbf{chapitre 3} détaille la conception technique de la solution : pile technologique, architecture générale, couches backend et frontend, modèle de base de données, diagramme de classes et diagrammes de séquence.
+    \item Le \textbf{chapitre 3} détaille la conception technique de la solution : pile technologique, architecture générale, couches back-end et front-end, modèle de base de données, diagramme de classes et diagrammes de séquence.
     \item Le \textbf{chapitre 4} décrit la phase de réalisation et illustre les principales interfaces et fonctionnalités développées pour chaque rôle.
-    \item Le \textbf{chapitre 5} est dédié aux tests et à la validation de l'application, en couvrant les tests unitaires/d'intégration backend, les tests d'API, les scénarios fonctionnels ainsi que les limites identifiées.
+    \item Le \textbf{chapitre 5} est dédié aux tests et à la validation de l'application, en couvrant les tests unitaires/d'intégration back-end, les tests d'API, les scénarios fonctionnels ainsi que les limites identifiées.
     \item Le \textbf{chapitre 6} dresse le bilan du projet, évalue l'atteinte des objectifs, synthétise les apports de cette expérience et propose des perspectives d'évolution.
 \end{itemize}
 

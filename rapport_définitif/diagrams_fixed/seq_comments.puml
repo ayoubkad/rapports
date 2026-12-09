@@ -4,7 +4,7 @@ autonumber
 
 actor "Utilisateur" as User
 actor "Technicien / Administrateur" as Staff
-participant "React (Frontend)" as Front
+participant "React (Front-end)" as Front
 participant "CommentaireController /\nCommentaireService" as Back
 database PostgreSQL
 

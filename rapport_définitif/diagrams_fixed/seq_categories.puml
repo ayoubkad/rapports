@@ -1,0 +1,42 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Utilisateur" as User
+actor "Administrateur" as Admin
+participant "React (Front-end)" as Front
+participant "SecurityConfig" as Sec
+participant "CategorieController /\nCategorieService" as Back
+database PostgreSQL
+
+== 1. Consultation des catégories (tout utilisateur authentifié) ==
+User -> Front : Ouvre le formulaire de création ou les filtres
+Front -> Back : GET /api/categories (Bearer JWT)
+activate Back
+Back -> PostgreSQL : CategorieRepository.findAll()
+PostgreSQL -->> Back : List<Categorie>
+Back -->> Front : 200 OK (List<CategorieDTO>)
+deactivate Back
+Front -->> User : Alimente dynamiquement la liste des catégories
+
+== 2. Création et suppression (Administrateur uniquement) ==
+Admin -> Front : Crée ou supprime une catégorie (/admin/categories)
+alt Création (POST /api/categories)
+    Front -> Back : POST /api/categories (CategorieDTO, Bearer JWT)
+    activate Back
+    Back -> Sec : Vérifie hasRole('ADMIN')
+    Sec -->> Back : Autorisé (403 sinon)
+    Back -> PostgreSQL : Vérifie existsByNomIgnoreCase(nom)
+    Back -> PostgreSQL : Enregistre Categorie
+    Back -->> Front : 201 Created (CategorieDTO)
+    deactivate Back
+else Suppression (DELETE /api/categories/{id})
+    Front -> Back : DELETE /api/categories/{id} (Bearer JWT)
+    activate Back
+    Back -> Sec : Vérifie hasRole('ADMIN')
+    Sec -->> Back : Autorisé (403 sinon)
+    Back -> PostgreSQL : Charge et supprime Categorie\n(échoue si liée à des tickets existants)
+    Back -->> Front : 204 No Content
+    deactivate Back
+end
+@enduml
