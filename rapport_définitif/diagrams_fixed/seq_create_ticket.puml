@@ -1,5 +1,12 @@
 @startuml
 skinparam shadowing false
+skinparam dpi 160
+skinparam defaultFontSize 16
+skinparam ParticipantPadding 8
+skinparam BoxPadding 5
+hide footbox
+skinparam maxMessageSize 200
+
 autonumber
 
 actor Utilisateur

@@ -14,7 +14,10 @@
 \usepackage{setspace}
 \usepackage[section]{placeins}
 \usepackage{float}
+\usepackage{flafter}
+\usepackage{pdflscape}
 \usepackage{booktabs}
+\usepackage{xltabular}
 % Autoriser un flottant plus haut en bas de page, pour qu'une figure
 % tienne sous le texte de sa section au lieu de sauter à la page suivante.
 \renewcommand{\topfraction}{0.92}
@@ -113,10 +116,11 @@
 
     % --- EN-TÊTE : LOGOS ET INFOS (GAUCHE & DROITE) ---
     \begin{minipage}[t]{0.58\textwidth}
+        \raggedright
         \includegraphics[height=1.6cm]{fstelogo.png}
         \vspace{0.2cm}\par
         \textbf{\large Université Moulay Ismaïl}\\[0.1cm]
-        \textbf{\large Faculté des Sciences et Techniques d'Errachidia}\\[0.1cm]
+        \textbf{\large Faculté des Sciences et Techniques d'\mbox{Errachidia}}\\[0.1cm]
         \textit{Cycle d'Ingénieur : Génie Informatique (GI)}
     \end{minipage}%
     \hfill
@@ -185,15 +189,19 @@
 \pagenumbering{roman}
 \tableofcontents
 \clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Liste des figures}
 \listoffigures
 \clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Liste des tableaux}
 \listoftables
-\clearpage
-\input{tkhrbi9at/Liste_abreviations}
 \clearpage
 \input{tkhrbi9at/Remerciements}
 \input{tkhrbi9at/Resume}
 \input{tkhrbi9at/Abstract}
+\clearpage
+\input{tkhrbi9at/Liste_abreviations}
 \clearpage
 
 % =========================================================

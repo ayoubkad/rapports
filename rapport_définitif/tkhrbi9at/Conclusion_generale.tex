@@ -1,7 +1,7 @@
 \chapter*{Conclusion générale}
 \addcontentsline{toc}{chapter}{Conclusion générale}
 
-Réalisé dans le cadre de notre stage au sein d'\textbf{Ahdigital Automation (AdoptAI)}, ce projet avait pour objectif de concevoir et de développer une plateforme web centralisée de gestion des demandes et incidents informatiques permettant d'organiser le support technique et d'en assurer la traçabilité.
+Le stage réalisé au sein d'\textbf{Ahdigital Automation (AdoptAI)} a abouti à une plateforme web centralisée de gestion des demandes et incidents informatiques. L'architecture livrée, la validation et les points restant à durcir sont synthétisés ci-dessous.
 
 La solution livrée repose sur une architecture découplée associant un front-end \textbf{React 19 / Vite 8} (mis en forme avec Tailwind CSS et Recharts) à une API REST \textbf{Java 17 / Spring Boot 3.2.5} connectée à \textbf{PostgreSQL} sur \textbf{Supabase} (six tables relationnelles et cinq scripts de migration \nolinkurl{V1} à \nolinkurl{V5}). Elle couvre le cycle de vie des tickets (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}) à travers trois portails dédiés (\texttt{USER}, \texttt{TECHNICIEN}, \texttt{ADMIN}) : création et suivi, auto-assignation et consultation en lecture seule entre collègues, gestion des catégories et indicateurs d'administration (dont le taux de résolution).
 
