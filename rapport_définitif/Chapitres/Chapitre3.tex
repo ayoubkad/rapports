@@ -11,7 +11,7 @@ L'objectif de cette phase est de définir l'architecture logicielle du système,
 \label{sec:tech}
 Le tableau~\ref{tab:technologies} récapitule les technologies, bibliothèques et versions déclarées employées dans le projet (issues de \texttt{pom.xml} et \texttt{package.json}).
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \singlespacing
     \caption{Technologies et bibliothèques utilisées dans le projet}
@@ -220,7 +220,7 @@ Le diagramme de classes (figure~\ref{fig:diagramme-classes}) représente la stru
 
 \section{Diagrammes de séquence}
 \label{sec:seqdiagrams}
-Les diagrammes de séquence ci-dessous modélisent les cinq flux principaux entre l'interface React, l'API REST Spring Boot et la base PostgreSQL : authentification, création de ticket, assignation, changement de statut et calcul des métriques administrateur. Les huit diagrammes de séquence complémentaires (consultation, recherche multi-critères, commentaires, catégories et opérations sur les pièces jointes) sont regroupés en annexe~\ref{ann:seq-secondaires}.
+Les diagrammes de séquence ci-dessous modélisent les cinq flux principaux entre l'interface React, l'API REST Spring Boot et la base PostgreSQL : authentification, création de ticket, assignation, changement de statut et calcul des métriques administrateur.
 
 \subsection{Authentification et vérification d'e-mail}
 Le scénario d'inscription, de vérification OTP et de connexion implémenté dans \texttt{AuthController} et \texttt{AuthService} est illustré par la figure~\ref{fig:seq-auth}. Lors de l'inscription (\nolinkurl{POST /api/auth/register}), le serveur force toujours le rôle \texttt{USER}, hache le mot de passe avec BCrypt et envoie un code OTP à 6 chiffres valable 10~minutes (\texttt{SecureRandom}). La validation sur \nolinkurl{POST /api/auth/verify-email} (avec renvoi limité à 60~s via \nolinkurl{/resend-verification}, HTTP 429) active le compte et délivre directement un jeton JWT dans \texttt{VerifyEmailResponseDTO}, tout comme \nolinkurl{POST /api/auth/login} une fois le compte vérifié et actif (HTTP 403 sinon).
@@ -245,9 +245,9 @@ Comme représenté sur la figure~\ref{fig:seq-creation-ticket}, la soumission d'
 \subsection{Assignation d'un ticket}
 L'auto-assignation par un technicien ou l'affectation par un administrateur s'appuie sur \nolinkurl{PUT /api/tickets/{id}/assigner?techId={techId}} (figure~\ref{fig:seq-assignation-ticket}), protégé par \nolinkurl{@PreAuthorize("hasAnyRole('TECHNICIEN', 'ADMIN')")}. \texttt{TicketService} rattache l'utilisateur cible au ticket et fait automatiquement basculer son statut de \texttt{NOUVEAU} vers \texttt{EN\_COURS} avant d'enregistrer la mise à jour dans PostgreSQL (HTTP 200 OK).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{seq-assigner.png}
+    \includegraphics[width=0.88\textwidth]{seq-assigner.png}
     \caption{Diagramme de séquence du processus d'assignation d'un ticket}
     \label{fig:seq-assignation-ticket}
 \end{figure}
@@ -255,9 +255,9 @@ L'auto-assignation par un technicien ou l'affectation par un administrateur s'ap
 \subsection{Changement de statut}
 La progression du cycle de vie d'un ticket est assurée par les routes \nolinkurl{PUT /api/tickets/{id}/statut?statutTicket={statut}}, \nolinkurl{/cloturer} et \nolinkurl{/rouvrir}, réservées aux rôles \texttt{TECHNICIEN} et \texttt{ADMIN} (figure~\ref{fig:seq-changement-statut}). Le service met à jour le statut (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}) ainsi que les horodatages \texttt{dateResolution} et \texttt{dateCloture}, la réouverture via \nolinkurl{/rouvrir} réinitialisant \texttt{dateCloture} à \texttt{null}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{seq-statut.png}
+    \includegraphics[width=0.88\textwidth]{seq-statut.png}
     \caption{Diagramme de séquence du processus de changement de statut}
     \label{fig:seq-changement-statut}
 \end{figure}
