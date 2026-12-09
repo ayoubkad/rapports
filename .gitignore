@@ -10,3 +10,8 @@ rapport_définitif/out/
 *.synctex.gz
 *.fdb_latexmk
 *.fls
+_backup/
+_fig_embedded.png
+_pdfcheck_usecase.pdf
+/rapport_définitif/main.pdf
+/texput.pdf
