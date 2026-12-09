@@ -1,213 +1,212 @@
 \chapter{Réalisation de l'application}
+\label{chap:realisation}
+
 \section{Introduction}
-Après avoir présenté dans le chapitre précédent les technologies utilisées ainsi que la conception et l’architecture du système, ce chapitre est consacré à la réalisation de l’application Helpdesk.
+\label{sec:intro4}
+Après avoir présenté dans le chapitre précédent les technologies retenues ainsi que l'architecture et les diagrammes de conception du système, ce chapitre est consacré à la réalisation concrète de l'application Helpdesk.
 
-Nous présentons les principales étapes de développement ainsi que les fonctionnalités mises en œuvre. Cette partie décrit notamment la réalisation du frontend et du backend, l’authentification et la gestion des utilisateurs, la gestion des tickets, des catégories, des commentaires et des pièces jointes, ainsi que les différents tableaux de bord selon les rôles des utilisateurs.
+Nous décrivons l'environnement de développement, l'implémentation du backend Spring Boot et du frontend React, puis nous présentons les principales fonctionnalités et interfaces réalisées pour les trois profils d'utilisateurs : Demandeur, Technicien et Administrateur.
 
-Des captures d’écran sont également présentées afin d’illustrer les principales interfaces et fonctionnalités développées.
 \section{Environnement de développement}
-La réalisation de l’application a été effectuée dans un environnement de développement basé sur plusieurs outils et technologies adaptés au développement d’une application web moderne.
+\label{sec:envdev}
+Le développement a été réalisé dans un environnement moderne reposant sur des outils standards :
+\begin{itemize}
+    \item \textbf{Frontend :} React 19.2.8 avec Vite 8.2.0, Tailwind CSS 3.4.3 pour le stylage, React Router 7.18.2 pour le routage protégé par rôle, Axios 1.19.0 pour les appels REST et Recharts 3.10.1 pour les graphiques.
+    \item \textbf{Backend :} Java 17 et Spring Boot 3.2.5 (Web, Data JPA, Security, Validation, Mail) avec Maven, Lombok 1.18.36 et JJWT 0.11.5.
+    \item \textbf{Base de données :} PostgreSQL hébergé sur Supabase.
+    \item \textbf{Outils de développement et collaboration :} Visual Studio Code, IntelliJ IDEA, Git, GitHub et Postman.
+\end{itemize}
 
-Le frontend a été développé avec \textbf{React}, en utilisant \textbf{Vite} comme outil de développement et de construction. Les échanges avec le backend sont réalisés à l’aide d’\textbf{Axios}, tandis que \textbf{ React Router} permet de gérer la navigation entre les différentes interfaces de l’application.
-
-Le backend a été développé en \textbf{Java avec Spring Boot}. Il expose des API REST permettant au frontend de communiquer avec les différentes fonctionnalités de l’application. La sécurité et l’authentification sont assurées à l’aide de \textbf{Spring Security} et des \textbf{JWT (JSON Web Tokens)}.
-
-Les données sont stockées dans une base de données \textbf{PostgreSQL hébergée avec Supabase.}
-
-Pour le développement et la collaboration, nous avons principalement utilisé \textbf{Visual Studio Code, IntelliJ IDEA, Git et GitHub.}
 \section{Réalisation du backend}
-Le backend constitue la partie serveur de l’application. Il assure la gestion de la logique métier, le traitement des requêtes envoyées par le frontend et l’accès aux données stockées dans la base de données.
+\label{sec:realback}
+Le backend constitue le cœur métier et sécuritaire de l'application. Structuré selon les couches présentées au chapitre~3, il expose sept contrôleurs REST principaux (\texttt{AuthController}, \texttt{TicketController}, \texttt{CategorieController}, \texttt{CommentaireController}, \texttt{AttachementController}, \texttt{UserController}, \texttt{AdminController}) et centralise la gestion des erreurs dans \texttt{GlobalExceptionHandler}.
 
-L’application backend a été développée avec Spring Boot en suivant une organisation en plusieurs couches. Les contrôleurs reçoivent les requêtes HTTP, les services assurent le traitement de la logique métier et les repositories permettent d’interagir avec la base de données.
-
-Plusieurs API REST ont été développées afin de gérer les principales fonctionnalités de l’application, notamment l’authentification, les utilisateurs, les tickets, les catégories, les commentaires et les pièces jointes.
-
-Cette organisation permet de séparer les responsabilités entre les différentes parties du backend et facilite ainsi la maintenance et l’évolution de l’application.
-\subsection{Authentification et gestion des utilisateurs}
-L’application intègre un système d’authentification permettant aux utilisateurs de créer un compte et d’accéder à l’application à l’aide de leurs identifiants.
-
-Après l’inscription, l’adresse e-mail de l’utilisateur doit être vérifiée avant de pouvoir accéder à l’application. Un code de vérification est envoyé à l’adresse e-mail fournie lors de la création du compte, puis l’utilisateur doit saisir ce code afin de confirmer son adresse e-mail. Une fois la vérification réussie, l’utilisateur peut se connecter à l’application et accéder à l’espace correspondant à son rôle.
-
-La sécurité est assurée par Spring Security et l’utilisation de JSON Web Tokens (JWT). Après une authentification réussie, un token est généré et utilisé pour authentifier les requêtes suivantes envoyées au serveur.
-La gestion des rôles permet également d'adapter les fonctionnalités accessibles à chaque utilisateur. Trois rôles principaux sont pris en compte : \textbf{Utilisateur, Technicien et Administrateur.}
-
-Cette gestion permet de contrôler l’accès aux différentes fonctionnalités de l’application selon les responsabilités de chaque acteur.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{Images/Screenshot 2026-09-07 215224.png}
-    \caption{Interface de connexion}
-    \label{fig:classD}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{Images/registre.png}
-    \caption{Interface d'inscription}
-    \label{fig:classD}
-\end{figure}
+\subsection{Authentification, vérification OTP et gestion des utilisateurs}
+\label{subsec:auth-real}
+Le module d'authentification implémente le cycle complet d'inscription et de connexion sécurisée :
+\begin{enumerate}
+    \item Lors de l'inscription (\nolinkurl{/register}), le backend force systématiquement le rôle \texttt{USER}, chiffre le mot de passe via \texttt{BCryptPasswordEncoder}, génère un code OTP à 6 chiffres et enregistre son empreinte BCrypt avec une durée de validité de 10 minutes.
+    \item L'utilisateur saisit ce code sur l'interface de vérification d'e-mail (\nolinkurl{/verify-email}) ; en cas de besoin, un renvoi est possible avec un délai anti-spam de 60 secondes. Dès la validation réussie, un jeton JWT HS512 est généré et retourné pour connecter automatiquement l'utilisateur.
+    \item À la connexion (\nolinkurl{/login}), le backend bloque les comptes non vérifiés ou désactivés (\texttt{actif = false}) par un code HTTP 403 explicite. Sur chaque requête ultérieure, \texttt{JwtAuthenticationFilter} vérifie la signature du jeton et recharge l'état actif et les droits de l'utilisateur depuis PostgreSQL.
+\end{enumerate}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/verificationemail.png}
-    \caption{Interface de vérification de l’adresse e-mail}
-    \label{fig:classD}
+    \includegraphics[width=0.82\textwidth]{Screenshot 2026-09-07 215224.png}
+    \caption{Interface de connexion de la plateforme AdoptAI Helpdesk}
+    \label{fig:ui-login}
 \end{figure}
+
+\noindent\textit{Précision :} l'intitulé « Helpdesk Intelligent » et le nom « AdoptAI Helpdesk » affichés sur l'interface de connexion (figure~\ref{fig:ui-login}) correspondent à l'identité visuelle de l'entreprise d'accueil (\textbf{AdoptAI}) et ne désignent pas de moteur d'intelligence artificielle intégré dans cette version.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/userdashboard.png}
-    \caption{Dashboard de l'utilisateur}
-    \label{fig:classD}
+    \includegraphics[width=0.82\textwidth]{registre.png}
+    \caption{Interface d'inscription d'un nouvel utilisateur}
+    \label{fig:ui-register}
 \end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{verificationemail.png}
+    \caption{Interface de vérification de l'adresse e-mail par code OTP à 6 chiffres}
+    \label{fig:ui-verify-email}
+\end{figure}
+
 \section{Réalisation du frontend}
-Le frontend constitue la partie visible de l’application avec laquelle les utilisateurs interagissent. Il a été développé avec React afin de créer une interface dynamique, organisée et adaptée aux différents rôles.
+\label{sec:realfront}
+Le frontend React s'appuie sur \texttt{AuthContext} pour conserver les informations de session dans \texttt{localStorage} et sur \texttt{ProtectedRoute} pour rediriger automatiquement chaque utilisateur selon son rôle vers \nolinkurl{/dashboard} (\texttt{USER}), \nolinkurl{/technician} (\texttt{TECHNICIEN}) ou \nolinkurl{/admin} (\texttt{ADMIN}).
 
-L’interface est composée de plusieurs pages et composants réutilisables. La navigation entre les différentes pages est assurée par React Router, tandis qu’Axios est utilisé pour communiquer avec les API REST du backend.
+Un intercepteur Axios centralisé dans \texttt{api.js} attache automatiquement l'en-tête \texttt{Authorization: Bearer <token>} à chaque appel et déconnecte immédiatement l'utilisateur vers \nolinkurl{/login} avec un message explicatif si le serveur renvoie un code 403 indiquant la désactivation du compte.
 
-Une attention particulière a été accordée à l’organisation des composants et à la séparation des différentes fonctionnalités afin de faciliter la maintenance et l’évolution de l’application.
-
-Les interfaces proposées sont adaptées au rôle de l’utilisateur connecté et permettent d’accéder aux fonctionnalités qui lui sont autorisées.
 \section{Gestion des tickets}
+\label{sec:real-tickets}
+La gestion des tickets couvre la déclaration, la consultation, le filtrage multi-critères (par mot-clé avec \textit{debounce}, statut, catégorie et priorité) et l'ensemble du cycle de vie (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}).
 
-La gestion des tickets constitue la fonctionnalité principale de l’application Helpdesk. Elle permet aux utilisateurs de signaler un problème ou de formuler une demande d’assistance informatique.
+Lors de la création depuis la modale \texttt{NouveauTicketModal} (ou la page \texttt{CreateTicket}), l'utilisateur renseigne le titre, la catégorie, la priorité et la description, et peut joindre jusqu'à 5 fichiers. Les détails complets sont affichés dans \texttt{TicketDetailsModal}, qui adapte dynamiquement ses contrôles selon le rôle connecté et l'état du ticket.
 
-Lors de la création d’un ticket, l’utilisateur renseigne les informations nécessaires, notamment le titre, la description, la priorité et la catégorie du ticket.
-
-Une fois créé, le ticket est enregistré dans la base de données et peut être consulté et traité selon les droits de l’utilisateur connecté.
-
-Les techniciens peuvent consulter les tickets qui leur sont destinés, modifier leur état et assurer leur traitement jusqu’à leur résolution. Les administrateurs disposent également de fonctionnalités permettant de superviser et de gérer les tickets.
-
-L’application permet ainsi d’assurer un suivi du ticket tout au long de son cycle de traitement.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/creeticket.png}
-    \caption{Interface de création d’un ticket}
-    \label{fig:classD}
+    \includegraphics[width=0.82\textwidth]{creeticket.png}
+    \caption{Interface modale de création d'un ticket}
+    \label{fig:ui-create-ticket}
 \end{figure}
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/listeticket.png}
-    \caption{Liste des tickets}
-    \label{fig:classD}
+    \includegraphics[width=0.88\textwidth]{listeticket.png}
+    \caption{Liste des tickets dans l'espace demandeur}
+    \label{fig:ui-ticket-list}
 \end{figure}
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/ticketdetails.png}
-    \caption{Détails d’un ticket}
-    \label{fig:classD}
+    \includegraphics[width=0.88\textwidth]{ticketdetails.png}
+    \caption{Fenêtre détaillée d'un ticket (\texttt{TicketDetailsModal})}
+    \label{fig:ui-ticket-details}
 \end{figure}
+
 \section{Gestion des catégories et priorités}
-Afin de faciliter l’organisation et le traitement des demandes, l’application permet de classer les tickets selon différentes catégories et niveaux de priorité.
+\label{sec:real-cat-prio}
+Afin d'organiser le traitement des incidents, les tickets sont rattachés à des catégories alimentées dynamiquement depuis \nolinkurl{GET /api/categories} (\textit{Matériel}, \textit{Logiciel}, \textit{Réseau \& Connexion}, \textit{Accès \& Comptes}, etc.) ainsi qu'à un niveau de priorité (\texttt{BASSE}, \texttt{MOYENNE}, \texttt{HAUTE} côté backend).
 
-Lors de la création d’un ticket, l’utilisateur peut sélectionner la catégorie correspondant à son problème ainsi que son niveau de priorité.
-
-Les catégories permettent de regrouper les demandes par type de problème, tandis que la priorité permet d’indiquer le niveau d’urgence du ticket.
-
-Ces informations facilitent le travail des techniciens et permettent une meilleure organisation des demandes d’assistance.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/categorie.png}
-    \caption{Catégorie et priorité d’un ticket}
-    \label{fig:classD}
+    \includegraphics[width=0.82\textwidth]{categorie.png}
+    \caption{Sélection dynamique de la catégorie et de la priorité lors de la création d'un ticket}
+    \label{fig:ui-categories-priority}
 \end{figure}
+
 \section{Gestion des commentaires et des échanges}
-L’application intègre un système de commentaires permettant aux différents acteurs d’échanger autour d’un ticket.
+\label{sec:real-comments}
+L'espace d'échange intégré à \texttt{TicketDetailsModal} permet aux utilisateurs et aux intervenants de dialoguer autour d'un incident. Les techniciens et administrateurs peuvent marquer un message comme \textbf{note interne} (\texttt{estInterne = true}) ; ces notes sont filtrées côté serveur par \texttt{CommentaireService} afin de rester strictement invisibles au demandeur. Lorsque le ticket passe au statut \texttt{CLOTURE}, le formulaire de commentaire est verrouillé côté interface et refusé côté API (HTTP 409 Conflict).
 
-Les utilisateurs peuvent ajouter des informations complémentaires à leur demande, tandis que les techniciens peuvent communiquer avec eux afin de demander des précisions ou d’apporter des informations concernant le traitement du problème.
-
-Un mécanisme de notes internes peut également être utilisé pour permettre aux techniciens et aux administrateurs d’échanger des informations qui ne sont pas destinées à l’utilisateur.
-
-Cette fonctionnalité facilite la communication et permet de conserver l’historique des échanges associés à chaque ticket.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/commentaire.png}
-    \caption{creation d'un commentaire}
-    \label{fig:classD}
+    \includegraphics[width=0.85\textwidth]{commentaire.png}
+    \caption{Section d'historique et de rédaction d'un commentaire sur un ticket}
+    \label{fig:ui-comments}
 \end{figure}
+
 \section{Gestion des pièces jointes}
+\label{sec:real-attachments}
+Le composant \texttt{FileDropzone} et la section pièces jointes de \texttt{TicketDetailsModal} permettent de téléverser des fichiers par sélection ou glisser-déposer (formats \texttt{PNG}, \texttt{JPG}, \texttt{JPEG}, \texttt{PDF}, \texttt{DOCX} jusqu'à 5 Mo).
 
-L’application permet d’associer des pièces jointes aux tickets afin de faciliter
-la transmission d’informations nécessaires au traitement des incidents.
+Côté backend, \texttt{FileStorageService} enregistre les fichiers sur le disque local sous \nolinkurl{./uploads/tickets/ticket-{id}/} avec un préfixe UUID et une vérification anti-\textit{Path Traversal}, tandis que la base PostgreSQL ne stocke que les métadonnées. L'interface offre également un aperçu sécurisé dans le navigateur (images, PDF, texte via \texttt{Blob} authentifié), le téléchargement et la suppression (réservée à l'auteur du dépôt ou à l'administrateur).
 
-Lors de la création ou du suivi d’un ticket, un utilisateur autorisé peut ajouter
-un fichier à l’aide d’une interface de téléchargement ou par glisser-déposer.
-Les fichiers associés au ticket sont ensuite affichés dans la section dédiée
-aux pièces jointes.
-
-Pour des raisons de sécurité et de maîtrise de l’espace de stockage, certaines
-extensions de fichiers sont autorisées et une taille maximale est appliquée.
-Les métadonnées du fichier, telles que son nom, son type, sa taille et son
-emplacement, sont enregistrées dans la base de données, tandis que le fichier
-est conservé dans le système de stockage prévu par l’application.
-
-Les utilisateurs autorisés peuvent consulter et télécharger les fichiers associés
-à leurs tickets. Les droits d’accès aux pièces jointes sont contrôlés côté backend
-afin d’empêcher l’accès à des fichiers appartenant à des tickets non autorisés.
-
-Cette fonctionnalité facilite ainsi l’échange de documents et d’informations
-complémentaires nécessaires au traitement des demandes d’assistance.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/attachement.png}
-    \caption{zone de téléchargement/drag et drop.}
-    \label{fig:classD}
+    \includegraphics[width=0.88\textwidth]{attachement.png}
+    \caption{Liste des pièces jointes associées à un ticket et actions disponibles}
+    \label{fig:ui-attachments}
 \end{figure}
-\section{Tableaux de bord}
 
-Afin de faciliter le suivi de l’activité, plusieurs tableaux de bord ont été développés en fonction du rôle de l’utilisateur.
+\section{Tableaux de bord par rôle}
+\label{sec:real-dashboards}
+Chaque acteur accède à un tableau de bord adapté à ses missions :
+\begin{itemize}
+    \item \textbf{Tableau de bord Utilisateur (\texttt{Dashboard}) :} présente un bandeau d'accueil personnalisé, une barre de progression du cycle de vie, quatre indicateurs clés (total, en attente, en cours, résolus) et la grille paginée de ses tickets (figure~\ref{fig:ui-dashboard-user}).
+    \item \textbf{Tableau de bord Technicien (\texttt{TechnicianDashboard}) :} propose quatre KPI, une alerte pour les tickets urgents non assignés et trois onglets distincts : \textit{Mes tickets}, \textit{Tickets disponibles} (avec bouton d'auto-assignation rapide) et \textit{Autres techniciens} en mode lecture seule (figure~\ref{fig:ui-dashboard-tech}).
+    \item \textbf{Tableau de bord Administrateur (\texttt{AdminDashboard}) :} s'intègre dans un portail unifié (\texttt{AdminLayout}, \texttt{AdminSidebar}, \texttt{AdminHeader}) offrant des indicateurs de supervision, des graphiques interactifs Recharts (tendance temporelle, répartition par statut, priorité et catégorie, figure~\ref{fig:ui-charts-prio-cat}), la charge des techniciens et un export CSV côté client (figure~\ref{fig:ui-dashboard-admin}).
+\end{itemize}
 
-Le tableau de bord de l’utilisateur permet notamment de consulter ses tickets et de suivre leur état.
-
-Le tableau de bord du technicien fournit une vue adaptée au traitement des demandes qui lui sont attribuées. Il permet de suivre les tickets et leur évolution.
-
-Le tableau de bord administrateur offre une vision globale de l’activité de la plateforme. Il permet notamment de consulter différents indicateurs concernant les tickets, leur état et leur répartition.
-
-Des indicateurs et représentations graphiques peuvent être utilisés afin de faciliter la compréhension des données et d’offrir une vue synthétique de l’activité du service Helpdesk.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/userdashboard.png}
-    \caption{Dashboard de l'utilisateur.}
-    \label{fig:classD}
+    \includegraphics[width=0.9\textwidth]{userdashboard.png}
+    \caption{Tableau de bord de l'utilisateur demandeur}
+    \label{fig:ui-dashboard-user}
 \end{figure}
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/dashboardtech.png}
-    \caption{Dashboard de techencien.}
-    \label{fig:classD}
+    \includegraphics[width=0.9\textwidth]{dashboardtech.png}
+    \caption{Tableau de bord du technicien}
+    \label{fig:ui-dashboard-tech}
 \end{figure}
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/cat+prio.png}
-    \caption{graphique des tickets par catégorie et par priorité.}
-    \label{fig:classD}
+    \includegraphics[width=0.9\textwidth]{cat+prio.png}
+    \caption{Graphiques de répartition des tickets par priorité (à gauche) et par catégorie (à droite)}
+    \label{fig:ui-charts-prio-cat}
 \end{figure}
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/dahsboardadmin.png}
-    \caption{Dashboard de l'administrateur.}
-    \label{fig:classD}
+    \includegraphics[width=0.9\textwidth]{dahsboardadmin.png}
+    \caption{Tableau de bord de supervision de l'administrateur}
+    \label{fig:ui-dashboard-admin}
 \end{figure}
+
+\section{Vues d'administration avancées}
+\label{sec:real-admin-views}
+En complément du tableau de bord principal, le portail administrateur (\nolinkurl{/admin/*}) regroupe quatre écrans spécialisés reliés aux API d'administration.
+
+\subsection{Gestion des utilisateurs (\texttt{AdminUsers})}
+\label{subsec:admin-users}
+Accessible via \nolinkurl{/admin/users}, cette interface consomme \nolinkurl{GET /api/users} et \nolinkurl{PUT /api/users/{id}}. Elle permet de rechercher des comptes par nom ou e-mail, de filtrer par rôle et statut actif/inactif, de modifier le profil ou le rôle d'un utilisateur via \texttt{EditUserModal}, et d'activer ou de désactiver un compte via \texttt{ConfirmationModal}. Les comptes administrateurs sont épinglés en tête de liste et protégés contre la modification directe dans l'interface.
+
+\todo{Insérer la capture d'écran de la page \textbf{Gestion des utilisateurs} (\nolinkurl{/admin/users}) montrant la liste des comptes, les badges de rôle et les actions d'édition/activation.}
+
+\subsection{Gestion des catégories (\texttt{AdminCategories})}
+\label{subsec:admin-categories}
+Accessible via \nolinkurl{/admin/categories}, cet écran s'appuie sur \nolinkurl{GET /api/categories}, \nolinkurl{POST /api/categories} et \nolinkurl{DELETE /api/categories/{id}}. L'administrateur peut créer de nouvelles catégories via \texttt{CategoryModal} (avec contrôle d'unicité insensible à la casse côté serveur) et supprimer les catégories inutilisées ; si une catégorie est déjà liée à des tickets existants, l'API intercepte la violation d'intégrité et bloque la suppression.
+
+\todo{Insérer la capture d'écran de la page \textbf{Catégories d'incidents} (\nolinkurl{/admin/categories}) illustrant la liste des catégories et le bouton d'ajout/suppression.}
+
+\subsection{Supervision et réassignation des tickets (\texttt{AdminTickets})}
+\label{subsec:admin-tickets}
+Accessible via \nolinkurl{/admin/tickets}, cette vue affiche l'ensemble des tickets dans un tableau paginé muni de filtres multi-critères (\texttt{AdminFilters}). Depuis \texttt{TicketDetailsModal}, l'administrateur peut assigner ou réassigner un ticket à n'importe quel technicien (\nolinkurl{PUT /api/tickets/{id}/assigner?techId=...}) et intervenir sur son statut (\texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE} ou réouverture).
+
+\todo{Insérer la capture d'écran de la page \textbf{Supervision des tickets} (\nolinkurl{/admin/tickets}) montrant le tableau global, les filtres et l'ouverture d'un ticket pour réassignation.}
+
+\subsection{Suivi de la charge des techniciens (\texttt{AdminTechnicians})}
+\label{subsec:admin-technicians}
+Accessible via \nolinkurl{/admin/technicians}, cette page croise la liste des utilisateurs de rôle \texttt{TECHNICIEN} avec les tickets récupérés afin d'afficher, pour chaque intervenant, le nombre total de tickets assignés, les tickets en cours, résolus, clôturés ainsi que le taux de résolution individuel.
+
+\todo{Insérer la capture d'écran de la page \textbf{Techniciens \& Performance} (\nolinkurl{/admin/technicians}) présentant les cartes de charge et taux de résolution des techniciens.}
+
 \section{Gestion des droits d'accès}
-La gestion des droits d’accès permet de garantir que chaque utilisateur accède uniquement aux fonctionnalités correspondant à son rôle.
+\label{sec:real-rbac}
+Le contrôle des accès repose sur une double barrière :
+\begin{itemize}
+    \item \textbf{Côté frontend :} \texttt{ProtectedRoute} bloque l'accès aux routes non autorisées selon le rôle stocké, et \texttt{TicketDetailsModal} active un mode lecture seule lorsque l'intervenant consulte le ticket d'un collègue ou un ticket clôturé.
+    \item \textbf{Côté backend :} \texttt{SecurityConfig} restreint les routes d'écriture sur les catégories à \texttt{ROLE\_ADMIN}, \texttt{@EnableMethodSecurity} applique \texttt{@PreAuthorize} sur \texttt{AdminController}, \texttt{UserController} et les transitions de tickets dans \texttt{TicketController}, tandis que \texttt{FileStorageService} et \texttt{CommentaireService} vérifient les habilitations sur les pièces jointes et notes internes.
+\end{itemize}
 
-L’utilisateur dispose d’un accès aux fonctionnalités liées à la création et au suivi de ses demandes. Le technicien dispose de fonctionnalités supplémentaires liées au traitement des tickets. L’administrateur bénéficie d’un accès plus large aux fonctionnalités de gestion et de supervision de la plateforme.
-
-Cette séparation des responsabilités permet de renforcer la sécurité de l’application et d’éviter les accès non autorisés aux fonctionnalités sensibles.
 \section{Exemple de fonctionnement complet}
+\label{sec:real-workflow-exemple}
+Pour illustrer l'enchaînement complet entre les couches, considérons le traitement d'un incident réseau :
+\begin{enumerate}
+    \item L'utilisateur s'inscrit, confirme son adresse e-mail avec le code OTP reçu puis accède à \nolinkurl{/dashboard}.
+    \item Il crée un nouveau ticket de priorité \texttt{HAUTE} dans la catégorie \textit{Réseau \& Connexion} et y joint une capture d'erreur (\texttt{.png}).
+    \item Le ticket apparaît au statut \texttt{NOUVEAU} dans l'onglet \textit{Tickets disponibles} du technicien, qui se l'assigne ; le ticket passe automatiquement à \texttt{EN\_COURS}.
+    \item Le technicien ajoute une note interne pour documenter son diagnostic, répond au demandeur par un commentaire public, puis marque le ticket comme \texttt{RESOLU} et enfin \texttt{CLOTURE}.
+    \item L'administrateur observe l'impact de ce traitement dans les indicateurs et graphiques de son tableau de bord.
+\end{enumerate}
 
-
-Pour illustrer le fonctionnement global de l’application, considérons le scénario de création et de traitement d’un ticket.
-
-L’utilisateur commence par s’authentifier sur la plateforme. Après connexion, il accède à son espace personnel et crée un nouveau ticket en renseignant son titre, sa description, sa catégorie et sa priorité.
-
-Le ticket est ensuite enregistré dans la base de données et devient disponible pour son traitement. Le technicien peut consulter les informations du ticket, échanger avec l’utilisateur à travers les commentaires et modifier son statut en fonction de l’avancement du traitement.
-
-Une fois le problème résolu, le ticket peut être marqué comme résolu. L’utilisateur peut alors consulter l’évolution et l’état final de sa demande.
-
-Ce scénario montre l’interaction entre les différentes composantes de l’application : interface frontend, API backend, système d’authentification et base de données.
 \section{Conclusion}
-Ce chapitre a présenté la réalisation de l’application Helpdesk ainsi que les principales fonctionnalités développées.
+\label{sec:conclusion-chap4}
+Ce chapitre a présenté les principales réalisations techniques et graphiques de la plateforme Helpdesk pour les trois profils d'utilisateurs.
 
-La mise en œuvre a permis d’intégrer les différents composants du système, notamment l’authentification, la gestion des utilisateurs, la création et le suivi des tickets, les commentaires, les pièces jointes, les tableaux de bord ainsi que les mécanismes de recherche et de filtrage.
-
-Les différentes interfaces ont été adaptées aux rôles des utilisateurs afin de proposer une expérience cohérente et de garantir une gestion appropriée des droits d’accès.
-
-Le chapitre suivant sera consacré aux tests réalisés afin de vérifier le bon fonctionnement de l’application et de valider les fonctionnalités développées.
+Le chapitre suivant est consacré aux tests automatisés et fonctionnels réalisés pour valider le système ainsi qu'aux limites identifiées.

@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Technicien / Administrateur" as Actor
+participant "React (Frontend)" as Front
+participant "Spring Security\n(@PreAuthorize)" as Sec
+participant "TicketController /\nTicketService" as Back
+database PostgreSQL
+
+Actor -> Front : Demande l'assignation du ticket à un technicien
+Front -> Back : PUT /api/tickets/{id}/assigner?techId={techId}\n(Header: Authorization Bearer JWT)
+activate Back
+Back -> Sec : Contrôle hasAnyRole('TECHNICIEN', 'ADMIN')
+alt Rôle non autorisé (USER)
+    Sec -->> Back : AccessDeniedException
+    Back -->> Front : 403 Forbidden
+else Rôle autorisé
+    Sec -->> Back : Autorisé
+    Back -> PostgreSQL : Charge Ticket(id) et User(techId)
+    Back -> Back : ticket.assignerTechnicien(tech)\n(si status == NOUVEAU -> EN_COURS)
+    Back -> PostgreSQL : Sauvegarde Ticket mis à jour
+    PostgreSQL -->> Back : Ticket sauvegardé
+    Back -->> Front : 200 OK (TicketDTO mis à jour)
+end
+deactivate Back
+Front -->> Actor : Actualise l'affichage du ticket
+@enduml

@@ -1,175 +1,174 @@
 \chapter{Analyse et spécification des besoins}
 \label{chap:analyse}
+
 \section{Introduction}
 \label{sec:intro2}
-Après avoir présenté le contexte général du projet et les objectifs de la solution dans le chapitre précédent, ce chapitre est consacré à l’analyse et à la spécification des besoins de notre plateforme Helpdesk.
+Après avoir présenté le contexte général du projet et les objectifs de la solution dans le chapitre précédent, ce chapitre est consacré à l'analyse et à la spécification des besoins de la plateforme Helpdesk.
 
-Cette étape permet d’identifier les différents acteurs qui interagissent avec le système, de déterminer leurs besoins et de définir les fonctionnalités que l’application doit fournir. Nous présentons également les besoins non fonctionnels liés notamment à la sécurité, aux performances et à l’ergonomie de la solution.
+Cette étape permet d'identifier les différents acteurs qui interagissent avec le système, de préciser leurs besoins et de définir les exigences fonctionnelles et non fonctionnelles de l'application. Enfin, les principales interactions sont synthétisées à travers un diagramme de cas d'utilisation, une description des scénarios clés et une matrice des droits d'accès.
 
-Enfin, les principales interactions entre les utilisateurs et le système sont représentées à travers un diagramme de cas d’utilisation.
 \section{Besoins fonctionnels}
 \label{sec:besoinsfonctionnels}
-Les besoins fonctionnels décrivent les services et les fonctionnalités que la plateforme doit fournir aux différents acteurs. Ils ont été définis à partir des objectifs du projet et des besoins identifiés lors de l’analyse.
-Les principaux besoins fonctionnels de notre système sont les suivants :
+Les besoins fonctionnels décrivent les services que la plateforme doit fournir aux différents acteurs. Les principaux besoins identifiés sont les suivants :
 \begin{itemize}
-    \item \textbf{BF01 – Gestion des comptes :} Le système doit permettre aux utilisateurs de créer un compte et de se connecter à la plateforme.
-    \item \textbf{BF02 – Authentification :} Le système doit vérifier les informations d’authentification et permettre l’accès aux fonctionnalités selon le rôle de l’utilisateur.
-    \item \textbf{BF03 – Gestion des rôles :} Le système doit différencier les utilisateurs, les techniciens et les administrateurs et appliquer les droits correspondant à chaque rôle.
-    \item \textbf{BF04 – Création des tickets :} L’utilisateur doit pouvoir créer un ticket en renseignant les informations nécessaires, notamment le titre, la description, la priorité et la catégorie.
-    \item \textbf{BF05 – Consultation des tickets :} L’utilisateur doit pouvoir consulter ses propres tickets et leur état d’avancement.
-    \item \textbf{BF06 – Traitement des tickets :} Le technicien doit pouvoir consulter et traiter les tickets qui lui sont attribués.
-    \item \textbf{BF07 – Gestion des statuts :} Le système doit permettre de suivre l’évolution d’un ticket à travers différents statuts.
-    \item \textbf{BF08 – Gestion des priorités :} Les tickets doivent pouvoir être associés à un niveau de priorité afin de faciliter leur traitement.
-    \item \textbf{BF09 – Gestion des catégories :} Les tickets doivent être associés à des catégories permettant de classer les demandes et les incidents.
-    \item \textbf{BF10 – Gestion des commentaires :} Les utilisateurs autorisés doivent pouvoir ajouter des commentaires à un ticket afin de faciliter la communication autour de celui-ci.
-    \item \textbf{BF11 – Gestion des pièces jointes :} Le système doit permettre l’ajout et la consultation de fichiers associés aux tickets selon les droits de l’utilisateur.
-    \item \textbf{BF12 – Recherche et filtrage :} Le système doit permettre de rechercher et de filtrer les tickets selon différents critères.
-    \item \textbf{BF13 – Tableaux de bord :} Le système doit proposer des tableaux de bord adaptés aux différents profils d’utilisateurs.
-    \item \textbf{BF14 – Statistiques :} L’administrateur doit pouvoir consulter des indicateurs et des statistiques permettant de suivre l’activité de la plateforme.
+    \item \textbf{BF01 – Gestion des comptes :} Le système doit permettre aux utilisateurs de s'inscrire (avec attribution automatique du rôle standard) et de confirmer leur adresse e-mail via un code de vérification à 6 chiffres.
+    \item \textbf{BF02 – Authentification sécurisée :} Le système doit vérifier les identifiants, s'assurer que le compte est vérifié et actif, puis délivrer un jeton JWT permettant l'accès au portail correspondant au rôle.
+    \item \textbf{BF03 – Gestion des rôles et utilisateurs :} Le système doit différencier les profils Utilisateur, Technicien et Administrateur, et permettre à l'administrateur de consulter, rechercher, modifier le rôle et activer/désactiver les comptes.
+    \item \textbf{BF04 – Création des tickets :} L'utilisateur doit pouvoir déclarer un ticket en renseignant le titre, la description, la priorité et la catégorie, avec possibilité d'y joindre des fichiers.
+    \item \textbf{BF05 – Consultation des tickets :} Chaque acteur doit pouvoir consulter les tickets et suivre l'évolution de leur statut et de leurs métadonnées.
+    \item \textbf{BF06 – Prise en charge et traitement des tickets :} Le technicien doit pouvoir consulter ses tickets attribués, s'assigner un ticket disponible (\texttt{NOUVEAU}) et consulter en lecture seule les tickets gérés par les autres techniciens.
+    \item \textbf{BF07 – Gestion du cycle de vie :} Le système doit encadrer l'évolution d'un ticket à travers ses statuts (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}) ainsi que sa réouverture éventuelle.
+    \item \textbf{BF08 – Gestion des priorités :} Chaque ticket doit être associé à un niveau de priorité (\texttt{BASSE}, \texttt{MOYENNE}, \texttt{HAUTE}) afin d'organiser le traitement des demandes.
+    \item \textbf{BF09 – Gestion des catégories :} Les tickets doivent pouvoir être classés par catégorie, avec possibilité pour l'administrateur de créer ou supprimer des catégories.
+    \item \textbf{BF10 – Gestion des commentaires :} Les acteurs autorisés doivent pouvoir publier des commentaires publics sur les tickets non clôturés, et le personnel technique/administratif doit pouvoir rédiger des notes internes invisibles aux demandeurs.
+    \item \textbf{BF11 – Gestion des pièces jointes :} Le système doit permettre l'importation (avec contrôle d'extension, de type MIME et de taille), la prévisualisation, le téléchargement et la suppression contrôlée des pièces jointes.
+    \item \textbf{BF12 – Recherche et filtrage :} Le système doit permettre de rechercher des tickets par mot-clé et de les filtrer selon le statut, la priorité, la catégorie ou l'affectation.
+    \item \textbf{BF13 – Tableaux de bord :} Le système doit proposer des tableaux de bord ergonomiques adaptés à chaque rôle.
+    \item \textbf{BF14 – Statistiques et supervision :} L'administrateur doit disposer d'indicateurs clés et de graphiques permettant de suivre l'activité globale, le taux de résolution et la charge des techniciens.
 \end{itemize}
+
 \section{Besoins non fonctionnels}
 \label{sec:besoinsnonfonctionnels}
-Les besoins non fonctionnels définissent les contraintes et les qualités que la plateforme doit respecter afin d’assurer une utilisation efficace, sécurisée et fiable.
+Les besoins non fonctionnels définissent les contraintes de qualité, de sécurité et de maintenabilité que la plateforme doit satisfaire.
+
 \subsection{Sécurité}
 \label{subsec:secu}
-La plateforme doit assurer la protection des données et des accès. L’authentification des utilisateurs doit être sécurisée et l’accès aux fonctionnalités doit être contrôlé en fonction des rôles.
+La plateforme doit protéger les données et contrôler l'accès aux ressources. Les mots de passe et les codes de vérification OTP sont hachés avec BCrypt, les échanges authentifiés reposent sur des jetons JWT signés (HS512), l'accès aux routes sensibles est restreint par rôle via Spring Security (\texttt{@PreAuthorize}), et le stockage des fichiers applique une protection contre les attaques par \textit{Path Traversal}.
 
-L’utilisation de mécanismes d’authentification et d’autorisation permet notamment d’empêcher un utilisateur d’accéder à des fonctionnalités qui ne lui sont pas destinées.
-\subsection{Ergonomie et facilité d’utilisation}
+\subsection{Ergonomie et facilité d'utilisation}
 \label{subsec:ergonomie}
-L’interface doit être simple, claire et intuitive afin de permettre aux utilisateurs de réaliser leurs tâches facilement. Les informations importantes, telles que le statut, la priorité et les détails des tickets, doivent être facilement accessibles.
+L'interface doit être claire, réactive et cohérente afin de permettre aux utilisateurs de déclarer et de suivre leurs incidents sans complexité. Les indicateurs visuels (badges de statut et de priorité, barre de progression, fenêtres modales détaillées) facilitent la lecture des informations essentielles.
+
 \subsection{Performance}
 \label{subsec:Performance}
-La plateforme doit fournir des temps de réponse acceptables lors des différentes opérations, notamment lors de la consultation, de la création et de la mise à jour des tickets.
+La plateforme doit offrir des temps de réponse fluides lors du chargement des tableaux de bord, du filtrage des tickets et de l'agrégation des métriques administrateur via des requêtes SQL groupées (\texttt{GROUP BY}).
+
 \subsection{Fiabilité}
 \label{subsec:Fiabilité}
-Le système doit assurer un fonctionnement stable et éviter la perte des informations associées aux tickets. Les opérations effectuées par les utilisateurs doivent être correctement enregistrées dans la base de données.
+Le système doit garantir la cohérence des données persistantes dans PostgreSQL, empêcher la suppression de catégories liées à des tickets existants, bloquer l'ajout de commentaires sur les tickets clôturés et prévenir l'envoi abusif de codes OTP par limitation de débit (\textit{rate limiting} de 60 secondes).
+
 \subsection{Maintenabilité}
 \label{subsec:Maintenabilité}
-L’application doit être organisée de manière à faciliter sa maintenance et son évolution. La séparation entre le frontend, le backend et la base de données permet de faciliter les modifications et l’ajout de nouvelles fonctionnalités.
+La séparation nette entre le frontend React (organisé en pages, composants, contexte et services) et le backend Spring Boot (architecture en couches Controller, Service, Repository, Entity, DTO) facilite l'évolution du code et l'ajout de tests automatisés.
+
 \subsection{Compatibilité}
 \label{subsec:Compatibilité}
-La plateforme étant une application web, elle doit pouvoir être utilisée à partir d’un navigateur web moderne et s’adapter aux différentes tailles d’écran prises en charge par l’application.
+En tant qu'application web monopage (SPA), la plateforme doit fonctionner sur les navigateurs web modernes et s'adapter aux différentes résolutions d'écran.
 
 \section{Diagramme de cas d'utilisation}
 \label{sec:usecaseD}
 
+Le diagramme de cas d'utilisation représente les interactions principales entre les trois acteurs et la plateforme Helpdesk.
 
-Le diagramme de cas d’utilisation permet de représenter les principales interactions entre les acteurs et la plateforme Helpdesk. Il offre une vision globale des fonctionnalités accessibles aux différents profils d’utilisateurs.
+L'Utilisateur peut s'inscrire, vérifier son e-mail, s'authentifier, créer un ticket, consulter ses tickets, suivre leur statut, commenter et gérer ses pièces jointes. Le Technicien intervient sur la prise en charge des tickets disponibles, le traitement des tickets qui lui sont assignés, la mise à jour des statuts, la rédaction de notes internes et la consultation en lecture seule des tickets de ses collègues. L'Administrateur supervise l'ensemble des tickets (affectation, changement de statut, clôture, réouverture), administre les utilisateurs et les catégories, et consulte les statistiques globales.
 
-Dans notre système, les principaux acteurs sont l’Utilisateur, le Technicien et l’Administrateur. Chaque acteur dispose d’un ensemble de cas d’utilisation correspondant à ses responsabilités.
-
-L’Utilisateur peut notamment s’authentifier, créer un ticket, consulter ses tickets, suivre leur évolution, ajouter des commentaires et gérer les pièces jointes associées à ses demandes.
-
-Le Technicien intervient principalement dans le traitement des tickets qui lui sont attribués. Il peut consulter les tickets, modifier leur état et participer aux échanges à travers les commentaires.
-
-L’Administrateur dispose de fonctionnalités de supervision et d’administration, notamment la gestion des utilisateurs et des catégories ainsi que la consultation des tableaux de bord et des statistiques.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Images/Gemini_Generated_Image_mpzk6mmpzk6mmpzk.jpg}
+    \includegraphics[width=0.85\textwidth]{Gemini_Generated_Image_mpzk6mmpzk6mmpzk.jpg}
     \caption{Diagramme des cas d'utilisation du système de gestion des tickets}
     \label{fig:use_case_diagram}
 \end{figure}
+
+\todo{Remplacer la capture actuelle par l'image générée depuis \texttt{diagrams\_fixed/usecaseD.puml}, qui corrige la faute « Créer une ticket », supprime la flèche \texttt{<<include>>} orpheline et ajoute les cas d'utilisation manquants (inscription/OTP, pièces jointes, recherche, clôture/réouverture, supervision admin).}
+
 \section{Description des principaux cas d'utilisation}
 \label{sec:principauxusecases}
-Afin de compléter le diagramme de cas d’utilisation, nous présentons ci-dessous une description de quelques cas d’utilisation importants de la plateforme.
+Afin de compléter le diagramme précédent, nous détaillons ci-dessous les scénarios des principaux cas d'utilisation.
+
 \subsection{Créer un ticket}
 \label{subsec:creeticket}
-\textbf{Acteur principal:} Utilisateur\\
-\textbf{Objectif:} Permettre à l’utilisateur de déclarer une nouvelle demande ou un incident informatique.\\
-\textbf{Précondition :} L’utilisateur doit être authentifié.\\
+\noindent\textbf{Acteur principal :} Utilisateur\\
+\textbf{Objectif :} Permettre à l'utilisateur de déclarer une nouvelle demande ou un incident informatique.\\
+\textbf{Précondition :} L'utilisateur doit être authentifié avec un compte vérifié et actif.\\
 \textbf{Scénario principal :}
 \begin{enumerate}
-    \item L’utilisateur accède à l’espace de création d’un ticket.
-    \item Il renseigne le titre et la description du problème.
-    \item Il sélectionne la catégorie et le niveau de priorité.
-    \item Il valide le formulaire.
-    \item Le système vérifie les informations saisies.
-    \item Le ticket est enregistré dans la base de données.
-    \item Le système confirme la création du ticket.
+    \item L'utilisateur ouvre le formulaire de création d'un ticket depuis son tableau de bord.
+    \item Il renseigne le titre et la description détaillée du problème.
+    \item Il sélectionne la catégorie et le niveau de priorité (\texttt{BASSE}, \texttt{MOYENNE} ou \texttt{HAUTE}).
+    \item Il peut éventuellement joindre des pièces justificatives (PNG, JPG, PDF, DOCX, $\le 5$~Mo).
+    \item Il valide le formulaire ; le frontend envoie une requête \texttt{POST} vers l'API REST.
+    \item Le backend valide les données, enregistre le ticket avec le statut initial \texttt{NOUVEAU} et, le cas échéant, stocke les pièces jointes associées.
+    \item Le système confirme la création et actualise la liste des tickets.
 \end{enumerate}
-\textbf{Postcondition :} Le ticket est créé et peut être suivi par l’utilisateur et traité par le technicien concerné.
-\subsection{consulter un ticket}
+\textbf{Postcondition :} Le ticket est enregistré en base de données et visible dans la file des tickets disponibles pour les techniciens.
+
+\subsection{Consulter un ticket}
 \label{subsec:consulterticket}
-\textbf{Acteur principal:} Utilisateur / Technicien / Administrateur\\
-\textbf{Objectif:} Permettre à un utilisateur autorisé de consulter les informations relatives à un ticket.\\
-\textbf{Précondition :} L’utilisateur doit être authentifié et disposer des droits nécessaires.\\
+\noindent\textbf{Acteur principal :} Utilisateur / Technicien / Administrateur\\
+\textbf{Objectif :} Permettre de consulter les informations détaillées, les commentaires et les pièces jointes d'un ticket.\\
+\textbf{Précondition :} L'utilisateur doit être authentifié via un jeton JWT valide.\\
 \textbf{Scénario principal :}
 \begin{enumerate}
-    \item L’utilisateur accède à la liste des tickets
-    \item Il sélectionne le ticket souhaité.
-    \item Le système récupère les informations du ticket.
-    \item Les détails du ticket sont affichés.
-    \item L’utilisateur peut consulter son statut, sa priorité, sa catégorie, sa description et les autres informations disponibles.
+    \item L'acteur accède à la liste des tickets et sélectionne le ticket souhaité.
+    \item Le frontend récupère les détails du ticket, ses commentaires et ses pièces jointes.
+    \item Le système affiche le titre, la description, le statut, la priorité, la catégorie, les dates, les pièces jointes et l'historique des échanges (en masquant les notes internes aux utilisateurs standards).
 \end{enumerate}
-\textbf{Postcondition :} Les informations du ticket sont affichées à l’utilisateur autorisé.
+\textbf{Postcondition :} Les informations du ticket et ses échanges autorisés sont affichés selon le rôle de l'utilisateur.
 
 \subsection{Traiter un ticket}
 \label{subsec:traiterticket}
-\textbf{Acteur principal:} Technicien\\
-\textbf{Objectif:}Permettre au technicien de prendre en charge et de faire évoluer un ticket.\\
-\textbf{Précondition :} Le technicien doit être authentifié et le ticket doit lui être accessible.\\
+\noindent\textbf{Acteur principal :} Technicien (ou Administrateur en supervision)\\
+\textbf{Objectif :} Permettre de prendre en charge un ticket, de le faire progresser et de le résoudre.\\
+\textbf{Précondition :} L'intervenant doit être authentifié avec le rôle \texttt{TECHNICIEN} ou \texttt{ADMIN}.\\
 \textbf{Scénario principal :}
 \begin{enumerate}
-    \item Le technicien consulte la liste des tickets qui lui sont attribués.
-    \item Il sélectionne un ticket.
-    \item Il consulte les informations et l’historique du ticket.
-    \item Il effectue les actions nécessaires au traitement.
-    \item Il peut ajouter un commentaire.
-    \item Il met à jour le statut du ticket.
-    \item Le système enregistre les modifications.
+    \item Le technicien sélectionne un ticket qui lui est attribué ou s'assigne un ticket disponible (\texttt{NOUVEAU}), ce qui fait passer le statut à \texttt{EN\_COURS}.
+    \item Il consulte la description, les pièces jointes et les échanges existants.
+    \item Il ajoute des commentaires publics pour communiquer avec le demandeur ou des notes internes pour le suivi technique.
+    \item Il met à jour le statut du ticket vers \texttt{RESOLU} ou \texttt{CLOTURE} (ou le rouvre vers \texttt{EN\_COURS} si nécessaire).
+    \item Le système enregistre le nouveau statut ainsi que les horodatages (\texttt{date\_resolution}, \texttt{date\_cloture}) en base de données.
 \end{enumerate}
-\textbf{Postcondition :} Le ticket est mis à jour avec les nouvelles informations fournies par le technicien.
+\textbf{Postcondition :} Le ticket est mis à jour et son évolution est immédiatement visible pour le demandeur et l'administrateur.
+
 \section{Matrice des droits}
 \label{sec:matrice}
+Le tableau~\ref{tab:matricedesdroits} synthétise les habilitations fonctionnelles par profil, alignées sur les annotations de sécurité backend (\texttt{@PreAuthorize}, \texttt{SecurityConfig}, \texttt{FileStorageService}, \texttt{CommentaireService}) et les contrôles des portails React.
+
 \begin{table}[H]
 \centering
-\caption{Matrice des droits}
-
-\vspace{0.3cm}
-\renewcommand{\arraystretch}{1.4}
-\resizebox{\textwidth}{!}{
-\begin{tabular}{|l|c|c|c|}
+\caption{Matrice des droits d'accès selon le rôle}
+\label{tab:matricedesdroits}
+\vspace{0.2cm}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 \hline
 \textbf{Fonctionnalité} & \textbf{Utilisateur} & \textbf{Technicien} & \textbf{Administrateur} \\
 \hline
-Se connecter & oui & oui & oui \\
+S'inscrire et vérifier l'e-mail & Oui & -- & -- \\
 \hline
-Créer un ticket & oui & - & - \\
+Se connecter (compte actif et vérifié) & Oui & Oui & Oui \\
 \hline
-Consulter les tickets & \ Ses tickets & \ Tickets autorisés & \ Tous \\
+Créer un ticket & Oui & -- (interface) & -- (interface) \\
 \hline
-Traiter un ticket & - & oui & - \\
+Consulter les tickets & Ses tickets (UI)* & Assignés, disponibles, collègues (lecture seule)* & Tous \\
 \hline
-Modifier le statut & - & oui & - \\
+Assigner / Traiter un ticket & -- & Oui & Oui \\
 \hline
-Commentaire public &  Ses tickets &  Tickets autorisés & Tous \\
+Modifier le statut / Clôturer / Rouvrir & -- & Oui & Oui \\
 \hline
-Note interne &  - &  Tickets autorisés & \ Tous \\
-
+Commentaire public (ticket non clôturé) & Oui (si non clôturé) & Oui (UI : tickets assignés)* & Tous (si non clôturé) \\
 \hline
-Ajouter une pièce jointe & Ses tickets & Tickets autorisés & tous \\
+Note interne (ticket non clôturé) & -- & Oui (UI : tickets assignés)* & Tous (si non clôturé) \\
 \hline
-Gérer les utilisateurs & - & - & oui \\
+Ajouter / Télécharger une pièce jointe & Ses tickets & Tickets assignés ou \texttt{NOUVEAU} & Tous \\
 \hline
-Gérer les catégories & - & - & oui \\
+Supprimer une pièce jointe & Ses propres fichiers & Ses propres fichiers & Tous \\
 \hline
-Consulter les statistiques & - & - & oui \\
+Gérer les utilisateurs & -- & -- & Oui \\
 \hline
-Consulter le dashboard & oui & oui & oui \\
+Gérer les catégories & -- & -- & Oui \\
 \hline
-\end{tabular}
-}
-\label{tab:matricedesdroits}
+Consulter les statistiques globales & -- & -- & Oui \\
+\hline
+Consulter le tableau de bord dédié & Oui & Oui & Oui \\
+\hline
+\end{tabularx}
 \end{table}
+
+\noindent\textit{* Précision technique sur l'implémentation backend :} au niveau du code actuel, les routes de lecture \nolinkurl{GET /api/tickets}, \nolinkurl{GET /api/tickets/search}, \nolinkurl{GET /api/tickets/{id}} et \nolinkurl{GET /api/tickets/user/{userId}} exigent une authentification JWT mais n'appliquent pas encore de vérification d'appartenance (\textit{ownership}) côté serveur ; de même, dans \texttt{CommentaireService}, la vérification restreignant les techniciens aux seuls tickets assignés est commentée dans le service Java et assurée côté interface via le mode lecture seule (\textit{Autres techniciens}). En revanche, \texttt{FileStorageService} et le filtrage des commentaires pour le rôle \texttt{USER} appliquent strictement le contrôle d'accès côté backend. Le durcissement complet de ces endpoints figure dans les perspectives de sécurité (chapitres~5 et~6).
+
 \section{Conclusion}
 \label{sec:conclusion}
-Dans ce chapitre, nous avons analysé les besoins liés à notre plateforme Helpdesk. Nous avons identifié les différents acteurs du système ainsi que leurs responsabilités, puis nous avons défini les principaux besoins fonctionnels et non fonctionnels auxquels la solution doit répondre.
+Dans ce chapitre, nous avons analysé et spécifié les besoins fonctionnels et non fonctionnels de la plateforme Helpdesk. Nous avons formalisé les interactions des trois acteurs à travers le diagramme et la description des cas d'utilisation, puis établi une matrice des droits fidèle à l'implémentation réelle de l'application.
 
-Le diagramme de cas d’utilisation nous a permis de représenter les principales interactions entre les utilisateurs et le système, tandis que la description des cas d’utilisation a permis de détailler le fonctionnement de certaines fonctionnalités essentielles.
-
-Cette analyse constitue une base importante pour la suite du projet. Le chapitre suivant sera consacré à la conception de la solution, à travers la présentation de son architecture, de son modèle de données et des différents diagrammes de conception.
-
-
-
-
+Le chapitre suivant présente la conception technique et l'architecture détaillée de la solution.

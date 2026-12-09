@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Technicien / Administrateur" as Actor
+participant "React (Frontend)" as Front
+participant "Spring Security\n(@PreAuthorize)" as Sec
+participant "TicketController /\nTicketService" as Back
+database PostgreSQL
+
+Actor -> Front : Sélectionne un nouveau statut
+Front -> Back : PUT /api/tickets/{id}/statut?statutTicket={statut}\n(ou PUT /cloturer, PUT /rouvrir)
+activate Back
+Back -> Sec : Contrôle hasAnyRole('TECHNICIEN', 'ADMIN')
+alt Rôle non autorisé
+    Sec -->> Back : AccessDeniedException
+    Back -->> Front : 403 Forbidden
+else Rôle autorisé
+    Sec -->> Back : Autorisé
+    Back -> PostgreSQL : Charge Ticket(id)
+    Back -> Back : ticket.changerStatut(statut)\n(met à jour dateResolution ou dateCloture)
+    Back -> PostgreSQL : Sauvegarde Ticket
+    PostgreSQL -->> Back : Confirmation
+    Back -->> Front : 200 OK (TicketDTO mis à jour)
+end
+deactivate Back
+Front -->> Actor : Actualise le statut et la barre de progression
+@enduml

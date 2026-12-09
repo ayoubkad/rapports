@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Utilisateur / Technicien /\nAdministrateur" as Actor
+participant "React (ticketService)" as Front
+participant "TicketController /\nTicketService" as Back
+database PostgreSQL
+
+Actor -> Front : Saisit mot-clé et filtres (statut, priorité, catégorie)
+
+alt Flux effectif actuel du frontend (filtrage côté client)
+    Front -> Back : GET /api/tickets?size=1000\n(ou GET /api/tickets/user/{userId} pour USER)
+    activate Back
+    Back -> PostgreSQL : Requête paginée ou par createur_id
+    PostgreSQL -->> Back : Page<Ticket> ou List<Ticket>
+    Back -->> Front : 200 OK (liste des TicketDTO)
+    deactivate Back
+    Front -> Front : Filtre en JavaScript (mot-clé, statut,\npriorité, catégorie, technicien) et pagine
+    Front -->> Actor : Affiche la page filtrée
+else Endpoint serveur dédié disponible côté backend
+    Front -> Back : GET /api/tickets/search?keyword=...&status=...&priorite=...&categorieId=...&page=...&size=...
+    activate Back
+    Back -> Back : Construit TicketSpecification (cb.lower() sur titre/description)
+    Back -> PostgreSQL : findAll(Specification, Pageable)
+    PostgreSQL -->> Back : Page<Ticket>
+    Back -->> Front : 200 OK (Page<TicketDTO>)
+    deactivate Back
+end
+@enduml

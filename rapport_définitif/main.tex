@@ -6,7 +6,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[margin=2.2cm]{geometry}
+\usepackage[margin=2.2cm, headheight=15pt]{geometry}
 \usepackage{lmodern}
 \usepackage{xcolor}
 \usepackage{graphicx}
@@ -18,45 +18,42 @@
 \usepackage{enumitem}
 \usepackage{csquotes}
 \usepackage{fancyhdr}
+\usepackage{url}
 \usepackage{hyperref}
 \usepackage{tikz}
-\usetikzlibrary{positioning, arrows.meta}
+\usetikzlibrary{positioning, arrows.meta, calc}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{amssymb}
-\usepackage{listings}
-
 
 % =========================================================
 % DÉFINITION DES COULEURS
 % =========================================================
-\definecolor{primaryColor}{RGB}{43, 91, 138}   % Bleu professionnel exact de la photo
-\definecolor{secondaryColor}{RGB}{100, 100, 100} 
+\definecolor{primaryColor}{RGB}{43, 91, 138}
+\definecolor{secondaryColor}{RGB}{100, 100, 100}
 \definecolor{statusgreen}{HTML}{41C88E}
-\definecolor{codebg}{RGB}{245, 247, 250}
-\definecolor{codegreen}{RGB}{46, 139, 87}
-\definecolor{codegray}{RGB}{100, 100, 100}
-
-% Configuration de l'environnement lstlisting
-\lstset{
-    backgroundcolor=\color{codebg},
-    basicstyle=\ttfamily\footnotesize,
-    breaklines=true,
-    breakatwhitespace=true,
-    frame=single,
-    rulecolor=\color{lightgray},
-    keywordstyle=\color{primaryColor}\bfseries,
-    commentstyle=\color{codegray}\itshape,
-    stringstyle=\color{codegreen},
-    showstringspaces=false,
-    tabsize=2
-}
+\definecolor{todoBg}{RGB}{255, 248, 225}
+\definecolor{todoBorder}{RGB}{217, 119, 6}
 
 % Commandes personnalisées
 \newcommand{\reussi}{%
   \tikz[baseline=-0.5ex]{\node[fill=statusgreen, inner sep=1.5pt, rounded corners=1.5pt, text=white] {\tiny\bfseries\checkmark};}%
   ~\textsf{Réussi}%
 }
+
+\newcommand{\todo}[1]{%
+  \par\medskip
+  \noindent\fcolorbox{todoBorder}{todoBg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \raggedright\small\textbf{\color{todoBorder}[À COMPLÉTER]}~#1%
+    }%
+  }\par\medskip
+}
+
+% Autoriser les césures propres dans les URLs et endpoints REST (\nolinkurl)
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\/\do-\do\_\do\?\do\&\do\=\do\{\do\}}
+\makeatother
 
 % =========================================================
 % CHEMIN D'ACCÈS DES IMAGES
@@ -69,10 +66,10 @@
 \hypersetup{
     colorlinks=true,
     linkcolor=primaryColor,
-    filecolor=magenta,      
+    filecolor=magenta,
     urlcolor=blue,
     citecolor=blue,
-    pdftitle={Conception et Développement de Helpdesk Application Web de Gestion des Tickets d'Incidents}
+    pdftitle={Conception et Développement d'une Application Web de Gestion des Tickets d'Incidents (Helpdesk)}
 }
 
 % =========================================================
@@ -80,6 +77,7 @@
 % =========================================================
 \onehalfspacing
 \setlist{noitemsep}
+\emergencystretch=2em
 
 % =========================================================
 % EN-TÊTES ET PIEDS DE PAGE
@@ -97,21 +95,19 @@
 % =========================================================
 \begin{titlepage}
     \thispagestyle{empty}
-    
+
     % --- EN-TÊTE : LOGOS ET INFOS (GAUCHE & DROITE) ---
     \begin{minipage}[t]{0.58\textwidth}
-        % Remplacez 'logo_umi.png' par le nom exact de votre image
-        \includegraphics[height=1.6cm]{Images/fstelogo.png} 
+        \includegraphics[height=1.6cm]{fstelogo.png}
         \vspace{0.2cm}\par
-        \textbf{\large Université Moulay Ismail}\\[0.1cm]
-        \textbf{\large Faculté des Sciences et Techniques}\\[0.1cm]
+        \textbf{\large Université Moulay Ismaïl}\\[0.1cm]
+        \textbf{\large Faculté des Sciences et Techniques d'Errachidia}\\[0.1cm]
         \textit{Cycle d'Ingénieur : Génie Informatique (GI)}
     \end{minipage}%
     \hfill
     \begin{minipage}[t]{0.38\textwidth}
         \raggedleft
-        % Remplacez 'logo_company.png' par le nom exact de votre image
-        \includegraphics[height=1.6cm]{Images/adoptailogo.png} 
+        \includegraphics[height=1.6cm]{adoptailogo.png}
         \vspace{0.2cm}\par
         \textbf{\large Ahdigital Automation}\\[0.1cm]
         \textit{AdoptAI}
@@ -125,7 +121,8 @@
 
         {\color{black}\rule{\textwidth}{1.2pt}}\\[0.9em]
 
-        {\Huge\bfseries Conception et Développement de Helpdesk \\[0.4cm] Application Web de Gestion des Tickets d'Incidents}\\[0.9em]
+        {\Huge\bfseries Conception et Développement d'une \\[0.35cm] Application Web de Gestion des Tickets d'Incidents}\\[0.6em]
+        {\Large\bfseries (Helpdesk)}\\[0.9em]
 
         {\color{black}\rule{\textwidth}{1.2pt}}\\[1.1em]
 
@@ -136,7 +133,7 @@
 
     % --- SECTION ÉQUIPE & ENCADRANTS ---
     \noindent
-    \begin{minipage}[t]{0.50\textwidth}
+    \begin{minipage}[t]{0.48\textwidth}
         \raggedright
         \textbf{\Large Réalisé par :}
         \vspace{0.3cm}
@@ -148,12 +145,13 @@
         \end{itemize}
     \end{minipage}%
     \hfill
-    \begin{minipage}[t]{0.45\textwidth}
+    \begin{minipage}[t]{0.48\textwidth}
         \raggedright
-        \textbf{\Large Encadrants de stage:}
+        \textbf{\Large Encadrants :}
         \vspace{0.3cm}
         \begin{itemize}[leftmargin=1.2em, label=$\bullet$, itemsep=3pt, parsep=0pt]
-            \item M. Ouedraogo Brice
+            \item \textbf{Encadrant académique :} Pr. Youssef Farhaoui
+            \item \textbf{Encadrants entreprise :} M. Ouedraogo Brice et M. IDDOUCH EL Mehdi
         \end{itemize}
     \end{minipage}
 
@@ -167,10 +165,14 @@
 \end{titlepage}
 
 % =========================================================
-% SOMMAIRE / TABLE DES MATIÈRES
+% SOMMAIRE / LISTES DES FIGURES ET TABLEAUX
 % =========================================================
 \pagenumbering{roman}
 \tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
 \clearpage
 
 % =========================================================
@@ -178,7 +180,7 @@
 % =========================================================
 \pagenumbering{arabic}
 \input{tkhrbi9at/Remerciements}
-\input{tkhrbi9at/Resumé}
+\input{tkhrbi9at/Resume}
 \input{tkhrbi9at/Abstract}
 \input{Chapitres/Chapitre1}
 \input{Chapitres/Chapitre2}
@@ -186,6 +188,7 @@
 \input{Chapitres/Chapitre4}
 \input{Chapitres/Chapitre5}
 \input{Chapitres/Chapitre6}
-\input{tkhrbi9at/Conclusion générale}
+\input{tkhrbi9at/Conclusion_generale}
+\input{tkhrbi9at/Bibliographie}
 
 \end{document}

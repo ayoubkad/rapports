@@ -1,0 +1,41 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Utilisateur" as User
+actor "Technicien / Administrateur" as Staff
+participant "React (Frontend)" as Front
+participant "CommentaireController /\nCommentaireService" as Back
+database PostgreSQL
+
+== 1. Consultation des commentaires ==
+User -> Front : Ouvre les détails d'un ticket
+Front -> Back : GET /api/tickets/{ticketId}/comments (Bearer JWT)
+activate Back
+Back -> PostgreSQL : Vérifie l'existence du ticket
+alt Rôle == USER
+    Back -> PostgreSQL : Vérifie ticketRepository.existsByIdAndCreateur
+    Back -> PostgreSQL : findByTicketIdAndEstInterneFalse(ticketId)
+else Rôle == TECHNICIEN ou ADMIN
+    Back -> PostgreSQL : findByTicketId(ticketId) (publics + notes internes)
+end
+PostgreSQL -->> Back : List<Commentaire>
+Back -->> Front : 200 OK (List<CommentaireDTO>)
+deactivate Back
+
+== 2. Ajout d'un commentaire ou d'une note interne ==
+alt Utilisateur (commentaire public)
+    User -> Front : Saisit un commentaire (estInterne = false)
+    Front -> Back : POST /api/tickets/{ticketId}/comments
+else Technicien / Administrateur (public ou note interne)
+    Staff -> Front : Saisit un message (estInterne = true|false)
+    Front -> Back : POST /api/tickets/{ticketId}/comments
+end
+activate Back
+Back -> Back : Valide contenu non vide et interdit estInterne=true pour USER
+Back -> PostgreSQL : Vérifie ticket.status != CLOTURE (sinon 409 Conflict)
+Back -> PostgreSQL : Enregistre Commentaire
+PostgreSQL -->> Back : Commentaire persisté
+Back -->> Front : 201 Created (CommentaireDTO)
+deactivate Back
+@enduml

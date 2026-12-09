@@ -1,160 +1,192 @@
 \chapter{Présentation générale du projet}
 \label{chap:contexte}
+
 \section{Introduction}
 \label{sec:intro}
-Ce premier chapitre présente le contexte général dans lequel s’inscrit notre projet. Il permet de comprendre le contexte et la problématique à l’origine du projet, ainsi que les objectifs fixés. Nous présentons également la méthodologie adoptée pour organiser et réaliser les différentes étapes du projet.
-\section{Contexte du projet}
+Ce premier chapitre présente le cadre général dans lequel s'inscrit notre projet de stage. Il introduit l'organisme d'accueil, le contexte métier et la problématique à l'origine de l'application, ainsi que les objectifs fixés et les différents acteurs du système. Nous détaillons également la méthodologie agile adoptée pour organiser le travail en équipe et la structure globale du rapport.
+
+\section{Organisme d'accueil et contexte du projet}
 \label{sec:cntxtprojet}
 
-Avec la transformation numérique des entreprises, les infrastructures informatiques occupent une place essentielle dans le fonctionnement quotidien des organisations. Les utilisateurs peuvent être confrontés à différents types de problèmes ou avoir besoin de services informatiques, tels que des problèmes d’accès, des incidents logiciels, des demandes d’assistance ou encore des problèmes liés au matériel.
+Ce projet a été réalisé dans le cadre d'un stage au sein de l'entreprise \textbf{Ahdigital Automation}, opérant sous l'identité \textbf{AdoptAI}. L'application développée porte ainsi la marque \textit{AdoptAI Helpdesk}, en cohérence avec l'identité visuelle de l'organisme d'accueil (sans module d'intelligence artificielle embarqué dans cette première version).
 
-Lorsque ces demandes sont traitées de manière informelle, par exemple à travers des échanges directs, des messages électroniques ou différents canaux de communication, leur suivi peut devenir difficile. Il peut notamment être compliqué de connaître l’état d’une demande, son niveau de priorité, la personne chargée de son traitement ou encore son historique.
+\todo{Préciser les dates exactes et la durée du stage (ex. du JJ/MM/2026 au JJ/MM/2026), le lieu ainsi qu'une brève présentation des activités d'Ahdigital Automation (AdoptAI).}
 
-Afin de répondre à ces besoins, nous avons réalisé une plateforme web de gestion des tickets informatiques, appelée \textbf{Helpdesk}. Cette solution permet de centraliser les demandes des utilisateurs au sein d’une même plateforme et de faciliter leur traitement par les techniciens et les administrateurs.
+Avec la transformation numérique des entreprises, les infrastructures informatiques occupent une place essentielle dans le fonctionnement quotidien des organisations. Les utilisateurs peuvent être confrontés à différents types d'incidents ou avoir besoin de services informatiques, tels que des problèmes d'accès, des anomalies logicielles, des demandes d'installation ou encore des pannes matérielles.
 
-La plateforme permet notamment de créer et de suivre des tickets, de gérer leur priorité et leur statut, d’ajouter des commentaires et des pièces jointes, ainsi que de fournir des tableaux de bord adaptés aux différents profils d’utilisateurs.
+Lorsque ces demandes sont traitées de manière informelle, par exemple à travers des échanges directs, des courriers électroniques ou des canaux dispersés, leur suivi devient rapidement complexe. Il devient difficile de connaître l'état d'une demande, son niveau de priorité, le technicien responsable de son traitement ou encore son historique complet.
+
+Afin de répondre à ces besoins, nous avons conçu et développé une plateforme web centralisée de gestion des tickets d'incidents, appelée \textbf{Helpdesk}. Cette solution permet de centraliser les demandes des utilisateurs au sein d'un outil unique et d'en faciliter le traitement par les techniciens et la supervision par les administrateurs.
+
 \section{Problématique}
 \label{sec:probleme}
 
-La gestion des demandes et des incidents informatiques peut devenir complexe lorsque les informations sont dispersées et qu’il n’existe pas de système centralisé permettant d’assurer leur suivi.
+La gestion des demandes et des incidents informatiques devient source de retards et de perte de traçabilité lorsque les informations sont dispersées et qu'il n'existe pas de système centralisé pour assurer leur suivi.
 
-Plusieurs difficultés peuvent alors apparaître : perte ou oubli de certaines demandes, manque de visibilité sur l’état des tickets, difficulté à identifier le technicien responsable, absence d’un historique centralisé et difficulté à obtenir une vision globale de l’activité du service informatique.
+Plusieurs difficultés apparaissent alors : perte ou oubli de certaines demandes, manque de visibilité sur l'état d'avancement des tickets, difficulté à identifier le technicien responsable, absence d'un historique centralisé des échanges et des pièces jointes, et impossibilité d'obtenir une vue globale de l'activité du service informatique.
 
 Dans ce contexte, la problématique principale de notre projet peut être formulée comme suit :
 
-\textbf{Comment concevoir et développer une plateforme web permettant de centraliser, organiser et suivre efficacement les demandes et incidents informatiques, tout en offrant des fonctionnalités adaptées aux différents profils d’utilisateurs ?}
+\textbf{Comment concevoir et développer une plateforme web permettant de centraliser, organiser et suivre efficacement les demandes et incidents informatiques, tout en offrant des fonctionnalités et des interfaces adaptées aux différents profils d'utilisateurs ?}
 
-La solution proposée doit ainsi permettre d’améliorer la communication entre les utilisateurs et les techniciens, de faciliter le suivi des tickets et de fournir aux administrateurs une meilleure visibilité sur l’activité du service informatique.
+La solution proposée vise ainsi à structurer la communication entre les utilisateurs et l'équipe technique, à encadrer le cycle de vie des tickets et à fournir aux administrateurs des indicateurs clairs sur la charge et la performance du support.
+
 \section{Objectifs du projet}
 \label{sec:objectifs}
+
 \subsection{Objectif général}
 \label{subsec:objectifgeneral}
-L’objectif principal de notre projet est de concevoir et de développer une plateforme web de gestion des tickets informatiques permettant de centraliser les demandes des utilisateurs, de faciliter leur traitement et d’assurer leur suivi tout au long de leur cycle de vie.
+L'objectif principal de notre projet est de concevoir et de développer une plateforme web de gestion des tickets informatiques permettant de centraliser les demandes des utilisateurs, de faciliter leur traitement collaboratif et d'assurer leur suivi tout au long de leur cycle de vie.
 
-La solution doit permettre aux différents acteurs du système d’accéder à des fonctionnalités adaptées à leurs responsabilités, tout en garantissant une gestion sécurisée des accès et des données.
+La solution doit offrir à chaque acteur un espace dédié et ergonomique, tout en s'appuyant sur une authentification par JWT et un contrôle d'accès basé sur les rôles.
+
 \subsection{Objectifs spécifiques}
 \label{subsec:objectifspecific}
 Pour atteindre cet objectif général, plusieurs objectifs spécifiques ont été définis :
 \begin{itemize}
-    \item Mettre en place un système d’authentification sécurisé permettant aux utilisateurs d’accéder à la plateforme.
-    \item Gérer les différents rôles et les droits d’accès des utilisateurs.
-    \item Permettre aux utilisateurs de créer et de consulter leurs tickets.
-    \item Permettre aux techniciens de consulter et de traiter les tickets qui leur sont attribués.
-    \item Permettre la gestion des catégories, des priorités et des statuts des tickets.
-    \item Permettre l’ajout de commentaires afin de faciliter les échanges autour d’un ticket.
-    \item Permettre la gestion des pièces jointes associées aux tickets.
-    \item Mettre en place des tableaux de bord adaptés aux différents profils.
-    \item Fournir des statistiques permettant de suivre l’activité et l’évolution des tickets.
-    \item Faciliter la recherche et le filtrage des tickets.
-    \item Assurer une communication fiable entre le frontend et le backend à travers une API REST.
+    \item Mettre en place un système d'inscription avec vérification de l'adresse e-mail par code OTP (à 6 chiffres) et authentification sécurisée par JWT.
+    \item Gérer les différents rôles (Utilisateur, Technicien, Administrateur) et les droits associés.
+    \item Permettre aux utilisateurs de créer, consulter et suivre leurs tickets.
+    \item Permettre aux techniciens de prendre en charge les tickets disponibles, de traiter les tickets qui leur sont attribués et de consulter ceux des autres techniciens en mode lecture seule.
+    \item Encadrer le cycle de vie des tickets à travers les statuts (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}), les priorités et les catégories.
+    \item Intégrer un système de commentaires publics et de notes internes autour de chaque ticket.
+    \item Permettre l'ajout, la prévisualisation, le téléchargement et la suppression sécurisée des pièces jointes.
+    \item Mettre en place des tableaux de bord adaptés aux trois profils ainsi que des graphiques et indicateurs de suivi pour l'administrateur.
+    \item Faciliter la recherche et le filtrage multi-critères des tickets.
+    \item Assurer une communication structurée entre le frontend React et le backend Spring Boot via une API REST.
 \end{itemize}
+
 \section{Acteurs du système}
 \label{sec:acteurs}
-La plateforme Helpdesk est destinée à plusieurs catégories d’utilisateurs. Chaque profil dispose de fonctionnalités et de droits adaptés à ses responsabilités.
-\subsection{Utilisateur}
-\label{subsec:utilisateur}
+La plateforme Helpdesk s'adresse à trois catégories d'utilisateurs. Chaque profil dispose d'un portail dédié et de droits adaptés à ses responsabilités.
 
-L’utilisateur est la personne qui rencontre un problème ou souhaite effectuer une demande informatique. Il peut notamment :
+\subsection{Utilisateur (Demandeur)}
+\label{subsec:utilisateur}
+L'utilisateur est la personne qui rencontre un problème technique ou souhaite formuler une demande d'assistance. Il peut notamment :
 \begin{itemize}
-    \item se connecter à la plateforme ;
-    \item créer un ticket ;
-    \item consulter ses tickets ;
-    \item suivre l’évolution de ses demandes ;
-    \item consulter les détails d’un ticket ;
-    \item ajouter des commentaires ;
-    \item ajouter des pièces jointes lorsque cette fonctionnalité est disponible.
+    \item s'inscrire, vérifier son adresse e-mail via le code OTP reçu et se connecter ;
+    \item créer un ticket en précisant le titre, la description, la catégorie et la priorité ;
+    \item consulter ses tickets et suivre l'évolution de leur statut ;
+    \item ajouter des commentaires publics pour communiquer avec le technicien ;
+    \item joindre, consulter, télécharger et supprimer ses propres pièces jointes sur ses tickets.
 \end{itemize}
+
 \subsection{Technicien}
 \label{subsec:tech}
-Le technicien est chargé du traitement des demandes et incidents informatiques. Il peut notamment :
+Le technicien est chargé du diagnostic et de la résolution des incidents informatiques. Il peut notamment :
 \begin{itemize}
-    \item consulter les tickets qui lui sont attribués ;
-    \item consulter les détails des tickets ;
-    \item modifier leur statut ;
-    \item traiter les demandes des utilisateurs ;
-    \item ajouter des commentaires ;
-    \item consulter les informations nécessaires au traitement des incidents.
+    \item consulter la file des tickets qui lui sont attribués (\textit{Mes tickets}) ;
+    \item prendre en charge un ticket non encore assigné depuis la file disponible (\textit{Tickets disponibles} / auto-assignation) ;
+    \item consulter en \textbf{mode lecture seule} les tickets traités par les autres techniciens (\textit{Autres techniciens}) afin de favoriser le partage d'information ;
+    \item faire évoluer le statut d'un ticket (\texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE} ou réouverture) ;
+    \item échanger avec le demandeur via des commentaires publics ou rédiger des \textbf{notes internes} réservées au personnel technique et administratif ;
+    \item consulter, ajouter et télécharger les pièces jointes liées aux tickets qui lui sont accessibles (et supprimer celles qu'il a lui-même importées).
 \end{itemize}
+
 \subsection{Administrateur}
 \label{subsec:admin}
-L’administrateur assure la gestion globale de la plateforme. Il dispose de privilèges supplémentaires lui permettant notamment de :
+L'administrateur assure la gestion globale et la supervision de la plateforme. Il peut notamment :
 \begin{itemize}
-    \item gérer les utilisateurs ;
-    \item gérer les catégories ;
-    \item superviser les tickets ;
-    \item consulter les tableaux de bord ;
-    \item suivre les statistiques de l’activité ;
-    \item administrer les différents éléments de la plateforme.
+    \item consulter le tableau de bord de supervision, les indicateurs clés (KPI) et les graphiques statistiques ;
+    \item superviser l'ensemble des tickets, les réassigner à un technicien, modifier leur statut, les clôturer ou les rouvrir ;
+    \item gérer les comptes utilisateurs (consultation, recherche, modification des informations, changement de rôle, activation ou désactivation de compte) ;
+    \item gérer les catégories d'incidents (ajout et suppression) ;
+    \item suivre la charge de travail et le taux de résolution de chaque technicien ;
+    \item intervenir sur les commentaires (publics ou notes internes) et les pièces jointes de tout ticket.
 \end{itemize}
+
 \section{Méthodologie de travail}
-\label{sec: methodologie}
-Pour la réalisation de notre projet, nous avons adopté une approche \textbf{Agile}, adaptée au contexte du projet, avec un développement progressif des fonctionnalités et des intégrations régulières. Cette approche nous a permis de diviser le projet en plusieurs étapes et de développer progressivement les différentes fonctionnalités de la plateforme.
+\label{sec:methodologie}
+Pour mener à bien ce projet en équipe, nous avons adopté une approche \textbf{Agile itérative}, caractérisée par des livraisons progressives organisées par semaines et par fonctionnalités. À chaque itération, les besoins prioritaires ont été découpés en tâches réparties entre les quatre membres de l'équipe.
 
-Le travail a été organisé en plusieurs périodes correspondant aux différentes étapes du développement. À chaque période, les tâches ont été identifiées, réparties entre les membres de l’équipe et intégrées progressivement au projet.
+La collaboration et l'intégration continue du code ont été assurées grâce à \textbf{Git et GitHub}. Chaque module fonctionnel (modèle de données, authentification, workflow des tickets, catégories et commentaires, recherche et métriques, stockage des pièces jointes, tableaux de bord) a été développé sur une branche dédiée (\texttt{feature/...}) avant d'être vérifié puis fusionné dans la branche d'intégration \texttt{develop}, puis synchronisé sur \texttt{main}.
 
-La collaboration entre les membres de l’équipe a été assurée à l’aide de \textbf{Git et GitHub}. Chaque fonctionnalité pouvait être développée sur une branche dédiée avant d’être intégrée à la branche de développement. Cette organisation nous a permis de travailler simultanément sur différentes parties du projet tout en facilitant la gestion des modifications et la résolution des conflits.
+Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpement}, nous a permis d'effectuer des validations régulières, d'ajuster rapidement les développements aux retours de l'équipe et de résoudre les conflits d'intégration au fil de l'eau.
 
-L’utilisation de cette méthodologie nous a également permis d’effectuer des vérifications régulières de l’avancement du projet et d’adapter les tâches en fonction des besoins rencontrés au cours du développement.
 \begin{figure}[H]
     \centering
-
     \begin{tikzpicture}[
         box/.style={
             rectangle,
-            draw,
-            rounded corners=3pt,
-            minimum width=6cm,
+            draw=primaryColor,
+            thick,
+            fill=primaryColor!6,
+            rounded corners=4pt,
+            minimum width=4.8cm,
             minimum height=1cm,
-            align=center
+            align=center,
+            font=\small\sffamily
+        },
+        phase/.style={
+            rectangle,
+            draw=secondaryColor,
+            thick,
+            fill=white,
+            rounded corners=4pt,
+            minimum width=4.4cm,
+            minimum height=0.95cm,
+            align=center,
+            font=\small\sffamily
         },
         arrow/.style={
-            ->,
-            thick
+            -{Stealth[scale=1.1]},
+            thick,
+            color=primaryColor
         },
-        node distance=0.7cm
+        feedback/.style={
+            -{Stealth[scale=1.1]},
+            thick,
+            dashed,
+            color=secondaryColor
+        },
+        node distance=0.8cm
     ]
+        % Backlog initial
+        \node (backlog) [box] {\textbf{Backlog Produit}\\[-1pt]\scriptsize Recueil et priorisation des besoins};
 
-        % Les étapes
-        \node (analyse) [box] {Analyse des besoins};
-        \node (conception) [box, below=of analyse] {Conception};
-        \node (developpement) [box, below=of conception] {Développement};
-        \node (tests) [box, below=of developpement] {Tests};
-        \node (correction) [box, below=of tests] {Correction};
-        \node (integration) [box, below=of correction] {Intégration};
-        \node (validation) [box, below=of integration] {Validation finale};
+        % Boucle Sprint itérative
+        \node (plan) [phase, below=0.9cm of backlog] {\textbf{1. Planification du Sprint}\\[-1pt]\scriptsize Découpage et répartition des tâches};
+        \node (conception) [phase, below left=0.8cm and -0.4cm of plan] {\textbf{2. Conception}\\[-1pt]\scriptsize API, modèle et maquettes};
+        \node (dev) [phase, below right=0.8cm and -0.4cm of plan] {\textbf{3. Développement}\\[-1pt]\scriptsize Branches Git dédiées};
+        \node (test) [phase, below=2.3cm of plan] {\textbf{4. Tests \& Intégration}\\[-1pt]\scriptsize Fusion sur \texttt{develop} et vérifications};
+        \node (revue) [phase, below=0.8cm of test] {\textbf{5. Revue d'itération}\\[-1pt]\scriptsize Démonstration et ajustements};
 
-        % Les flèches
-        \draw[arrow] (analyse) -- (conception);
-        \draw[arrow] (conception) -- (developpement);
-        \draw[arrow] (developpement) -- (tests);
-        \draw[arrow] (tests) -- (correction);
-        \draw[arrow] (correction) -- (integration);
-        \draw[arrow] (integration) -- (validation);
+        % Livraison finale
+        \node (release) [box, below=0.9cm of revue] {\textbf{Validation \& Livraison Finale}\\[-1pt]\scriptsize Synchronisation sur \texttt{main}};
+
+        % Flux principal
+        \draw[arrow] (backlog) -- (plan);
+        \draw[arrow] (plan.west) -| (conception.north);
+        \draw[arrow] (conception.east) -- (dev.west);
+        \draw[arrow] (dev.south) |- (test.east);
+        \draw[arrow] (test) -- (revue);
+        \draw[arrow] (revue) -- node[right, font=\scriptsize\sffamily] {Incrément validé} (release);
+
+        % Boucle de rétroaction Agile
+        \draw[feedback] (revue.west) -- ++(-2.4cm,0) |- node[pos=0.25, left, align=center, font=\scriptsize\sffamily] {Sprint suivant\\(itération \&\\rétroaction)} (plan.west);
 
     \end{tikzpicture}
-
-    \caption{Cycle de développement du projet}
+    \caption{Cycle de développement itératif (approche Agile) adopté pour le projet}
     \label{fig:cycle-developpement}
-
 \end{figure}
+
 \section{Organisation du rapport}
-\label{sec:organistion}
+\label{sec:organisation}
+Ce rapport est structuré en six chapitres présentant les différentes phases de réalisation du projet :
 
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+    \item Le \textbf{chapitre 1} présente l'organisme d'accueil, le contexte général, la problématique, les objectifs, les acteurs et la méthodologie agile adoptée.
+    \item Le \textbf{chapitre 2} est consacré à l'analyse et à la spécification des besoins fonctionnels et non fonctionnels, au diagramme des cas d'utilisation et à la matrice des droits d'accès.
+    \item Le \textbf{chapitre 3} détaille la conception technique de la solution : pile technologique, architecture générale, couches backend et frontend, modèle de base de données, diagramme de classes et diagrammes de séquence.
+    \item Le \textbf{chapitre 4} décrit la phase de réalisation et illustre les principales interfaces et fonctionnalités développées pour chaque rôle.
+    \item Le \textbf{chapitre 5} est dédié aux tests et à la validation de l'application, en couvrant les tests unitaires/d'intégration backend, les tests d'API, les scénarios fonctionnels ainsi que les limites identifiées.
+    \item Le \textbf{chapitre 6} dresse le bilan du projet, évalue l'atteinte des objectifs, synthétise les apports de cette expérience et propose des perspectives d'évolution.
+\end{itemize}
 
-Ce rapport est structuré en plusieurs chapitres présentant les différentes étapes de réalisation du projet.
-
-Le premier chapitre présente le contexte général du projet,  la problématique ainsi que les objectifs et la méthodologie adoptée.
-
-Le deuxième chapitre est consacré à l’analyse et à la spécification des besoins. Il présente les besoins fonctionnels et non fonctionnels ainsi que les différents acteurs et cas d’utilisation du système.
-
-Le troisième chapitre présente la conception de la solution, notamment son architecture, son modèle de données et les différents diagrammes utilisés pour représenter le fonctionnement du système.
-
-Le quatrième chapitre décrit la phase de réalisation et présente les principales fonctionnalités développées ainsi que les technologies utilisées.
-
-Le cinquième chapitre est consacré aux tests et à la validation de l’application. Il présente les différents scénarios de test réalisés et les résultats obtenus.
+Enfin, une conclusion générale et une bibliographie viennent clôturer ce document.
 
 \section{Conclusion}
-\label{sec: conclusionchap1}
-Dans ce chapitre, nous avons présenté le contexte général de notre projet ainsi que les principales motivations ayant conduit à la réalisation de la plateforme Helpdesk. Nous avons également défini la problématique, les objectifs du projet, les différents acteurs du système et la méthodologie adoptée pour organiser le travail.
+\label{sec:conclusion-chap1}
+Dans ce chapitre, nous avons présenté le cadre général de notre stage chez Ahdigital Automation (AdoptAI) ainsi que les motivations ayant conduit à la conception de la plateforme Helpdesk. Nous avons également formulé la problématique, arrêté les objectifs du projet, identifié les profils d'utilisateurs et détaillé notre démarche agile collaborative.
 
-Ces éléments constituent la base nécessaire pour aborder, dans le chapitre suivant, l’analyse détaillée des besoins fonctionnels et non fonctionnels ainsi que la spécification des fonctionnalités de la solution proposée.
+Ces éléments constituent le socle de l'analyse détaillée des besoins et des spécifications fonctionnelles présentée dans le chapitre suivant.

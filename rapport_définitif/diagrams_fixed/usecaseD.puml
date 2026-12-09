@@ -1,0 +1,75 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utilisateur\n(Demandeur)" as User
+actor "Technicien" as Tech
+actor "Administrateur" as Admin
+
+rectangle "Plateforme Helpdesk (AdoptAI)" {
+    usecase "S'inscrire et vérifier\nl'adresse e-mail (OTP)" as UC_Register
+    usecase "S'authentifier (JWT)" as UC_Auth
+
+    usecase "Créer un ticket" as UC_CreateTicket
+    usecase "Consulter ses tickets" as UC_ViewOwnTickets
+    usecase "Rechercher et filtrer\nles tickets" as UC_Search
+    usecase "Ajouter / Télécharger / Supprimer\nune pièce jointe" as UC_Attachments
+    usecase "Publier un commentaire public" as UC_PublicComment
+
+    usecase "Consulter les tickets\ndisponibles et assignés" as UC_TechTickets
+    usecase "S'assigner un ticket\ndisponible" as UC_SelfAssign
+    usecase "Consulter les tickets des\ncollègues (lecture seule)" as UC_ReadOnlyOthers
+    usecase "Modifier le statut\n(EN_COURS, RESOLU)" as UC_UpdateStatus
+    usecase "Clôturer / Rouvrir\nun ticket" as UC_CloseReopen
+    usecase "Rédiger des notes internes" as UC_InternalNote
+
+    usecase "Superviser et réassigner\ntous les tickets" as UC_AdminTickets
+    usecase "Gérer les utilisateurs\n(rôles, activation)" as UC_ManageUsers
+    usecase "Gérer les catégories\nd'incidents" as UC_ManageCategories
+    usecase "Consulter les statistiques\net tableaux de bord" as UC_Stats
+}
+
+User --> UC_Register
+User --> UC_Auth
+User --> UC_CreateTicket
+User --> UC_ViewOwnTickets
+User --> UC_Search
+User --> UC_PublicComment
+User --> UC_Attachments
+
+Tech --> UC_Auth
+Tech --> UC_TechTickets
+Tech --> UC_SelfAssign
+Tech --> UC_ReadOnlyOthers
+Tech --> UC_UpdateStatus
+Tech --> UC_CloseReopen
+Tech --> UC_PublicComment
+Tech --> UC_InternalNote
+Tech --> UC_Attachments
+Tech --> UC_Search
+
+Admin --> UC_Auth
+Admin --> UC_AdminTickets
+Admin --> UC_UpdateStatus
+Admin --> UC_CloseReopen
+Admin --> UC_ManageUsers
+Admin --> UC_ManageCategories
+Admin --> UC_Stats
+Admin --> UC_PublicComment
+Admin --> UC_InternalNote
+Admin --> UC_Attachments
+Admin --> UC_Search
+
+UC_CreateTicket ..> UC_Auth : <<include>>
+UC_ViewOwnTickets ..> UC_Auth : <<include>>
+UC_TechTickets ..> UC_Auth : <<include>>
+UC_SelfAssign ..> UC_Auth : <<include>>
+UC_UpdateStatus ..> UC_Auth : <<include>>
+UC_CloseReopen ..> UC_Auth : <<include>>
+UC_AdminTickets ..> UC_Auth : <<include>>
+UC_ManageUsers ..> UC_Auth : <<include>>
+UC_ManageCategories ..> UC_Auth : <<include>>
+UC_Stats ..> UC_Auth : <<include>>
+UC_Attachments ..> UC_Auth : <<include>>
+@enduml

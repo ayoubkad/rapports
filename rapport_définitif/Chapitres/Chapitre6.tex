@@ -1,59 +1,39 @@
 \chapter{Conclusion et perspectives}
+\label{chap:conclusion}
+
 \section{Introduction}
-Ce dernier chapitre présente une synthèse du travail réalisé dans le cadre de ce projet. Il permet de revenir sur les principaux objectifs fixés au début du projet, de présenter les résultats obtenus et de dresser un bilan de l’expérience acquise.
+\label{sec:intro6}
+Ce dernier chapitre présente le bilan global du travail accompli durant le stage, évalue l'atteinte des objectifs fixés, synthétise les apports techniques et humains de l'expérience, et propose des perspectives concrètes d'évolution et de durcissement pour la plateforme Helpdesk.
 
-Enfin, des perspectives d’évolution sont proposées afin d’identifier certaines améliorations et fonctionnalités qui pourraient être intégrées dans une future version de l’application.
 \section{Bilan du projet}
+\label{sec:bilan}
+Au cours de ce stage au sein d'Ahdigital Automation (AdoptAI), nous avons conçu et développé une plateforme web complète de gestion des demandes et incidents informatiques.
 
-Au cours de ce projet, nous avons conçu et développé une plateforme web de gestion des demandes d’assistance informatique sous la forme d’une application Helpdesk.
+La solution couvre l'ensemble du cycle de vie d'un ticket grâce à une architecture découplée associant un frontend React 19 / Vite 8 et un backend Java 17 / Spring Boot 3.2.5 connecté à PostgreSQL sur Supabase. Les fonctionnalités essentielles ont été intégrées : inscription avec vérification d'e-mail par code OTP, authentification stateless par jeton JWT, gestion des rôles (\texttt{USER}, \texttt{TECHNICIEN}, \texttt{ADMIN}), catégories, priorités, commentaires publics et notes internes, gestion sécurisée des pièces jointes sur disque local, ainsi que tableaux de bord et graphiques de suivi.
 
-L’objectif principal était de proposer une solution permettant de centraliser les demandes des utilisateurs, de faciliter leur traitement par les techniciens et d’offrir aux administrateurs une meilleure visibilité sur l’activité du service.
-
-La solution développée intègre plusieurs fonctionnalités permettant de couvrir les principales étapes du cycle de vie d’un ticket. Elle permet notamment l’authentification des utilisateurs, la gestion des rôles et des droits d’accès, la création et le suivi des tickets, la gestion des catégories et des priorités, ainsi que les échanges à travers les commentaires.
-
-Des fonctionnalités complémentaires telles que la gestion des pièces jointes, la recherche, le filtrage, la pagination et les tableaux de bord ont également été intégrées selon les besoins du projet.
-
-Le développement du frontend avec React et du backend avec Spring Boot, ainsi que leur communication à travers des API REST, a permis de mettre en place une architecture adaptée aux besoins de l’application. Les données sont stockées dans une base PostgreSQL à travers Supabase.
-
-Enfin, une phase de tests et de validation a permis de vérifier le bon fonctionnement des principales fonctionnalités et de corriger les anomalies identifiées au cours du développement.
 \section{Objectifs atteints}
-Les objectifs définis au début du projet ont globalement été atteints.
+\label{sec:objectifs-atteints}
+Les objectifs définis au lancement du projet ont été globalement atteints :
+\begin{itemize}
+    \item Les demandeurs disposent d'un portail autonome pour soumettre, filtrer et suivre leurs tickets et leurs échanges.
+    \item Les techniciens bénéficient d'une file dédiée, de l'auto-assignation des tickets disponibles, d'un mode consultation seule sur les tickets des collègues et de notes internes.
+    \item Les administrateurs supervisent les utilisateurs, les catégories, l'affectation des tickets et les indicateurs clés de performance.
+    \item Le projet intègre une base de tests automatisés backend (79 tests JUnit~5 / Mockito / MockMvc) et des suites d'API Postman / \texttt{.http}.
+\end{itemize}
 
-La plateforme permet aux utilisateurs de créer et de suivre leurs demandes d’assistance. Les techniciens disposent d’un espace adapté au traitement des tickets, tandis que les administrateurs bénéficient d’une vue globale permettant de superviser l’activité de la plateforme.
-
-La mise en place d’un système d’authentification et de gestion des rôles permet également de contrôler l’accès aux différentes fonctionnalités de l’application.
-
-L’organisation du projet en équipe et l’utilisation d’outils de collaboration tels que Git et GitHub ont permis de développer progressivement les différentes fonctionnalités et de les intégrer au sein d’une application fonctionnelle.
-
-Ainsi, la solution finale répond aux principaux besoins identifiés lors de l’analyse et constitue une base fonctionnelle pour la gestion des demandes d’assistance informatique.
 \section{Apports du projet}
-La réalisation de ce projet nous a permis de mettre en pratique les connaissances acquises au cours de notre formation et de les appliquer à un projet informatique concret.
+\label{sec:apports}
+Sur le plan technique, ce projet nous a permis de consolider nos compétences en conception d'API REST sécurisées avec Spring Boot, Spring Security et JWT, en développement d'interfaces modulaires React avec Tailwind CSS et Recharts, ainsi qu'en modélisation et migration relationnelle vers PostgreSQL / Supabase.
 
-Sur le plan technique, ce projet nous a permis d’approfondir nos connaissances en développement web, notamment avec React, Spring Boot, les API REST, la gestion de bases de données PostgreSQL et les mécanismes d’authentification et de sécurité.
+Sur le plan organisationnel, la conduite du projet selon une démarche Agile itérative avec Git et GitHub (branches fonctionnelles, revues et fusions sur \texttt{develop} et \texttt{main}) a renforcé notre maîtrise du travail collaboratif en équipe d'ingénierie.
 
-Le travail en équipe nous a également permis d’améliorer notre maîtrise de Git et GitHub, notamment à travers l’utilisation des branches, la fusion des modifications et la résolution des conflits.
-
-Sur le plan organisationnel, le projet nous a permis de développer nos capacités de planification, de répartition des tâches, de communication et de collaboration.
-
-Cette expérience nous a ainsi permis de mieux comprendre les différentes étapes nécessaires à la réalisation d’une application, depuis l’analyse des besoins jusqu’au développement, aux tests et à la validation finale.
 \section{Perspectives}
-Plusieurs évolutions pourraient être envisagées dans une future version de
-la plateforme. L’intégration d’un système de notifications en temps réel
-permettrait d’informer instantanément les utilisateurs et les techniciens des
-changements importants concernant les tickets.
-
-Le stockage des pièces jointes pourrait également être externalisé vers une
-solution de stockage cloud afin d’améliorer la gestion et la disponibilité des
-fichiers.
-
-D’autres améliorations pourraient concerner la récupération du mot de passe,
-la mise en place d’un journal d’audit permettant de tracer les opérations
-administratives, ainsi que l’ajout de mécanismes de supervision et de
-monitoring.
-
-Enfin, l’automatisation des tests, l’intégration continue et l’amélioration
-des mécanismes de déploiement pourraient contribuer à renforcer la fiabilité
-et la maintenabilité de la plateforme.
-
-
-
+\label{sec:perspectives}
+Afin de faire évoluer la plateforme vers une mise en production complète et industrielle, plusieurs axes prioritaires se dégagent des tests et de l'audit technique :
+\begin{enumerate}
+    \item \textbf{Durcissement de la sécurité et du contrôle d'accès (RBAC / Ownership) :} extraire systématiquement l'utilisateur créateur depuis le \texttt{SecurityContext} sur \nolinkurl{POST /api/tickets}, ajouter des contrôles d'appartenance côté serveur sur les routes \nolinkurl{GET /api/tickets/**}, réactiver la vérification technicien dans \texttt{CommentaireService}, retirer tout secret par défaut de \texttt{application.yaml} et affiner la gestion des codes HTTP dans \texttt{GlobalExceptionHandler}.
+    \item \textbf{Alignement frontend/backend et correction d'anomalies :} exposer \texttt{date\-Publication} dans \texttt{CommentaireDTO}, aligner \texttt{AdminStatistics.jsx} et \texttt{AdminDashboard.jsx} sur \texttt{AdminMetricsDTO}, connecter le filtrage frontend à l'endpoint serveur \nolinkurl{/api/tickets/search} et harmoniser la priorité \texttt{URGENTE} entre React et Java.
+    \item \textbf{Externalisation du stockage des pièces jointes :} migrer le stockage local (\nolinkurl{./uploads/tickets/}) vers un stockage objet cloud (ex. Supabase Storage ou Amazon S3) afin de permettre un déploiement sans état (\textit{stateless}) en conteneurs.
+    \item \textbf{Extension des tests automatisés et CI/CD :} compléter la couverture backend existante par des tests sur \texttt{AdminMetricsService}, \texttt{CategorieController}, \texttt{CommentaireController}, \texttt{AttachementController} et \texttt{JwtAuthenticationFilter}, et mettre en place des tests frontend unitaires et bout-en-bout (Vitest / Playwright) automatisés via un pipeline CI/CD.
+    \item \textbf{Nouvelles fonctionnalités métier :} intégration de notifications en temps réel (WebSocket / SSE), workflow de réinitialisation de mot de passe oublié et journal d'audit des actions administratives.
+\end{enumerate}

@@ -1,0 +1,101 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide circle
+
+enum StatutTicket {
+    NOUVEAU
+    EN_COURS
+    RESOLU
+    CLOTURE
+}
+
+enum Priorite {
+    BASSE
+    MOYENNE
+    HAUTE
+}
+
+class Role {
+    - id : Long
+    - nom : String
+    - description : String
+}
+
+class User {
+    - id : Long
+    - nom : String
+    - prenom : String
+    - email : String
+    - password : String
+    - telephone : String
+    - dateCreation : LocalDateTime
+    - actif : Boolean
+    - emailVerified : boolean
+    - verificationCodeHash : String
+    - verificationCodeExpiresAt : LocalDateTime
+    - verificationLastSentAt : LocalDateTime
+    --
+    + modifierProfil(nom : String, prenom : String, telephone : String) : void
+    + desactiverCompte() : void
+    + onCreate() : void
+}
+
+class Categorie {
+    - id : Long
+    - nom : String
+    - description : String
+}
+
+class Ticket {
+    - id : Long
+    - titre : String
+    - description : String
+    - status : StatutTicket
+    - priorite : Priorite
+    - dateCreation : LocalDateTime
+    - dateResolution : LocalDateTime
+    - dateCloture : LocalDateTime
+    - dateModification : LocalDateTime
+    --
+    + assignerTechnicien(tech : User) : void
+    + changerStatut(statut : StatutTicket) : void
+    + clotureTicket() : void
+    + rouvrirTicket() : void
+    + onCreate() : void
+    + onUpdate() : void
+}
+
+class Commentaire {
+    - id : Long
+    - contenu : String
+    - datePublication : LocalDateTime
+    - estInterne : boolean
+    --
+    + onCreate() : void
+}
+
+class Attachement {
+    - id : Long
+    - nomFichierOriginal : String
+    - nomFichierStocke : String
+    - typeMime : String
+    - taille : Long
+    - cheminRelatif : String
+    - dateUpload : LocalDateTime
+    --
+    + onCreate() : void
+}
+
+User "*" --> "0..1" Role : role >
+Ticket "*" --> "1" User : createur >
+Ticket "*" --> "0..1" User : technicien >
+Ticket "*" --> "0..1" Categorie : categorie >
+Commentaire "*" --> "1" Ticket : ticket >
+Commentaire "*" --> "1" User : auteur >
+Attachement "*" --> "1" Ticket : ticket >
+Attachement "*" --> "1" User : uploader >
+
+Ticket ..> StatutTicket
+Ticket ..> Priorite
+@enduml

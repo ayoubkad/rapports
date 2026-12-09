@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor "Utilisateur / Technicien /\nAdministrateur" as Actor
+participant "React (Frontend)" as Front
+participant "JwtAuthenticationFilter" as Jwt
+participant "TicketController /\nTicketService" as Back
+database PostgreSQL
+
+Actor -> Front : Sélectionne un ticket à consulter
+Front -> Back : GET /api/tickets/{id}\n(Header: Authorization Bearer JWT)
+activate Back
+Back -> Jwt : Valide JWT HS512 et vérifie actif == true
+Jwt -->> Back : Authentification valide
+Back -> PostgreSQL : TicketRepository.findById(id)
+PostgreSQL -->> Back : Entité Ticket (ou 404 si introuvable)
+Back -> Back : Convertit en TicketDTO
+Back -->> Front : 200 OK (TicketDTO)
+deactivate Back
+Front -->> Actor : Affiche les détails dans TicketDetailsModal
+
+note right of Back
+  Note : GET /api/tickets/{id} contrôle
+  l'authentification JWT ; le contrôle d'accès
+  par rôle/propriété est appliqué sur les
+  commentaires (USER) et pièces jointes.
+end note
+@enduml

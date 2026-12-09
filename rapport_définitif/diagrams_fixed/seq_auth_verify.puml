@@ -1,0 +1,56 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor Utilisateur
+participant "React (Frontend)" as Front
+participant "AuthController /\nAuthService" as Back
+database PostgreSQL
+participant "EmailService\n(SMTP)" as Mail
+
+== 1. Inscription ==
+Utilisateur -> Front : Saisit nom, prénom, e-mail, téléphone, mot de passe
+Front -> Back : POST /api/auth/register (RegisterRequest)
+activate Back
+Back -> Back : Force rôle USER + BCrypt(password)\n+ génère OTP 6 chiffres (SecureRandom) + BCrypt(code)
+Back -> PostgreSQL : Enregistre User (emailVerified = false, actif = true)
+Back -> Mail : sendVerificationEmail(email, code)
+Mail -->> Utilisateur : Envoi de l'e-mail contenant le code OTP
+Back -->> Front : 201 Created (RegisterResponseDTO, emailVerified = false)
+deactivate Back
+
+== 2. Vérification de l'adresse e-mail (avec auto-connexion) ==
+Utilisateur -> Front : Saisit le code OTP à 6 chiffres
+Front -> Back : POST /api/auth/verify-email (email, code)
+activate Back
+Back -> PostgreSQL : Charge User et contrôle hash + expiration (10 min)
+Back -> PostgreSQL : Met à jour emailVerified = true, efface hash/expiration
+Back -> Back : Génère le jeton JWT HS512 (sub = email)
+Back -->> Front : 200 OK (VerifyEmailResponseDTO + token JWT)
+deactivate Back
+Front -> Front : Stocke token et profil dans localStorage
+
+== 3. Renvoi de code (optionnel, anti-spam 60 s) ==
+Utilisateur -> Front : Demande un nouveau code
+Front -> Back : POST /api/auth/resend-verification (email)
+activate Back
+alt Délai < 60 secondes
+    Back -->> Front : 429 Too Many Requests (RateLimitException)
+else Délai >= 60 secondes
+    Back -> PostgreSQL : Met à jour hash, expiration et verificationLastSentAt
+    Back -> Mail : sendVerificationEmail(email, nouveauCode)
+    Back -->> Front : 200 OK (ResendVerificationResponseDTO)
+end
+deactivate Back
+
+== 4. Connexion ultérieure ==
+Utilisateur -> Front : Saisit e-mail et mot de passe
+Front -> Back : POST /api/auth/login (LoginRequest)
+activate Back
+Back -> PostgreSQL : Recherche User par e-mail
+Back -> Back : Vérifie BCrypt, emailVerified == true (403 sinon), actif == true (403 sinon)
+Back -> Back : Génère le jeton JWT HS512
+Back -->> Front : 200 OK (AuthResponse : token, role, id, nom, prenom)
+deactivate Back
+Front -> Front : Stocke token et redirige selon le rôle
+@enduml

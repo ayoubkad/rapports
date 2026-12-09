@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor Utilisateur
+participant "React (Frontend)" as Front
+participant "JwtAuthenticationFilter" as Jwt
+participant "TicketController /\nTicketService" as Back
+database PostgreSQL
+
+Utilisateur -> Front : Remplit titre, description, catégorie, priorité
+Front -> Back : POST /api/tickets?createurId={id}\n(Header: Authorization Bearer JWT, TicketDTO)
+activate Back
+Back -> Jwt : Valide signature JWT HS512 + actif == true
+Jwt -->> Back : Utilisateur authentifié (SecurityContext)
+Back -> PostgreSQL : Charge créateur (createurId) et catégorie (categorieId)
+Back -> Back : Construit Ticket (status = NOUVEAU par défaut)
+Back -> PostgreSQL : Enregistre le ticket dans la table tickets
+PostgreSQL -->> Back : Ticket persisté
+Back -->> Front : 201 Created (TicketDTO)
+deactivate Back
+Front -->> Utilisateur : Actualise la liste et affiche le ticket créé
+
+note right of Back
+  Remarque : le paramètre createurId est transmis
+  en query param dans cette version ; l'extraction
+  depuis Authentication est prévue en perspective.
+end note
+@enduml

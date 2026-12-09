@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+autonumber
+
+actor Administrateur
+participant "React (Frontend)" as Front
+participant "Spring Security\n(@PreAuthorize)" as Sec
+participant "AdminController /\nAdminMetricsService" as Back
+database PostgreSQL
+
+Administrateur -> Front : Accède au portail /admin
+Front -> Back : GET /api/admin/metrics\n(Header: Authorization Bearer JWT)
+activate Back
+Back -> Sec : Vérifie hasRole('ADMIN')
+alt Non administrateur
+    Sec -->> Back : AccessDeniedException
+    Back -->> Front : 403 Forbidden
+else Rôle ADMIN confirmé
+    Sec -->> Back : Autorisé
+    Back -> PostgreSQL : Requêtes JPQL COUNT ... GROUP BY\n(par statut, priorité, catégorie)
+    PostgreSQL -->> Back : Agrégats bruts
+    Back -> Back : Calcule totalTickets, ticketsResolus,\nticketsEnCours et tauxResolution
+    Back -->> Front : 200 OK (AdminMetricsDTO)
+end
+deactivate Back
+Front -->> Administrateur : Affiche les cartes KPI et graphiques Recharts
+@enduml
