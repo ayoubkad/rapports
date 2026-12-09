@@ -1,7 +1,8 @@
 \babel@toc {french}{}\relax 
-\contentsline {chapter}{Remerciements}{vii}{chapter*.4}%
-\contentsline {chapter}{Résumé}{viii}{chapter*.5}%
-\contentsline {chapter}{Abstract}{ix}{chapter*.6}%
+\contentsline {chapter}{Liste des abréviations}{viii}{chapter*.4}%
+\contentsline {chapter}{Remerciements}{ix}{chapter*.5}%
+\contentsline {chapter}{Résumé}{x}{chapter*.6}%
+\contentsline {chapter}{Abstract}{xi}{chapter*.7}%
 \contentsline {chapter}{\numberline {1}Présentation générale du projet}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Introduction}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Organisme d'accueil et contexte du projet}{1}{section.1.2}%
@@ -21,7 +22,7 @@
 \contentsline {section}{\numberline {2.2}Besoins fonctionnels}{7}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Besoins non fonctionnels}{8}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Sécurité}{8}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Ergonomie et facilité d'utilisation}{8}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.2}Ergonomie et facilité d'utilisation}{9}{subsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.3.3}Performance}{9}{subsection.2.3.3}%
 \contentsline {subsection}{\numberline {2.3.4}Fiabilité}{9}{subsection.2.3.4}%
 \contentsline {subsection}{\numberline {2.3.5}Maintenabilité}{9}{subsection.2.3.5}%
@@ -29,74 +30,77 @@
 \contentsline {section}{\numberline {2.4}Diagramme de cas d'utilisation}{9}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Description des principaux cas d'utilisation}{11}{section.2.5}%
 \contentsline {subsection}{\numberline {2.5.1}Créer un ticket}{11}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Consulter un ticket}{11}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.2}Consulter les tickets}{11}{subsection.2.5.2}%
 \contentsline {subsection}{\numberline {2.5.3}Traiter un ticket}{12}{subsection.2.5.3}%
 \contentsline {section}{\numberline {2.6}Matrice des droits}{12}{section.2.6}%
 \contentsline {section}{\numberline {2.7}Conclusion}{14}{section.2.7}%
 \contentsline {chapter}{\numberline {3}Conception du système}{15}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Introduction}{15}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Technologies et outils utilisés}{15}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Architecture générale du système}{16}{section.3.3}%
+\contentsline {section}{\numberline {3.3}Architecture générale du système}{17}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Architecture du Back-end}{17}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Couche Controller}{17}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Couche Service}{17}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Couche Repository}{17}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.1}Couche Controller}{18}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Couche Service}{18}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Couche Repository}{18}{subsection.3.4.3}%
 \contentsline {subsection}{\numberline {3.4.4}Couche Entity}{18}{subsection.3.4.4}%
 \contentsline {subsection}{\numberline {3.4.5}DTO}{18}{subsection.3.4.5}%
-\contentsline {subsection}{\numberline {3.4.6}Sécurité}{18}{subsection.3.4.6}%
-\contentsline {section}{\numberline {3.5}Architecture du Front-end}{18}{section.3.5}%
+\contentsline {subsection}{\numberline {3.4.6}Sécurité}{19}{subsection.3.4.6}%
+\contentsline {section}{\numberline {3.5}Architecture du Front-end}{19}{section.3.5}%
 \contentsline {section}{\numberline {3.6}Conception de la base de données}{19}{section.3.6}%
 \contentsline {subsection}{\numberline {3.6.1}Principales tables}{20}{subsection.3.6.1}%
-\contentsline {section}{\numberline {3.7}Diagramme de classes}{20}{section.3.7}%
-\contentsline {section}{\numberline {3.8}Diagrammes de séquence}{21}{section.3.8}%
-\contentsline {subsection}{\numberline {3.8.1}Diagramme de séquence d'authentification et vérification d'e-mail}{21}{subsection.3.8.1}%
-\contentsline {subsection}{\numberline {3.8.2}Diagramme de séquence de création d'un ticket}{23}{subsection.3.8.2}%
-\contentsline {subsection}{\numberline {3.8.3}Séquence de consultation d'un ticket}{23}{subsection.3.8.3}%
-\contentsline {subsection}{\numberline {3.8.4}Séquence de recherche et filtrage des tickets}{24}{subsection.3.8.4}%
-\contentsline {subsection}{\numberline {3.8.5}Séquence d'assignation d'un ticket}{25}{subsection.3.8.5}%
-\contentsline {subsection}{\numberline {3.8.6}Séquence de changement de statut}{26}{subsection.3.8.6}%
-\contentsline {subsection}{\numberline {3.8.7}Séquence des commentaires}{27}{subsection.3.8.7}%
-\contentsline {subsection}{\numberline {3.8.8}Séquence de gestion des catégories}{28}{subsection.3.8.8}%
-\contentsline {subsection}{\numberline {3.8.9}Séquence de téléversement d'une pièce jointe}{29}{subsection.3.8.9}%
-\contentsline {subsection}{\numberline {3.8.10}Séquence de téléchargement d'une pièce jointe}{30}{subsection.3.8.10}%
-\contentsline {subsection}{\numberline {3.8.11}Séquence de liste des pièces jointes d'un ticket}{31}{subsection.3.8.11}%
-\contentsline {subsection}{\numberline {3.8.12}Séquence de suppression d'une pièce jointe}{31}{subsection.3.8.12}%
-\contentsline {subsection}{\numberline {3.8.13}Séquence du tableau de bord administrateur}{32}{subsection.3.8.13}%
-\contentsline {section}{\numberline {3.9}Conclusion}{33}{section.3.9}%
-\contentsline {chapter}{\numberline {4}Réalisation de l'application}{34}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Introduction}{34}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Environnement de développement}{34}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Réalisation du Back-end}{34}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Authentification, vérification OTP et gestion des utilisateurs}{35}{subsection.4.3.1}%
-\contentsline {section}{\numberline {4.4}Réalisation du Front-end}{37}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Gestion des tickets}{38}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Gestion des catégories et priorités}{39}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Gestion des commentaires et des échanges}{40}{section.4.7}%
-\contentsline {section}{\numberline {4.8}Gestion des pièces jointes}{41}{section.4.8}%
-\contentsline {section}{\numberline {4.9}Tableaux de bord par rôle}{42}{section.4.9}%
-\contentsline {section}{\numberline {4.10}Vues d'administration avancées}{44}{section.4.10}%
-\contentsline {subsection}{\numberline {4.10.1}Gestion des utilisateurs (\texttt {AdminUsers})}{44}{subsection.4.10.1}%
-\contentsline {subsection}{\numberline {4.10.2}Gestion des catégories (\texttt {AdminCategories})}{44}{subsection.4.10.2}%
-\contentsline {subsection}{\numberline {4.10.3}Supervision et réassignation des tickets (\texttt {AdminTickets})}{45}{subsection.4.10.3}%
-\contentsline {subsection}{\numberline {4.10.4}Suivi de la charge des techniciens (\texttt {AdminTechnicians})}{46}{subsection.4.10.4}%
-\contentsline {section}{\numberline {4.11}Gestion des droits d'accès}{46}{section.4.11}%
-\contentsline {section}{\numberline {4.12}Exemple de fonctionnement complet}{46}{section.4.12}%
-\contentsline {section}{\numberline {4.13}Conclusion}{47}{section.4.13}%
-\contentsline {chapter}{\numberline {5}Tests et validation}{48}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Introduction}{48}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Stratégie de test}{48}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Tests automatisés (Back-end) et tests d'API}{49}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Tests fonctionnels manuels et validation des rôles}{51}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Cas de tests fonctionnels}{51}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Tests d'authentification et cas d'erreur}{52}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Tests du cycle de vie des tickets}{53}{subsection.5.4.3}%
-\contentsline {section}{\numberline {5.5}Limites identifiées et anomalies connues}{54}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Conclusion}{54}{section.5.6}%
-\contentsline {chapter}{\numberline {6}Conclusion et perspectives}{56}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Introduction}{56}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Bilan du projet}{56}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Objectifs atteints}{56}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Apports du projet}{57}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Perspectives}{57}{section.6.5}%
-\contentsline {chapter}{Conclusion Générale}{58}{chapter*.7}%
-\contentsline {chapter}{Bibliographie et Webographie}{59}{chapter*.8}%
+\contentsline {section}{\numberline {3.7}Diagramme de classes}{21}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Diagrammes de séquence}{22}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Authentification et vérification d'e-mail}{22}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Création d'un ticket}{23}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Assignation d'un ticket}{23}{subsection.3.8.3}%
+\contentsline {subsection}{\numberline {3.8.4}Changement de statut}{23}{subsection.3.8.4}%
+\contentsline {subsection}{\numberline {3.8.5}Tableau de bord administrateur et métriques}{25}{subsection.3.8.5}%
+\contentsline {section}{\numberline {3.9}Conclusion}{25}{section.3.9}%
+\contentsline {chapter}{\numberline {4}Réalisation de l'application}{26}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{26}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Environnement de développement}{26}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Réalisation du Back-end}{26}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Authentification et vérification OTP}{26}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}Réalisation du Front-end}{27}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Interfaces d'authentification}{27}{subsection.4.4.1}%
+\contentsline {section}{\numberline {4.5}Gestion des tickets}{29}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Gestion des catégories et priorités}{31}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Gestion des commentaires et des échanges}{32}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Gestion des pièces jointes}{33}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Tableaux de bord par rôle}{34}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Vues d'administration avancées}{36}{section.4.10}%
+\contentsline {subsection}{\numberline {4.10.1}Gestion des utilisateurs (\texttt {AdminUsers})}{36}{subsection.4.10.1}%
+\contentsline {subsection}{\numberline {4.10.2}Gestion des catégories (\texttt {AdminCategories})}{37}{subsection.4.10.2}%
+\contentsline {subsection}{\numberline {4.10.3}Supervision et réassignation des tickets (\texttt {AdminTickets})}{38}{subsection.4.10.3}%
+\contentsline {subsection}{\numberline {4.10.4}Suivi de la charge des techniciens (\texttt {AdminTechnicians})}{38}{subsection.4.10.4}%
+\contentsline {section}{\numberline {4.11}Gestion des droits d'accès}{39}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Exemple de fonctionnement complet}{39}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Conclusion}{40}{section.4.13}%
+\contentsline {chapter}{\numberline {5}Tests et validation}{41}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{41}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Stratégie de test}{41}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Tests automatisés (Back-end) et tests d'API}{42}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Tests fonctionnels manuels et validation des rôles}{44}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Cas de tests fonctionnels}{44}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Tests d'authentification et cas d'erreur}{45}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Tests du cycle de vie des tickets}{45}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}Limites identifiées et anomalies connues}{47}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Conclusion}{48}{section.5.6}%
+\contentsline {chapter}{\numberline {6}Conclusion et perspectives}{49}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{49}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Bilan du projet}{49}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Objectifs atteints}{49}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Apports du projet}{50}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Perspectives}{50}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Conclusion}{51}{section.6.6}%
+\contentsline {chapter}{Conclusion générale}{52}{chapter*.8}%
+\contentsline {chapter}{Bibliographie et Webographie}{53}{chapter*.9}%
+\contentsline {chapter}{\numberline {A}Diagrammes de séquence complémentaires}{54}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Consultation détaillée d'un ticket}{54}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Recherche et filtrage multi-critères des tickets}{55}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Gestion des commentaires et notes internes}{56}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Gestion des catégories d'incidents}{56}{section.A.4}%
+\contentsline {section}{\numberline {A.5}Téléversement d'une pièce jointe}{57}{section.A.5}%
+\contentsline {section}{\numberline {A.6}Téléchargement et prévisualisation d'une pièce jointe}{58}{section.A.6}%
+\contentsline {section}{\numberline {A.7}Liste des pièces jointes d'un ticket}{58}{section.A.7}%
+\contentsline {section}{\numberline {A.8}Suppression d'une pièce jointe}{59}{section.A.8}%

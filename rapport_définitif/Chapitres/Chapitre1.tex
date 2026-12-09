@@ -12,11 +12,9 @@ Ce projet a été réalisé dans le cadre d'un stage au sein de l'entreprise \te
 
 \todo{Préciser les dates exactes et la durée du stage (ex. du JJ/MM/2026 au JJ/MM/2026), le lieu ainsi qu'une brève présentation des activités d'Ahdigital Automation (AdoptAI).}
 
-Avec la transformation numérique des entreprises, les infrastructures informatiques occupent une place essentielle dans le fonctionnement quotidien des organisations. Les utilisateurs peuvent être confrontés à différents types d'incidents ou avoir besoin de services informatiques, tels que des problèmes d'accès, des anomalies logicielles, des demandes d'installation ou encore des pannes matérielles.
+Au quotidien, les utilisateurs d'une entreprise rencontrent des anomalies logicielles, des pannes matérielles ou des besoins d'accès. Lorsque ces sollicitations circulent via des échanges directs ou des courriers électroniques dispersés, il devient difficile de connaître l'état d'avancement d'une demande, son niveau de priorité, le technicien affecté ou son historique complet.
 
-Lorsque ces demandes sont traitées de manière informelle, par exemple à travers des échanges directs, des courriers électroniques ou des canaux dispersés, leur suivi devient rapidement complexe. Il devient difficile de connaître l'état d'une demande, son niveau de priorité, le technicien responsable de son traitement ou encore son historique complet.
-
-Afin de répondre à ces besoins, nous avons conçu et développé une plateforme web centralisée de gestion des tickets d'incidents, appelée \textbf{Helpdesk}. Cette solution permet de centraliser les demandes des utilisateurs au sein d'un outil unique et d'en faciliter le traitement par les techniciens et la supervision par les administrateurs.
+Afin de pallier ces difficultés, nous avons conçu et développé une plateforme web centralisée de gestion des tickets d'incidents, appelée \textbf{Helpdesk}, permettant de regrouper les demandes des utilisateurs et d'en structurer le traitement par les techniciens ainsi que la supervision par les administrateurs.
 
 \section{Problématique}
 \label{sec:probleme}
@@ -44,7 +42,7 @@ La solution doit offrir à chaque acteur un espace dédié et ergonomique, tout 
 \label{subsec:objectifspecific}
 Pour atteindre cet objectif général, plusieurs objectifs spécifiques ont été définis :
 \begin{itemize}
-    \item Mettre en place un système d'inscription avec vérification de l'adresse e-mail par code OTP (à 6 chiffres) et authentification sécurisée par JWT.
+    \item Mettre en place un système d'inscription avec vérification de l'adresse e-mail par code OTP (\textit{One-Time Password}, mot de passe à usage unique à 6 chiffres) et authentification sécurisée par JWT.
     \item Gérer les différents rôles (Utilisateur, Technicien, Administrateur) et les droits associés.
     \item Permettre aux utilisateurs de créer, consulter et suivre leurs tickets.
     \item Permettre aux techniciens de prendre en charge les tickets disponibles, de traiter les tickets qui leur sont attribués et de consulter ceux des autres techniciens en mode lecture seule.
@@ -89,7 +87,7 @@ L'administrateur assure la gestion globale et la supervision de la plateforme. I
 \begin{itemize}
     \item consulter le tableau de bord de supervision, les indicateurs clés (KPI) et les graphiques statistiques ;
     \item superviser l'ensemble des tickets, les réassigner à un technicien, modifier leur statut, les clôturer ou les rouvrir ;
-    \item gérer les comptes utilisateurs (consultation, recherche, modification des informations, changement de rôle, activation ou désactivation de compte) ;
+    \item gérer les comptes utilisateurs (consultation, recherche, modification des informations, changement de rôle, activation, désactivation ou suppression côté API selon les règles de protection super-administrateur) ;
     \item gérer les catégories d'incidents (ajout et suppression) ;
     \item suivre la charge de travail et le taux de résolution de chaque technicien ;
     \item intervenir sur les commentaires (publics ou notes internes) et les pièces jointes de tout ticket.
@@ -101,9 +99,9 @@ Pour mener à bien ce projet en équipe, nous avons adopté une approche \textbf
 
 La collaboration et l'intégration continue du code ont été assurées grâce à \textbf{Git et GitHub}. Chaque module fonctionnel (modèle de données, authentification, workflow des tickets, catégories et commentaires, recherche et métriques, stockage des pièces jointes, tableaux de bord) a été développé sur une branche dédiée (\texttt{feature/...}) avant d'être vérifié puis fusionné dans la branche d'intégration \texttt{develop}, puis synchronisé sur \texttt{main}.
 
-Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpement}, nous a permis d'effectuer des validations régulières, d'ajuster rapidement les développements aux retours de l'équipe et de résoudre les conflits d'intégration au fil de l'eau.
+Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpement}, nous a permis d'effectuer des validations régulières, d'ajuster rapidement les développements aux retours de l'équipe et de résoudre les conflits d'intégration de manière continue.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[
         box/.style={
@@ -183,7 +181,7 @@ Ce rapport est structuré en six chapitres présentant les différentes phases d
     \item Le \textbf{chapitre 6} dresse le bilan du projet, évalue l'atteinte des objectifs, synthétise les apports de cette expérience et propose des perspectives d'évolution.
 \end{itemize}
 
-Enfin, une conclusion générale et une bibliographie viennent clôturer ce document.
+Enfin, une conclusion générale, une bibliographie et une annexe regroupant les diagrammes de séquence complémentaires viennent clôturer ce document.
 
 \section{Conclusion}
 \label{sec:conclusion-chap1}

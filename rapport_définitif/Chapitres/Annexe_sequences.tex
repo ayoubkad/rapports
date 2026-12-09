@@ -1,0 +1,92 @@
+\chapter{Diagrammes de séquence complémentaires}
+\label{ann:seq-secondaires}
+
+Cette annexe regroupe les huit diagrammes de séquence secondaires complétant les flux principaux présentés à la section~\ref{sec:seqdiagrams} du chapitre~\ref{chap:conception}. Ils couvrent la consultation et la recherche des tickets, les échanges par commentaires, l'administration des catégories et l'ensemble des opérations sur les pièces jointes.
+
+\section{Consultation détaillée d'un ticket}
+\label{ann:seq-consultation-ticket}
+Lors de la sélection d'un incident dans un tableau de bord, l'interface appelle \nolinkurl{GET /api/tickets/{id}} afin d'alimenter la fenêtre modale \texttt{TicketDetailsModal} (figure~\ref{fig:seq-consultation-ticket}). Le filtre JWT valide préalablement le jeton et l'état actif du compte avant l'extraction par \texttt{TicketService} ; le cloisonnement de cet appel est assuré côté interface tandis que le chargement parallèle des commentaires et pièces jointes applique le contrôle par rôle côté serveur.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{seq-get-ticket.png}
+    \caption{Diagramme de séquence du processus de consultation d'un ticket}
+    \label{fig:seq-consultation-ticket}
+\end{figure}
+
+\section{Recherche et filtrage multi-critères des tickets}
+\label{ann:seq-recherche-tickets}
+Comme l'illustre la figure~\ref{fig:seq-recherche-tickets}, le back-end expose un endpoint dédié (\nolinkurl{GET /api/tickets/search}) s'appuyant sur \texttt{TicketSpecification} (\texttt{JpaSpecificationExecutor}) et \texttt{cb.lower()} pour filtrer dynamiquement par mot-clé, statut, priorité et catégorie. Dans l'interface React actuelle, \texttt{ticketService.getTickets()} récupère toutefois la liste paginée via \nolinkurl{GET /api/tickets?size=1000} (personnel) ou \nolinkurl{GET /api/tickets/user/{userId}} (demandeur) et applique le filtrage en mémoire côté client.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{seq-search-tickets.png}
+    \caption{Diagramme de séquence du mécanisme de recherche multi-critères des tickets}
+    \label{fig:seq-recherche-tickets}
+\end{figure}
+
+\section{Gestion des commentaires et notes internes}
+\label{ann:seq-commentaires}
+La gestion des échanges autour d'un ticket repose sur \texttt{CommentaireController} et \texttt{CommentaireService} (figure~\ref{fig:seq-commentaires}). En lecture (\nolinkurl{GET /api/tickets/{ticketId}/comments}), un utilisateur \texttt{USER} doit être créateur du ticket et ne reçoit que les messages publics (\texttt{estInterne = false}), tandis que les rôles \texttt{TECHNICIEN} et \texttt{ADMIN} accèdent également aux notes internes. En écriture (\nolinkurl{POST /api/tickets/{ticketId}/comments}), tout ajout sur un ticket clôturé est bloqué (HTTP 409 Conflict) et l'option \texttt{estInterne = true} reste interdite au rôle \texttt{USER}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{seq-comments.png}
+    \caption{Diagramme de séquence de la gestion des commentaires}
+    \label{fig:seq-commentaires}
+\end{figure}
+
+\section{Gestion des catégories d'incidents}
+\label{ann:seq-categories}
+Tout utilisateur authentifié peut consulter la liste des catégories via \nolinkurl{GET /api/categories}, tandis que les opérations de création (\nolinkurl{POST /api/categories}) et de suppression (\nolinkurl{DELETE /api/categories/{id}}) sont réservées au rôle \texttt{ADMIN} dans \texttt{SecurityConfig} (figure~\ref{fig:seq-categories}). Le service vérifie l'unicité du nom et empêche la suppression d'une catégorie déjà référencée par un ticket.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{seq-categories.png}
+    \caption{Diagramme de séquence de la gestion des catégories}
+    \label{fig:seq-categories}
+\end{figure}
+
+\section{Téléversement d'une pièce jointe}
+\label{ann:seq-upload-pj}
+L'importation d'un fichier joint via \texttt{POST} sur \nolinkurl{/api/tickets/{ticketId}/attachments} (\texttt{multipart/form-data}) déclenche dans \texttt{File\-Storage\-Service} le contrôle d'accès au ticket (\texttt{verifier\-Acces\-Au\-Ticket}), la vérification de la taille ($\le 5$~Mo), des extensions (\texttt{png}, \texttt{jpg}, \texttt{jpeg}, \texttt{pdf}, \texttt{docx}) et du type MIME, ainsi que la protection contre le \textit{Path Traversal} (figure~\ref{fig:seq-upload-pj}). Le fichier binaire est écrit sur disque sous \nolinkurl{./uploads/tickets/ticket-{ticketId}/} avec préfixe UUID et ses métadonnées sont enregistrées dans PostgreSQL.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{seq-upload-piece-jointe.png}
+    \caption{Diagramme de séquence du processus de téléversement d'une pièce jointe}
+    \label{fig:seq-upload-pj}
+\end{figure}
+
+\section{Téléchargement et prévisualisation d'une pièce jointe}
+\label{ann:seq-download-pj}
+Lors d'un clic sur \textit{Télécharger} ou \textit{Aperçu}, le front-end appelle \nolinkurl{GET /api/attachments/{id}/download} et reçoit un flux binaire authentifié (figure~\ref{fig:seq-download-pj}). \texttt{FileStorageService} contrôle l'habilitation sur le ticket parent et le confinement du chemin physique avant de transmettre la ressource avec son \texttt{Content-Type} exact (HTTP 200 OK).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{seq-telechargement-piece-jointe.png}
+    \caption{Diagramme de séquence de téléchargement d'une pièce jointe}
+    \label{fig:seq-download-pj}
+\end{figure}
+
+\section{Liste des pièces jointes d'un ticket}
+\label{ann:seq-liste-pj}
+À l'ouverture de \texttt{TicketDetailsModal}, l'interface interroge la route \texttt{GET} \nolinkurl{/api/tickets/{ticketId}/attachments} (figure~\ref{fig:seq-liste-pj}). Après validation des droits via la méthode \texttt{verifier\-Acces\-Au\-Ticket}, le serveur renvoie les métadonnées triées par date d'envoi décroissante (\texttt{dateUpload DESC}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{seq-liste-pieces-jointes.png}
+    \caption{Diagramme de séquence de la liste des pièces jointes d'un ticket}
+    \label{fig:seq-liste-pj}
+\end{figure}
+
+\section{Suppression d'une pièce jointe}
+\label{ann:seq-suppression-pj}
+La suppression via la route \texttt{DELETE} \nolinkurl{/api/attachments/{id}} n'est autorisée dans \texttt{File\-Storage\-Service} (méthode \texttt{supprimer\-Fichier}) qu'à l'auteur du téléversement (\texttt{uploader}) ou à un administrateur (\texttt{ADMIN}), après contrôle du chemin relatif contre le \textit{Path Traversal} (figure~\ref{fig:seq-suppression-pj}). Le fichier physique est effacé du disque local et son enregistrement est supprimé de PostgreSQL (HTTP 204 No Content).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{seq-suppression-piece-jointe.png}
+    \caption{Diagramme de séquence de suppression d'une pièce jointe}
+    \label{fig:seq-suppression-pj}
+\end{figure}

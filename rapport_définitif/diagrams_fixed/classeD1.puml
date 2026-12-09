@@ -32,6 +32,7 @@ class User {
     - dateCreation : LocalDateTime
     - actif : Boolean
     - emailVerified : boolean
+    - isSystemAdmin : boolean
     - verificationCodeHash : String
     - verificationCodeExpiresAt : LocalDateTime
     - verificationLastSentAt : LocalDateTime
@@ -62,8 +63,8 @@ class Ticket {
     + changerStatut(statut : StatutTicket) : void
     + clotureTicket() : void
     + rouvrirTicket() : void
-    + onCreate() : void
-    + onUpdate() : void
+    # onCreate() : void
+    # onUpdate() : void
 }
 
 class Commentaire {
@@ -72,7 +73,7 @@ class Commentaire {
     - datePublication : LocalDateTime
     - estInterne : boolean
     --
-    + onCreate() : void
+    # onCreate() : void
 }
 
 class Attachement {
@@ -84,7 +85,7 @@ class Attachement {
     - cheminRelatif : String
     - dateUpload : LocalDateTime
     --
-    + onCreate() : void
+    # onCreate() : void
 }
 
 User "*" --> "0..1" Role : role >

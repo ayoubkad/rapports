@@ -1,14 +1,12 @@
-\chapter*{Conclusion Générale}
-\addcontentsline{toc}{chapter}{Conclusion Générale}
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
 
-Au terme de ce projet, nous avons conçu et développé une plateforme Helpdesk destinée à faciliter la gestion des demandes d'assistance informatique.
+Réalisé dans le cadre de notre stage au sein d'\textbf{Ahdigital Automation (AdoptAI)}, ce projet avait pour objectif de concevoir et de développer une plateforme web centralisée de gestion des demandes et incidents informatiques permettant d'organiser le support technique et d'en assurer la traçabilité.
 
-Le projet nous a permis de mettre en œuvre différentes compétences techniques à travers l'utilisation de React pour le développement du front-end, de Spring Boot pour le back-end, de PostgreSQL et Supabase pour la gestion des données, ainsi que de Spring Security et JWT pour la sécurisation de l'application.
+La solution livrée repose sur une architecture découplée associant un front-end \textbf{React 19 / Vite 8} (mis en forme avec Tailwind CSS et Recharts) à une API REST \textbf{Java 17 / Spring Boot 3.2.5} connectée à \textbf{PostgreSQL} sur \textbf{Supabase} (six tables relationnelles et cinq scripts de migration \nolinkurl{V1} à \nolinkurl{V5}). Elle couvre le cycle de vie des tickets (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}) à travers trois portails dédiés (\texttt{USER}, \texttt{TECHNICIEN}, \texttt{ADMIN}) : création et suivi, auto-assignation et consultation en lecture seule entre collègues, gestion des catégories et indicateurs d'administration (dont le taux de résolution).
 
-La réalisation de cette solution nous a également permis de mettre en pratique une démarche complète de développement logiciel, allant de l'analyse des besoins et de la conception jusqu'à la réalisation, aux tests et à la validation.
+Côté sécurité, l'application intègre la vérification d'e-mail par code OTP à six chiffres haché via BCrypt (limitation à 60~s), l'authentification sans état par jeton JWT HS512, la hiérarchie super administrateur (\texttt{isSystemAdmin}), le filtrage serveur des notes internes, le verrouillage des commentaires après clôture et le stockage contrôlé des pièces jointes contre le \textit{Path Traversal}.
 
-Le travail en équipe a constitué une partie importante du projet. Il nous a permis d'améliorer nos compétences en collaboration, en gestion de versions et en organisation du travail à travers l'utilisation de Git et GitHub.
+La validation associe des scénarios fonctionnels manuels sur le parcours nominal, des suites d'API (Postman et \texttt{.http}), l'analyse statique front-end (\texttt{oxlint} et \texttt{vite build}) ainsi que \textbf{111 méthodes \texttt{@Test} actives (104 tests isolés Mockito/MockMvc exécutés avec succès, 7 tests d'intégration \texttt{@SpringBootTest} nécessitant la base de données)} réparties dans onze classes JUnit~5. L'audit du code a également documenté avec transparence les points à durcir avant mise en production (contrôles d'appartenance en lecture/écriture, retrait des valeurs de repli, alignement des DTO et stockage objet cloud).
 
-Cette expérience a donc été particulièrement enrichissante, aussi bien sur le plan technique que professionnel. Elle nous a permis de mieux comprendre les exigences liées au développement d'une application réelle et de renforcer notre capacité à travailler sur un projet informatique de manière collaborative.
-
-La solution obtenue constitue une base fonctionnelle solide qui peut encore être améliorée et enrichie par les différentes perspectives proposées, afin d'évoluer vers une plateforme Helpdesk plus complète, durcie sur le plan sécuritaire et adaptée à un déploiement en production.
+Enfin, ce travail collaboratif mené en démarche agile itérative avec Git et GitHub a renforcé notre maîtrise du développement \textit{full-stack} et pose une base solide pour les évolutions futures de la plateforme.

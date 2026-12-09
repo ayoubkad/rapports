@@ -11,7 +11,7 @@ L'objectif de cette phase est de définir l'architecture logicielle du système,
 \label{sec:tech}
 Le tableau~\ref{tab:technologies} récapitule les technologies, bibliothèques et versions déclarées employées dans le projet (issues de \texttt{pom.xml} et \texttt{package.json}).
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \singlespacing
     \caption{Technologies et bibliothèques utilisées dans le projet}
@@ -23,19 +23,19 @@ Le tableau~\ref{tab:technologies} récapitule les technologies, bibliothèques e
         \hline
         Front-end & React 19.2.8 \cite{react}, React Router 7.18.2 & Interface utilisateur monopage (SPA) et routage par rôle \\
         \hline
-        Style \& Visualisation & Tailwind CSS 3.4.3 \cite{tailwind}, Recharts 3.10.1 \cite{recharts}, Lucide React 1.28.0 & Mise en forme responsive, graphiques statistiques et icônes \\
+        Style \& Visualisation & Tailwind CSS 3.4.3 \cite{tailwind}, Recharts 3.10.1 \cite{recharts}, Lucide React 1.28.0 & Mise en forme adaptative, graphiques statistiques et icônes \\
         \hline
-        Outil de build & Vite 8.2.0 \cite{vite} & Serveur de développement et génération du bundle de production \\
+        Outil de build & Vite 8.2.0 \cite{vite} & Serveur de développement et génération de l'archive de production \\
         \hline
         Communication API & Axios 1.19.0 \cite{axios} & Envoi des requêtes HTTP REST et gestion des intercepteurs JWT \\
         \hline
         Back-end & Spring Boot 3.2.5 \cite{springboot} (Web, JPA, Security, Validation, Mail) & Exposition des API REST, logique métier, validation et envoi d'e-mails \\
         \hline
-        Langage \& Utilitaires & Java 17, Lombok 1.18.36, \texttt{spring-dotenv} 4.0.0 & Implémentation serveur, réduction du code répétitif et lecture de \texttt{.env} \\
+        Langage \& Utilitaires & Java 17, Lombok 1.18.36, \texttt{spring-dotenv} 4.0.0 & Implémentation serveur, réduction du code répétitif et dépendance déclarée sans appel explicite dans le code Java \\
         \hline
         Base de données & PostgreSQL \cite{postgresql} (hébergé sur Supabase \cite{supabase}) & Persistance relationnelle des utilisateurs, tickets, commentaires et métadonnées \\
         \hline
-        Sécurité \& Auth & Spring Security \cite{springsecurity}, JJWT 0.11.5 (HS512) \cite{rfc7519}, BCrypt & Authentification stateless par jeton JWT, hachage et contrôle d'accès (\texttt{@PreAuthorize}) \\
+        Sécurité \& Auth & Spring Security \cite{springsecurity}, JJWT 0.11.5 (HS512) \cite{rfc7519}, BCrypt & Authentification sans état (\textit{stateless}) par jeton JWT, hachage et contrôle d'accès (\texttt{@PreAuthorize}) \\
         \hline
         Stockage \& Messagerie & Système de fichiers local, JavaMailSender (SMTP) & Stockage physique des pièces jointes (\nolinkurl{./uploads/tickets/}) et envoi des codes OTP \\
         \hline
@@ -45,6 +45,8 @@ Le tableau~\ref{tab:technologies} récapitule les technologies, bibliothèques e
         \hline
     \end{tabularx}
 \end{table}
+
+\noindent À noter que le pilote MySQL (\texttt{mysql-connector-j}) reste déclaré dans \texttt{pom.xml} en héritage de la configuration initiale précédant la migration vers PostgreSQL.
 
 \section{Architecture générale du système}
 \label{sec:arch}
@@ -116,7 +118,7 @@ La plateforme Helpdesk repose sur une architecture client-serveur découplée (f
         \small JavaMailSender (OTP)
     };
 
-    \draw [arrow] (user) -- node[right, font=\sffamily\small] {Interface Web / HTTPS} (front);
+    \draw [arrow] (user) -- node[right, font=\sffamily\small] {HTTP (environnement de développement)} (front);
     \draw [arrow] (front) -- node[right, font=\sffamily\small] {API REST (JSON + JWT)} (back);
     \draw [arrow] (back) -- node[right, font=\sffamily\small] {JDBC / JPA} (db);
     \draw [arrow] (back.south west) -| node[pos=0.25, above, font=\sffamily\footnotesize] {Fichiers binaires} (fs.north);
@@ -145,7 +147,7 @@ Les contrôleurs REST exposent les routes sous \nolinkurl{/api/**}, valident les
 La couche Service implémente la logique métier, la validation des règles (anti-spam OTP, taille et type MIME des fichiers, verrouillage des tickets clôturés) et le mappage vers les DTO :
 \begin{itemize}
     \item \texttt{AuthService}, \texttt{TicketService}, \texttt{CategorieService}, \texttt{CommentaireService} ;
-    \item \texttt{FileStorageService}, \texttt{UserServiceImpl}, \texttt{AdminMetricsService} et \texttt{EmailService}.
+    \item \texttt{FileStorageService}, \texttt{UserService} / \texttt{UserServiceImpl}, \texttt{AdminMetricsService} et \texttt{EmailService}.
 \end{itemize}
 
 \subsection{Couche Repository}
@@ -175,19 +177,19 @@ La sécurité repose sur Spring Security \cite{springsecurity} (\texttt{Security
 \label{sec:archfront}
 Le front-end développé avec React 19 \cite{react} et Vite 8 \cite{vite} constitue une application monopage structurée de manière modulaire sous \nolinkurl{helpdesk-frontend/src/} :
 \begin{itemize}
-    \item \textbf{Pages par profil :} pages publiques (\texttt{Login}, \texttt{Register}, \texttt{VerifyEmail}), espace demandeur (\texttt{Dashboard}, \texttt{CreateTicket}), espace technicien (\texttt{TechnicianDashboard}) et portail administrateur (\texttt{AdminDashboard}, \texttt{AdminTickets}, \texttt{AdminUsers}, \texttt{AdminTechnicians}, \texttt{AdminCategories}, \texttt{AdminStatistics}, \texttt{AdminSettings}).
-    \item \textbf{Contexte et routage :} \texttt{AuthContext} gère la session dans \texttt{localStorage} et \texttt{ProtectedRoute} redirige chaque utilisateur vers le portail correspondant à son rôle.
-    \item \textbf{Composants réutilisables :} \texttt{Ticket\-Details\-Modal}, \texttt{Nouveau\-Ticket\-Modal}, \texttt{File\-Dropzone}, \texttt{TicketCard}, \texttt{TicketFilters}, \texttt{Pagination}, ainsi que les composants d'administration (\texttt{AdminLayout}, \texttt{AdminSidebar}, \texttt{AdminHeader}, \texttt{AdminCharts}, \texttt{AdminKpiCard}, \texttt{EditUserModal}, \texttt{CategoryModal}, \texttt{ConfirmationModal}).
+    \item \textbf{Pages par profil :} pages publiques (\texttt{Login}, \texttt{Register}, \texttt{VerifyEmail}), espace demandeur (\texttt{Dashboard}, \texttt{CreateTicket}), espace technicien (\texttt{TechnicianDashboard}) et portail administrateur (\texttt{AdminDashboard}, \texttt{AdminTickets}, \texttt{AdminUsers}, \texttt{AdminTechnicians}, \texttt{AdminCategories}, \texttt{AdminStatistics} et \texttt{AdminSettings} en lecture seule pour le profil administrateur).
+    \item \textbf{Contexte et routage :} \texttt{AuthContext} gère la session dans \texttt{localStorage} (synchronisée au démarrage via \nolinkurl{GET /api/auth/me}) et \texttt{ProtectedRoute} redirige chaque utilisateur vers son portail.
+    \item \textbf{Composants réutilisables :} \texttt{Ticket\-Details\-Modal}, \texttt{Nouveau\-Ticket\-Modal}, \texttt{File\-Dropzone}, \texttt{TicketCard}, \texttt{TicketFilters} et \texttt{Pagination}, ainsi que les modules d'administration (\texttt{AdminLayout}, \texttt{AdminSidebar}, \texttt{AdminHeader}, \texttt{AdminCharts}, \texttt{AdminKpiCard}, \texttt{EditUserModal}, \texttt{CategoryModal}, \texttt{ConfirmationModal}).
     \item \textbf{Services API :} \texttt{api.js} (instance Axios \cite{axios} injectant le jeton Bearer et gérant la déconnexion sur erreur 403 de compte désactivé), \texttt{authService.js}, \texttt{ticketService.js}, \texttt{commentService.js}, \texttt{attachmentService.js} et \texttt{adminService.js}.
 \end{itemize}
 
 \section{Conception de la base de données}
 \label{sec:conception}
-Les données de l'application sont stockées dans \textbf{PostgreSQL} \cite{postgresql}, hébergé sur \textbf{Supabase} \cite{supabase} (figure~\ref{fig:SUPABASE}). Au démarrage de l'application, Hibernate (\texttt{ddl-auto: update}) maintient le schéma relationnel et la classe \texttt{DataInitializer} initialise les trois rôles, quatre comptes de démonstration vérifiés, quatre catégories par défaut et cinq tickets exemples si la base est vide. En complément, un dossier documentaire de scripts SQL (\nolinkurl{helpdesk-backend/database/migrations/V1__...} à \nolinkurl{V4__...}) formalise la migration MySQL $\rightarrow$ PostgreSQL, les index et les contraintes (sans moteur Flyway/Liquibase actif dans \texttt{pom.xml}).
+Les données de l'application sont stockées dans \textbf{PostgreSQL} \cite{postgresql}, hébergé sur \textbf{Supabase} \cite{supabase} (figure~\ref{fig:SUPABASE}). Au démarrage de l'application, Hibernate (\texttt{ddl-auto: update}) maintient le schéma relationnel et la classe \texttt{DataInitializer} vérifie de manière idempotente la présence des trois rôles, des quatre comptes de démonstration (en positionnant \texttt{isSystemAdmin = true} sur le compte administrateur principal) et des quatre catégories par défaut, tandis que les cinq tickets exemples ne sont insérés que si la table \texttt{tickets} est vide (\texttt{ticketRepository.count() == 0}). En complément, un dossier documentaire de scripts SQL (\nolinkurl{helpdesk-backend/src/main/resources/database/migrations/}, fichiers \nolinkurl{V1__baseline_schema.sql} à \nolinkurl{V5__system_admin_flag.sql}) formalise la migration MySQL $\rightarrow$ PostgreSQL, les index, les contraintes et l'ajout par \texttt{V5} du drapeau administrateur système (sans moteur Flyway/Liquibase actif dans \texttt{pom.xml}, où le pilote MySQL \texttt{mysql-connector-j} demeure toutefois déclaré).
 
 La table \texttt{users} a notamment été nommée \texttt{app\_users} afin d'éviter le conflit avec le mot réservé PostgreSQL \texttt{user}, et les recherches textuelles utilisent \texttt{cb.lower()} / \texttt{LOWER()} pour préserver l'insensibilité à la casse sous PostgreSQL.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{supabase.png}
     \caption{Modèle relationnel de la base de données PostgreSQL sous Supabase}
@@ -198,18 +200,18 @@ La table \texttt{users} a notamment été nommée \texttt{app\_users} afin d'év
 Les six tables effectives de la base de données sont les suivantes :
 \begin{itemize}
     \item \textbf{roles :} stocke les rôles système (\texttt{ADMIN}, \texttt{TECHNICIEN}, \texttt{USER}) et leur description.
-    \item \textbf{app\_users :} contient les informations des utilisateurs (\texttt{nom}, \texttt{prenom}, \texttt{email}, mot de passe haché BCrypt, \texttt{telephone}, \texttt{actif}, \texttt{role\_id}) ainsi que les champs de vérification d'e-mail (\nolinkurl{email_verified}, \nolinkurl{verification_code_hash}, \nolinkurl{verification_code_expires_at}, \nolinkurl{verification_last_sent_at}).
+    \item \textbf{app\_users :} contient les informations des utilisateurs (\texttt{nom}, \texttt{prenom}, \texttt{email}, mot de passe haché BCrypt, \texttt{telephone}, \nolinkurl{date_creation}, \texttt{actif}, \texttt{role\_id}, \nolinkurl{is_system_admin}) ainsi que les champs de vérification d'e-mail (\nolinkurl{email_verified}, \nolinkurl{verification_code_hash}, \nolinkurl{verification_code_expires_at}, \nolinkurl{verification_last_sent_at}).
     \item \textbf{categories :} permet de classer les tickets par domaine technique (\texttt{nom} unique, \texttt{description}).
     \item \textbf{tickets :} enregistre les incidents (\texttt{titre}, \texttt{description}, \texttt{status}, \texttt{priorite}, horodatages de création, modification, résolution et clôture) et les clés étrangères vers \nolinkurl{createur_id}, \nolinkurl{technicien_id} et \nolinkurl{categorie_id}.
-    \item \textbf{commentaires :} conserve les échanges associés aux tickets (\texttt{contenu}, \nolinkurl{date_publication}, booléen \nolinkurl{est_interne}, \nolinkurl{ticket_id}, \nolinkurl{user_id}).
-    \item \textbf{attachements :} stocke les métadonnées des fichiers joints (\nolinkurl{nom_fichier_original}, \nolinkurl{nom_fichier_stocke}, \nolinkurl{type_mime}, \texttt{taille}, \nolinkurl{chemin_relatif}, \nolinkurl{date_upload}, \nolinkurl{ticket_id}, \nolinkurl{uploader_id}) ; les binaires restent sur le disque local.
+    \item \textbf{commentaires :} conserve les échanges associés aux tickets (\texttt{contenu}, \nolinkurl{date_publication}, indicateur \nolinkurl{est_interne}, clés \nolinkurl{ticket_id} et \nolinkurl{user_id}).
+    \item \textbf{attachements :} conserve les métadonnées des fichiers joints (\nolinkurl{nom_fichier_original}, \nolinkurl{nom_fichier_stocke}, \nolinkurl{type_mime}, \texttt{taille}, \nolinkurl{chemin_relatif}, \nolinkurl{date_upload}, clés \nolinkurl{ticket_id} et \nolinkurl{uploader_id}) ; les binaires restent sur le disque local.
 \end{itemize}
 
 \section{Diagramme de classes}
 \label{sec:classdiagram}
-Le diagramme de classes (figure~\ref{fig:diagramme-classes}) représente la structure statique des entités métier du back-end (\texttt{User}, \texttt{Role}, \texttt{Ticket}, \texttt{Categorie}, \texttt{Commentaire}, \texttt{Attachement}), les énumérations \texttt{StatutTicket} et \texttt{Priorite} (\texttt{BASSE}, \texttt{MOYENNE}, \texttt{HAUTE}) ainsi que leurs relations. Dans le code JPA réel, \texttt{Ticket} possède deux associations distinctes vers \texttt{User} (le créateur obligatoire \texttt{createur} et le technicien optionnel \texttt{technicien}), tandis que \texttt{Commentaire} (\texttt{auteur}) et \texttt{Attachement} (\texttt{uploader}) sont également reliés à \texttt{User}.
+Le diagramme de classes (figure~\ref{fig:diagramme-classes}) représente la structure statique des entités métier du back-end (\texttt{User}, incluant \texttt{isSystemAdmin}, \texttt{Role}, \texttt{Ticket}, \texttt{Categorie}, \texttt{Commentaire}, \texttt{Attachement}), les énumérations \texttt{StatutTicket} et \texttt{Priorite} (\texttt{BASSE}, \texttt{MOYENNE}, \texttt{HAUTE}) ainsi que leurs relations. Dans le code JPA réel, \texttt{Ticket} possède deux associations distinctes vers \texttt{User} (le créateur obligatoire \texttt{createur} et le technicien optionnel \texttt{technicien}), tandis que \texttt{Commentaire} (\texttt{auteur}) et \texttt{Attachement} (\texttt{uploader}) sont également reliés à \texttt{User}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{class-diagram.png}
     \caption{Diagramme de classes des entités métier de la plateforme Helpdesk}
@@ -218,191 +220,52 @@ Le diagramme de classes (figure~\ref{fig:diagramme-classes}) représente la stru
 
 \section{Diagrammes de séquence}
 \label{sec:seqdiagrams}
-Les diagrammes de séquence ci-dessous modélisent le déroulement chronologique des principales opérations entre l'interface React, l'API REST Spring Boot, les services externes et PostgreSQL.
+Les diagrammes de séquence ci-dessous modélisent les cinq flux principaux entre l'interface React, l'API REST Spring Boot et la base PostgreSQL : authentification, création de ticket, assignation, changement de statut et calcul des métriques administrateur. Les huit diagrammes de séquence complémentaires (consultation, recherche multi-critères, commentaires, catégories et opérations sur les pièces jointes) sont regroupés en annexe~\ref{ann:seq-secondaires}.
 
-\subsection{Diagramme de séquence d'authentification et vérification d'e-mail}
-Le scénario d'inscription, de vérification OTP et de connexion (figure~\ref{fig:seq-auth}) suit les étapes réelles implémentées dans \texttt{AuthController} et \texttt{AuthService} :
-\begin{enumerate}
-    \item \textbf{Inscription (\nolinkurl{POST /api/auth/register}) :} L'utilisateur soumet son formulaire. Le back-end force toujours le rôle \texttt{USER}, hache le mot de passe avec BCrypt, génère un code OTP à 6 chiffres via \texttt{SecureRandom}, enregistre son hash BCrypt avec une expiration de 10 minutes (\texttt{emailVerified = false}) et appelle \texttt{EmailService} pour envoyer le code par SMTP.
-    \item \textbf{Vérification de l'adresse e-mail (\nolinkurl{POST /api/auth/verify-email}) :} L'utilisateur saisit le code reçu (avec possibilité de renvoi via \nolinkurl{POST /api/auth/resend-verification} soumis à un délai de 60 secondes, HTTP 429). Le back-end valide le hash et l'expiration, passe \texttt{emailVerified} à \texttt{true} \textbf{et génère directement un jeton JWT} retourné dans \texttt{VerifyEmailResponseDTO} pour connecter automatiquement l'utilisateur.
-    \item \textbf{Connexion ultérieure (\nolinkurl{POST /api/auth/login}) :} Le back-end vérifie le mot de passe BCrypt, s'assure que \texttt{emailVerified} vaut \texttt{true} (HTTP 403 sinon) et que le compte est actif (\texttt{actif = true}, HTTP 403 sinon), puis délivre le jeton JWT HS512 stocké côté front-end.
-\end{enumerate}
-\begin{figure}[H]
+\subsection{Authentification et vérification d'e-mail}
+Le scénario d'inscription, de vérification OTP et de connexion implémenté dans \texttt{AuthController} et \texttt{AuthService} est illustré par la figure~\ref{fig:seq-auth}. Lors de l'inscription (\nolinkurl{POST /api/auth/register}), le serveur force toujours le rôle \texttt{USER}, hache le mot de passe avec BCrypt et envoie un code OTP à 6 chiffres valable 10~minutes (\texttt{SecureRandom}). La validation sur \nolinkurl{POST /api/auth/verify-email} (avec renvoi limité à 60~s via \nolinkurl{/resend-verification}, HTTP 429) active le compte et délivre directement un jeton JWT dans \texttt{VerifyEmailResponseDTO}, tout comme \nolinkurl{POST /api/auth/login} une fois le compte vérifié et actif (HTTP 403 sinon).
+
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{seq-auth.png}
     \caption{Diagramme de séquence du processus d'authentification sécurisée}
     \label{fig:seq-auth}
 \end{figure}
 
-\subsection{Diagramme de séquence de création d'un ticket}
-Le scénario de déclaration d'un nouvel incident (figure~\ref{fig:seq-creation-ticket}) suit la séquence suivante :
-\begin{enumerate}
-    \item \textbf{Saisie des informations :} L'utilisateur renseigne le titre, la description, la priorité et la catégorie depuis l'interface React.
-    \item \textbf{Émission de la requête :} Le front-end envoie une requête HTTP \texttt{POST} vers \nolinkurl{/api/tickets?createurId={id}} avec le corps JSON \texttt{TicketDTO} et l'en-tête \texttt{Authorization: Bearer}.
-    \item \textbf{Authentification et traitement métier :} Spring Boot valide le jeton JWT, charge le créateur correspondant au paramètre \texttt{createurId} ainsi que la catégorie sélectionnée, puis construit l'entité \texttt{Ticket} au statut initial \texttt{NOUVEAU}. \textit{(Note : l'extraction directe du créateur depuis le contexte de sécurité plutôt que par paramètre \texttt{createurId} est identifiée comme amélioration de sécurité au chapitre~5.)}
-    \item \textbf{Persistance et réponse :} Le ticket est enregistré dans PostgreSQL et retourné sous forme de \texttt{TicketDTO} avec le code HTTP 201 Created.
-\end{enumerate}
-\begin{figure}[H]
+\subsection{Création d'un ticket}
+Comme représenté sur la figure~\ref{fig:seq-creation-ticket}, la soumission d'un nouveau ticket transmet une requête \nolinkurl{POST /api/tickets?createurId={id}} accompagnée du jeton JWT et du corps JSON \texttt{TicketDTO}. Le back-end valide le jeton, charge l'utilisateur créateur ainsi que la catégorie cible, puis persiste l'entité au statut initial \texttt{NOUVEAU} dans PostgreSQL (HTTP 201 Created). \textit{(Note : l'extraction du créateur directement depuis le contexte de sécurité plutôt que via \texttt{createurId} est relevée dans les limites de sécurité au chapitre~5.)}
+
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{seq-create-ticket.png}
     \caption{Diagramme de séquence du processus de création d'un ticket}
     \label{fig:seq-creation-ticket}
 \end{figure}
 
-\subsection{Séquence de consultation d'un ticket}
-Le scénario de consultation des détails d'un ticket (figure~\ref{fig:seq-consultation-ticket}) se déroule comme suit :
-\begin{enumerate}
-    \item \textbf{Sélection du ticket :} L'acteur (utilisateur, technicien ou administrateur) clique sur un ticket dans son tableau de bord.
-    \item \textbf{Émission de la requête :} Le front-end appelle \nolinkurl{GET /api/tickets/{id}} avec le jeton JWT.
-    \item \textbf{Authentification et extraction :} Le filtre JWT vérifie la validité du jeton et que le compte est actif ; \texttt{TicketService} récupère ensuite le ticket en base de données PostgreSQL et le convertit en \texttt{TicketDTO}. \textit{(Note : aucun contrôle d'appartenance n'étant encore appliqué sur ce endpoint \texttt{GET}, le cloisonnement est géré côté interface, tandis que les pièces jointes et commentaires chargés en parallèle sont protégés par rôle.)}
-    \item \textbf{Affichage des détails :} La modale \texttt{TicketDetailsModal} affiche l'ensemble des informations du ticket.
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\textwidth]{seq-get-ticket.png}
-    \caption{Diagramme de séquence du processus de consultation d'un ticket}
-    \label{fig:seq-consultation-ticket}
-\end{figure}
+\subsection{Assignation d'un ticket}
+L'auto-assignation par un technicien ou l'affectation par un administrateur s'appuie sur \nolinkurl{PUT /api/tickets/{id}/assigner?techId={techId}} (figure~\ref{fig:seq-assignation-ticket}), protégé par \nolinkurl{@PreAuthorize("hasAnyRole('TECHNICIEN', 'ADMIN')")}. \texttt{TicketService} rattache l'utilisateur cible au ticket et fait automatiquement basculer son statut de \texttt{NOUVEAU} vers \texttt{EN\_COURS} avant d'enregistrer la mise à jour dans PostgreSQL (HTTP 200 OK).
 
-\subsection{Séquence de recherche et filtrage des tickets}
-Comme illustré par la figure~\ref{fig:seq-recherche-tickets}, l'architecture prévoit un endpoint de recherche dynamique côté serveur, tandis que l'interface actuelle privilégie un filtrage multi-critères côté client :
-\begin{enumerate}
-    \item \textbf{Endpoint serveur dédié (\nolinkurl{/api/tickets/search}) :} Le back-end expose \nolinkurl{GET /api/tickets/search} avec les paramètres optionnels \texttt{keyword}, \texttt{status}, \texttt{priorite}, \texttt{categorieId} et \texttt{Pageable}, exécutés via \texttt{Ticket\-Specification} (\texttt{Jpa\-Specification\-Executor}) et \texttt{cb.lower()} pour la recherche insensible à la casse sous PostgreSQL.
-    \item \textbf{Comportement effectif du front-end :} Dans l'implémentation actuelle de \texttt{ticketService.getTickets()}, l'interface interroge \nolinkurl{GET /api/tickets?size=1000} (pour le personnel) ou \nolinkurl{GET /api/tickets/user/{userId}} (pour l'utilisateur standard), puis applique en JavaScript les filtres combinés (mot-clé, statut, priorité, catégorie, technicien) et la pagination locale.
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{seq-search-tickets.png}
-    \caption{Diagramme de séquence du mécanisme de recherche multi-critères des tickets}
-    \label{fig:seq-recherche-tickets}
-\end{figure}
-
-\subsection{Séquence d'assignation d'un ticket}
-Le scénario d'attribution d'un ticket à un technicien (figure~\ref{fig:seq-assignation-ticket}) suit la séquence suivante :
-\begin{enumerate}
-    \item \textbf{Demande d'assignation :} Un technicien (auto-assignation depuis \textit{Tickets disponibles}) ou un administrateur (affectation depuis \textit{Supervision}) déclenche l'assignation.
-    \item \textbf{Émission de la requête :} Le front-end transmet une requête HTTP \texttt{PUT} vers \nolinkurl{/api/tickets/{id}/assigner?techId={techId}}.
-    \item \textbf{Contrôle d'habilitation et traitement :} Spring Security vérifie le jeton JWT et la règle \nolinkurl{@PreAuthorize("hasAnyRole('TECHNICIEN', 'ADMIN')")}. \texttt{TicketService} associe le technicien cible et fait passer automatiquement le statut de \texttt{NOUVEAU} à \texttt{EN\_COURS}.
-    \item \textbf{Persistance et actualisation :} La mise à jour est sauvegardée dans PostgreSQL et le \texttt{TicketDTO} mis à jour est retourné (HTTP 200 OK).
-\end{enumerate}
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{seq-assigner.png}
     \caption{Diagramme de séquence du processus d'assignation d'un ticket}
     \label{fig:seq-assignation-ticket}
 \end{figure}
 
-\subsection{Séquence de changement de statut}
-Le scénario de mise à jour du statut d'un ticket (figure~\ref{fig:seq-changement-statut}) suit la séquence ci-dessous :
-\begin{enumerate}
-    \item \textbf{Sélection du nouveau statut :} Le technicien en charge ou l'administrateur choisit l'action souhaitée depuis \texttt{TicketDetailsModal}.
-    \item \textbf{Émission de la requête :} Le front-end transmet une requête \texttt{PUT} vers \nolinkurl{/api/tickets/{id}/statut?statutTicket={statut}} (ou vers \nolinkurl{/api/tickets/{id}/cloturer} et \nolinkurl{/api/tickets/{id}/rouvrir}).
-    \item \textbf{Vérification et mise à jour métier :} Le back-end contrôle le jeton JWT et l'autorisation \nolinkurl{hasAnyRole('TECHNICIEN', 'ADMIN')}, met à jour le statut (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}) et renseigne les dates de résolution ou de clôture (ou réinitialise \texttt{dateCloture} lors d'une réouverture).
-    \item \textbf{Persistance et réponse :} Le ticket modifié est persisté dans PostgreSQL et renvoyé au front-end (HTTP 200 OK).
-\end{enumerate}
-\begin{figure}[H]
+\subsection{Changement de statut}
+La progression du cycle de vie d'un ticket est assurée par les routes \nolinkurl{PUT /api/tickets/{id}/statut?statutTicket={statut}}, \nolinkurl{/cloturer} et \nolinkurl{/rouvrir}, réservées aux rôles \texttt{TECHNICIEN} et \texttt{ADMIN} (figure~\ref{fig:seq-changement-statut}). Le service met à jour le statut (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}) ainsi que les horodatages \texttt{dateResolution} et \texttt{dateCloture}, la réouverture via \nolinkurl{/rouvrir} réinitialisant \texttt{dateCloture} à \texttt{null}.
+
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{seq-statut.png}
     \caption{Diagramme de séquence du processus de changement de statut}
     \label{fig:seq-changement-statut}
 \end{figure}
 
-\subsection{Séquence des commentaires}
-La gestion des échanges autour d'un ticket (figure~\ref{fig:seq-commentaires}) s'effectue via \texttt{Commentaire\-Controller} et \texttt{Commentaire\-Service} :
-\begin{enumerate}
-    \item \textbf{Récupération des commentaires :} Lors de l'ouverture d'un ticket, le front-end appelle \nolinkurl{GET /api/tickets/{ticketId}/comments}. Pour un \texttt{USER}, le back-end vérifie qu'il est bien créateur du ticket et ne retourne que les commentaires publics (\texttt{estInterne = false}) ; les rôles \texttt{TECHNICIEN} et \texttt{ADMIN} reçoivent l'ensemble des commentaires, y compris les notes internes.
-    \item \textbf{Ajout d'un commentaire :} Tout acteur autorisé (Utilisateur pour un message public, Technicien ou Administrateur pour un message public ou une note interne) envoie une requête \texttt{POST} vers \nolinkurl{/api/tickets/{ticketId}/comments}. Le back-end refuse les contenus vides, bloque l'option \texttt{estInterne = true} pour un \texttt{USER} et rejette tout ajout sur un ticket clôturé (HTTP 409 Conflict).
-    \item \textbf{Persistance et retour :} Le commentaire est enregistré dans PostgreSQL et renvoyé sous forme de \texttt{CommentaireDTO} (HTTP 201 Created).
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{seq-comments.png}
-    \caption{Diagramme de séquence de la gestion des commentaires}
-    \label{fig:seq-commentaires}
-\end{figure}
+\subsection{Tableau de bord administrateur et métriques}
+L'alimentation des indicateurs et graphiques d'administration via \nolinkurl{GET /api/admin/metrics} (protégé par \nolinkurl{@PreAuthorize("hasRole('ADMIN')")}) est décrite sur la figure~\ref{fig:seq-admin-metrics}. \texttt{AdminMetricsService} exécute des requêtes JPQL agrégées (\texttt{COUNT ... GROUP BY}) par statut, priorité et catégorie dans PostgreSQL et calcule notamment le taux de résolution arrondi à deux décimales selon la formule $\texttt{tauxResolution} = \frac{\texttt{RESOLU} + \texttt{CLOTURE}}{\texttt{totalTickets}} \times 100$ (retourné dans \texttt{AdminMetricsDTO}, HTTP 200 OK).
 
-\subsection{Séquence de gestion des catégories}
-La récupération et la gestion des catégories (figure~\ref{fig:seq-categories}) suivent le scénario suivant :
-\begin{enumerate}
-    \item \textbf{Demande de récupération :} Lors de l'ouverture d'un formulaire de création de ticket ou des filtres, le front-end appelle \nolinkurl{GET /api/categories} (accessible à tout utilisateur authentifié).
-    \item \textbf{Extraction en base de données :} \texttt{CategorieService} lit la table \texttt{categories} dans PostgreSQL et retourne la liste des \texttt{CategorieDTO}.
-    \item \textbf{Administration :} Seul le rôle \texttt{ADMIN} (vérifié dans \texttt{SecurityConfig}) peut créer (\nolinkurl{POST /api/categories}) ou supprimer (\nolinkurl{DELETE /api/categories/{id}}) une catégorie, avec vérification d'unicité du nom et protection contre la suppression d'une catégorie déjà référencée par des tickets.
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{seq-categories.png}
-    \caption{Diagramme de séquence de la gestion des catégories}
-    \label{fig:seq-categories}
-\end{figure}
-
-\subsection{Séquence de téléversement d'une pièce jointe}
-L'ajout d'une pièce jointe (figure~\ref{fig:seq-upload-pj}) suit une validation stricte dans \texttt{FileStorageService} :
-\begin{enumerate}
-    \item \textbf{Sélection du fichier :} L'utilisateur choisit un fichier (ou le dépose par glisser-déposer dans \texttt{FileDropzone}).
-    \item \textbf{Émission de la requête :} Le front-end envoie le fichier en \texttt{multipart/form-data} vers \nolinkurl{POST /api/tickets/{ticketId}/attachments}.
-    \item \textbf{Contrôles de sécurité et validation :} Le back-end vérifie le jeton JWT, le droit d'accès au ticket (\texttt{verifierAccesAuTicket}), la taille maximale (5 Mo), l'extension autorisée (\texttt{png}, \texttt{jpg}, \texttt{jpeg}, \texttt{pdf}, \texttt{docx}), le type MIME et l'absence de \textit{Path Traversal} (\texttt{..}).
-    \item \textbf{Stockage et persistance :} Le binaire est écrit sur le disque local sous \nolinkurl{./uploads/tickets/ticket-{ticketId}/{uuid}_{nom}}, tandis que les métadonnées sont enregistrées dans la table \texttt{attachements} de PostgreSQL ; le serveur retourne un \texttt{AttachementDTO} (HTTP 201 Created).
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{seq-upload-piece-jointe.png}
-    \caption{Diagramme de séquence du processus de téléversement d'une pièce jointe}
-    \label{fig:seq-upload-pj}
-\end{figure}
-
-\subsection{Séquence de téléchargement d'une pièce jointe}
-Le téléchargement ou la prévisualisation d'une pièce jointe (figure~\ref{fig:seq-download-pj}) se déroule comme suit :
-\begin{enumerate}
-    \item \textbf{Demande de téléchargement :} L'utilisateur clique sur \textit{Télécharger} ou \textit{Aperçu} depuis \texttt{TicketDetailsModal}.
-    \item \textbf{Émission de la requête :} Le front-end envoie \nolinkurl{GET /api/attachments/{id}/download} (réponse binaire \texttt{blob} via Axios avec le jeton JWT).
-    \item \textbf{Contrôle d'accès et lecture disque :} \texttt{FileStorageService} vérifie le droit d'accès au ticket parent, contrôle le confinement du chemin physique dans le répertoire racine, puis lit la ressource depuis le disque local.
-    \item \textbf{Réponse HTTP :} Le back-end renvoie le flux avec le \texttt{Content-Type} exact et l'en-tête \texttt{Content-Disposition: attachment} (HTTP 200 OK).
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{seq-telechargement-piece-jointe.png}
-    \caption{Diagramme de séquence de téléchargement d'une pièce jointe}
-    \label{fig:seq-download-pj}
-\end{figure}
-
-\subsection{Séquence de liste des pièces jointes d'un ticket}
-L'affichage des pièces jointes associées à un ticket (figure~\ref{fig:seq-liste-pj}) suit les étapes ci-dessous :
-\begin{enumerate}
-    \item \textbf{Demande de récupération :} À l'ouverture de \texttt{TicketDetailsModal}, le front-end appelle \nolinkurl{GET /api/tickets/{ticketId}/attachments}.
-    \item \textbf{Contrôle d'accès :} \texttt{AttachementController} extrait l'utilisateur authentifié et \texttt{FileStorageService} applique \texttt{verifierAccesAuTicket}.
-    \item \textbf{Extraction et tri :} Les métadonnées sont récupérées dans PostgreSQL par ordre décroissant de date d'envoi (\texttt{dateUpload DESC}) et retournées en \texttt{List<AttachementDTO>} (HTTP 200 OK).
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{seq-liste-pieces-jointes.png}
-    \caption{Diagramme de séquence de la liste des pièces jointes d'un ticket}
-    \label{fig:seq-liste-pj}
-\end{figure}
-
-\subsection{Séquence de suppression d'une pièce jointe}
-La suppression d'un fichier joint (figure~\ref{fig:seq-suppression-pj}) obéit à des règles d'habilitation plus strictes :
-\begin{enumerate}
-    \item \textbf{Demande de suppression :} L'utilisateur clique sur l'icône de suppression d'une pièce jointe.
-    \item \textbf{Émission de la requête :} Le front-end appelle \nolinkurl{DELETE /api/attachments/{id}}.
-    \item \textbf{Vérification des droits :} \texttt{FileStorageService.supprimerFichier} vérifie que l'utilisateur authentifié est soit l'auteur du téléversement (\texttt{uploader}), soit un administrateur (\texttt{ADMIN}), puis vérifie l'intégrité du chemin relatif contre le \textit{Path Traversal}.
-    \item \textbf{Suppression disque et base de données :} Le fichier physique est supprimé du disque local (\texttt{Files.deleteIfExists}), l'enregistrement est supprimé de PostgreSQL et le back-end retourne HTTP 204 No Content.
-\end{enumerate}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.92\textwidth]{seq-suppression-piece-jointe.png}
-    \caption{Diagramme de séquence de suppression d'une pièce jointe}
-    \label{fig:seq-suppression-pj}
-\end{figure}
-
-\subsection{Séquence du tableau de bord administrateur}
-La consultation des métriques globales d'administration (figure~\ref{fig:seq-admin-metrics}) suit le flux suivant :
-\begin{enumerate}
-    \item \textbf{Accès au tableau de bord :} L'administrateur ouvre l'interface de supervision ou de statistiques.
-    \item \textbf{Émission de la requête :} Le front-end envoie une requête \texttt{GET} vers \nolinkurl{/api/admin/metrics}.
-    \item \textbf{Contrôle d'habilitation et agrégation SQL :} \texttt{AdminController} protège la route par \nolinkurl{@PreAuthorize("hasRole('ADMIN')")}. \texttt{AdminMetricsService} exécute des requêtes JPQL agrégées (\texttt{COUNT ... GROUP BY}) par statut, priorité et catégorie dans PostgreSQL et calcule \texttt{totalTickets}, \texttt{ticketsResolus}, \texttt{ticketsEnCours} et \texttt{tauxResolution}.
-    \item \textbf{Restitution :} Le back-end retourne l'objet \texttt{AdminMetricsDTO} (HTTP 200 OK) afin d'alimenter les cartes KPI et graphiques Recharts côté React.
-\end{enumerate}
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{seq-admin-metrics.png}
     \caption{Diagramme de séquence du tableau de bord administrateur}

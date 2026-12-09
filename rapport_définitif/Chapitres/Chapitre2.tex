@@ -9,11 +9,11 @@ Cette étape permet d'identifier les différents acteurs qui interagissent avec 
 
 \section{Besoins fonctionnels}
 \label{sec:besoinsfonctionnels}
-Les besoins fonctionnels décrivent les services que la plateforme doit fournir aux différents acteurs. Les principaux besoins identifiés sont les suivants :
+Les principaux besoins fonctionnels retenus pour la plateforme AdoptAI Helpdesk se déclinent comme suit :
 \begin{itemize}
-    \item \textbf{BF01 – Gestion des comptes :} Le système doit permettre aux utilisateurs de s'inscrire (avec attribution automatique du rôle standard) et de confirmer leur adresse e-mail via un code de vérification à 6 chiffres.
-    \item \textbf{BF02 – Authentification sécurisée :} Le système doit vérifier les identifiants, s'assurer que le compte est vérifié et actif, puis délivrer un jeton JWT permettant l'accès au portail correspondant au rôle.
-    \item \textbf{BF03 – Gestion des rôles et utilisateurs :} Le système doit différencier les profils Utilisateur, Technicien et Administrateur, et permettre à l'administrateur de consulter, rechercher, modifier le rôle et activer/désactiver les comptes.
+    \item \textbf{BF01 – Gestion des comptes :} Le système doit permettre aux utilisateurs de s'inscrire (avec attribution automatique du rôle standard \texttt{USER}) et de confirmer leur adresse e-mail via un code de vérification à 6 chiffres.
+    \item \textbf{BF02 – Authentification sécurisée :} Le système doit vérifier les identifiants, s'assurer que le compte est vérifié et actif, puis délivrer un jeton JWT permettant l'accès au portail correspondant au rôle (complété par la consultation du profil connecté via \nolinkurl{GET /api/auth/me}).
+    \item \textbf{BF03 – Gestion des rôles et utilisateurs :} Le système doit différencier les profils Utilisateur, Technicien et Administrateur, tout en appliquant les règles de protection du super administrateur système (\texttt{isSystemAdmin}) lors de la consultation, de la recherche, de la modification, de l'activation/désactivation et de la suppression (\nolinkurl{DELETE /api/users/{id}}) des comptes.
     \item \textbf{BF04 – Création des tickets :} L'utilisateur doit pouvoir déclarer un ticket en renseignant le titre, la description, la priorité et la catégorie, avec possibilité d'y joindre des fichiers.
     \item \textbf{BF05 – Consultation des tickets :} Chaque acteur doit pouvoir consulter les tickets et suivre l'évolution de leur statut et de leurs métadonnées.
     \item \textbf{BF06 – Prise en charge et traitement des tickets :} Le technicien doit pouvoir consulter ses tickets attribués, s'assigner un ticket disponible (\texttt{NOUVEAU}) et consulter en lecture seule les tickets gérés par les autres techniciens.
@@ -29,7 +29,7 @@ Les besoins fonctionnels décrivent les services que la plateforme doit fournir 
 
 \section{Besoins non fonctionnels}
 \label{sec:besoinsnonfonctionnels}
-Les besoins non fonctionnels définissent les contraintes de qualité, de sécurité et de maintenabilité que la plateforme doit satisfaire.
+Les exigences techniques et qualitatives de la plateforme s'articulent autour de six axes complémentaires :
 
 \subsection{Sécurité}
 \label{subsec:secu}
@@ -58,13 +58,13 @@ En tant qu'application web monopage (SPA), la plateforme doit fonctionner sur le
 \section{Diagramme de cas d'utilisation}
 \label{sec:usecaseD}
 
-Le diagramme de cas d'utilisation (figure~\ref{fig:use_case_diagram}) représente les interactions principales entre les trois acteurs et la plateforme Helpdesk.
+La figure~\ref{fig:use_case_diagram} synthétise les cas d'utilisation de la plateforme. Le \textbf{Visiteur} dispose des cas \textit{S'inscrire} (création du compte et vérification de l'adresse e-mail par code OTP) et \textit{S'authentifier} (connexion par e-mail et mot de passe). L'acteur abstrait \textbf{Utilisateur connecté}, dont héritent le \textbf{Demandeur}, le \textbf{Technicien} et l'\textbf{Administrateur}, factorise les actions communes : \textit{Rechercher des tickets} (recherche et filtrage), \textit{Commenter un ticket} (commentaires publics) et \textit{Gérer les pièces jointes} (ajout, téléchargement et suppression).
 
-L'Utilisateur peut s'inscrire, vérifier son e-mail, s'authentifier, créer un ticket, consulter ses tickets, suivre leur statut, rechercher/filtrer, commenter et gérer ses pièces jointes. Le Technicien intervient sur la prise en charge des tickets disponibles, le traitement des tickets qui lui sont assignés, la mise à jour des statuts, la rédaction de notes internes et la consultation en lecture seule des tickets de ses collègues. L'Administrateur supervise l'ensemble des tickets (affectation, changement de statut, clôture, réouverture), administre les utilisateurs et les catégories, et consulte les statistiques globales.
+Chaque rôle spécialisé complète ce socle selon ses responsabilités. Le Demandeur peut \textit{Créer un ticket} et \textit{Suivre ses tickets}. Le Technicien peut \textit{Consulter les tickets} (disponibles, assignés et ceux de ses collègues en lecture seule), \textit{Prendre en charge un ticket} (auto-assignation) et \textit{Traiter un ticket} (modification du statut, rédaction de notes internes, clôture et réouverture). L'Administrateur peut \textit{Superviser les tickets} (vue globale et réassignation), \textit{Gérer les utilisateurs} (rôles, activation et suppression), \textit{Gérer les catégories} et \textit{Consulter les statistiques}. Comme l'indique la note du diagramme, hormis l'inscription et l'authentification, chaque action exige un jeton JWT valide et un rôle autorisé (RBAC).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.72\textwidth]{usecase-diagram.png}
+    \includegraphics[width=0.8\textwidth]{usecase-diagram.png}
     \caption{Diagramme des cas d'utilisation du système de gestion des tickets}
     \label{fig:use_case_diagram}
 \end{figure}
@@ -90,7 +90,7 @@ Afin de compléter le diagramme précédent, nous détaillons ci-dessous les sc�
 \end{enumerate}
 \textbf{Postcondition :} Le ticket est enregistré en base de données et visible dans la file des tickets disponibles pour les techniciens.
 
-\subsection{Consulter un ticket}
+\subsection{Consulter les tickets}
 \label{subsec:consulterticket}
 \noindent\textbf{Acteur principal :} Utilisateur / Technicien / Administrateur\\
 \textbf{Objectif :} Permettre de consulter les informations détaillées, les commentaires et les pièces jointes d'un ticket.\\
@@ -122,7 +122,7 @@ Afin de compléter le diagramme précédent, nous détaillons ci-dessous les sc�
 \label{sec:matrice}
 Le tableau~\ref{tab:matricedesdroits} synthétise les habilitations fonctionnelles par profil, alignées sur les annotations de sécurité back-end (\texttt{@PreAuthorize}, \texttt{SecurityConfig}, \texttt{FileStorageService}, \texttt{CommentaireService}) et les contrôles des portails React.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Matrice des droits d'accès selon le rôle}
 \label{tab:matricedesdroits}
@@ -134,9 +134,9 @@ Le tableau~\ref{tab:matricedesdroits} synthétise les habilitations fonctionnell
 \hline
 S'inscrire et vérifier l'e-mail & Oui & -- & -- \\
 \hline
-Se connecter (compte actif et vérifié) & Oui & Oui & Oui \\
+Se connecter et consulter son profil (\nolinkurl{/me}) & Oui & Oui & Oui \\
 \hline
-Créer un ticket & Oui & -- (interface) & -- (interface) \\
+Créer un ticket & Oui & -- (UI seule)* & -- (UI seule)* \\
 \hline
 Consulter les tickets & Ses tickets (UI)* & Assignés, disponibles, collègues (lecture seule)* & Tous \\
 \hline
@@ -144,7 +144,7 @@ Assigner / Traiter un ticket & -- & Oui & Oui \\
 \hline
 Modifier le statut / Clôturer / Rouvrir & -- & Oui & Oui \\
 \hline
-Commentaire public (ticket non clôturé) & Oui (si non clôturé) & Oui (UI : tickets assignés)* & Tous (si non clôturé) \\
+Commentaire public (ticket non clôturé) & Oui (si non clôturé)* & Oui (UI : tickets assignés)* & Tous (si non clôturé) \\
 \hline
 Note interne (ticket non clôturé) & -- & Oui (UI : tickets assignés)* & Tous (si non clôturé) \\
 \hline
@@ -152,7 +152,7 @@ Ajouter / Télécharger une pièce jointe & Ses tickets & Tickets assignés ou \
 \hline
 Supprimer une pièce jointe & Ses propres fichiers & Ses propres fichiers & Tous \\
 \hline
-Gérer les utilisateurs & -- & -- & Oui \\
+Gérer les utilisateurs (édition, rôle, activation, \nolinkurl{DELETE}) & -- & -- & Oui** (selon \texttt{isSystemAdmin}) \\
 \hline
 Gérer les catégories & -- & -- & Oui \\
 \hline
@@ -163,7 +163,9 @@ Consulter le tableau de bord dédié & Oui & Oui & Oui \\
 \end{tabularx}
 \end{table}
 
-\noindent\textit{* Précision technique sur l'implémentation back-end :} au niveau du code actuel, les routes de lecture \nolinkurl{GET /api/tickets}, \nolinkurl{GET /api/tickets/search}, \nolinkurl{GET /api/tickets/{id}} et \nolinkurl{GET /api/tickets/user/{userId}} exigent une authentification JWT mais n'appliquent pas encore de vérification d'appartenance (\textit{ownership}) côté serveur ; de même, dans \texttt{CommentaireService}, la vérification restreignant les techniciens aux seuls tickets assignés est commentée dans le service Java et assurée côté interface via le mode lecture seule (\textit{Autres techniciens}). En revanche, \texttt{FileStorageService} et le filtrage des commentaires pour le rôle \texttt{USER} appliquent strictement le contrôle d'accès côté back-end. Le durcissement complet de ces endpoints figure dans les perspectives de sécurité (chapitres~5 et~6).
+\noindent\textit{* Précisions techniques sur l'implémentation back-end :} côté serveur, l'endpoint \nolinkurl{POST /api/tickets} ne restreint pas le rôle via \texttt{@PreAuthorize} : l'interdiction de créer un ticket pour les rôles \texttt{TECHNICIEN} et \texttt{ADMIN} est appliquée uniquement dans l'interface web (UI). De même, les routes de lecture \nolinkurl{GET /api/tickets}, \nolinkurl{GET /api/tickets/search}, \nolinkurl{GET /api/tickets/{id}} et \nolinkurl{GET /api/tickets/user/{userId}} exigent un jeton JWT sans appliquer encore de vérification d'appartenance côté serveur ; dans \texttt{CommentaireService}, la lecture vérifie l'appartenance pour \texttt{USER} et filtre les notes internes, tandis que la vérification restreignant les techniciens aux seuls tickets assignés est commentée en Java et assurée côté interface. En revanche, \texttt{FileStorageService} et les routes d'écriture sur les catégories et l'administration appliquent strictement le contrôle d'accès côté back-end.
+
+\noindent\textit{** Hiérarchie super administrateur (\texttt{isSystemAdmin}) :} si la consultation des utilisateurs (\nolinkurl{GET /api/users}) est ouverte à tout \texttt{ADMIN}, les opérations \nolinkurl{PUT /api/users/{id}} et \nolinkurl{DELETE /api/users/{id}} distinguent le super administrateur système des administrateurs ordinaires : seul un super administrateur peut promouvoir un utilisateur au rôle \texttt{ADMIN}, ou modifier, rétrograder, désactiver ou supprimer un autre \texttt{ADMIN} (refus HTTP 403 sinon). De plus, aucun administrateur ne peut modifier son propre rôle, désactiver ou supprimer son propre compte (HTTP 403), le compte super administrateur système ne peut jamais être rétrogradé, désactivé ni supprimé (HTTP 403), et toute opération retirant le dernier administrateur actif est rejetée avec un code HTTP 409 (\textit{Conflict}).
 
 \section{Conclusion}
 \label{sec:conclusion}
