@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam dpi 160
+skinparam defaultFontSize 16
+skinparam ParticipantPadding 8
+skinparam BoxPadding 5
+hide footbox
+skinparam maxMessageSize 200
+
+autonumber
+
+actor Utilisateur
+participant "React (Front-end)" as Front
+participant "AuthController /\nAuthService" as Back
+database PostgreSQL
+participant "EmailService\n(SMTP)" as Mail
+
+== 3. Renvoi de code (optionnel, anti-spam 60 s) ==
+
+Utilisateur -> Front : Demande un nouveau code
+Front -> Back : POST /api/auth/resend-verification (email)
+activate Back
+alt Délai < 60 secondes
+    Back -->> Front : 429 Too Many Requests (RateLimitException)
+else Délai >= 60 secondes
+    Back -> PostgreSQL : Met à jour hash, expiration et verificationLastSentAt
+    Back -> Mail : sendVerificationEmail(email, nouveauCode)
+    Back -->> Front : 200 OK (ResendVerificationResponseDTO)
+end
+deactivate Back
+
+
+== 4. Connexion ultérieure ==
+
+Utilisateur -> Front : Saisit e-mail et mot de passe
+Front -> Back : POST /api/auth/login (LoginRequest)
+activate Back
+Back -> PostgreSQL : Recherche User par e-mail
+Back -> Back : Vérifie BCrypt, emailVerified == true (403 sinon), actif == true (403 sinon)
+Back -> Back : Génère le jeton JWT HS512
+Back -->> Front : 200 OK (AuthResponse : token, role, id, nom, prenom)
+deactivate Back
+Front -> Front : Stocke token et redirige selon le rôle
+@enduml

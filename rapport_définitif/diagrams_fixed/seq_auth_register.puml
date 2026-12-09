@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam dpi 160
+skinparam defaultFontSize 16
+skinparam ParticipantPadding 8
+skinparam BoxPadding 5
+hide footbox
+skinparam maxMessageSize 200
+
+autonumber
+
+actor Utilisateur
+participant "React (Front-end)" as Front
+participant "AuthController /\nAuthService" as Back
+database PostgreSQL
+participant "EmailService\n(SMTP)" as Mail
+
+== 1. Inscription ==
+
+Utilisateur -> Front : Saisit nom, prénom, e-mail, téléphone, mot de passe
+Front -> Back : POST /api/auth/register (RegisterRequest)
+activate Back
+Back -> Back : Force rôle USER + BCrypt(password)\n+ génère OTP 6 chiffres (SecureRandom) + BCrypt(code)
+Back -> PostgreSQL : Enregistre User (emailVerified = false, actif = true)
+Back -> Mail : sendVerificationEmail(email, code)
+Mail -->> Utilisateur : Envoi de l'e-mail contenant le code OTP
+Back -->> Front : 201 Created (RegisterResponseDTO, emailVerified = false)
+deactivate Back
+
+
+== 2. Vérification de l'adresse e-mail (avec auto-connexion) ==
+
+Utilisateur -> Front : Saisit le code OTP à 6 chiffres
+Front -> Back : POST /api/auth/verify-email (email, code)
+activate Back
+Back -> PostgreSQL : Charge User et contrôle hash + expiration (10 min)
+Back -> PostgreSQL : Met à jour emailVerified = true, efface hash/expiration
+Back -> Back : Génère le jeton JWT HS512 (sub = email)
+Back -->> Front : 200 OK (VerifyEmailResponseDTO + token JWT)
+deactivate Back
+Front -> Front : Stocke token et profil dans localStorage
+
+@enduml

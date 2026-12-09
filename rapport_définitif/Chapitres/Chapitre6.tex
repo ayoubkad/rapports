@@ -1,22 +1,22 @@
-\chapter{Conclusion et perspectives}
+\chapter{Bilan et perspectives}
 \label{chap:conclusion}
 
 \section{Introduction}
 \label{sec:intro6}
-Ce dernier chapitre présente le bilan global du travail accompli durant le stage, évalue l'atteinte des objectifs fixés, synthétise les apports techniques et humains de l'expérience, et propose des perspectives concrètes d'évolution et de durcissement pour la plateforme Helpdesk.
+Ce dernier chapitre dresse le bilan du travail accompli durant le stage, évalue l'atteinte des objectifs fixés, synthétise les apports techniques et humains de l'expérience, et présente les perspectives d'évolution de la plateforme Helpdesk. La synthèse détaillée de l'architecture livrée et de la validation est reprise dans la conclusion générale.
 
 \section{Bilan du projet}
 \label{sec:bilan}
-Au cours de ce stage au sein d'Ahdigital Automation (AdoptAI), nous avons conçu et développé une plateforme web complète de gestion des demandes et incidents informatiques.
+Au cours de ce stage au sein d'Ahdigital Automation (AdoptAI), nous avons conçu et développé une plateforme web de gestion des demandes et incidents informatiques.
 
-La solution couvre l'ensemble du cycle de vie d'un ticket grâce à une architecture découplée associant un front-end React 19 / Vite 8 et un back-end Java 17 / Spring Boot 3.2.5 connecté à PostgreSQL sur Supabase. Les fonctionnalités essentielles ont été intégrées : inscription avec vérification d'e-mail par code OTP, authentification stateless par jeton JWT, gestion des rôles (\texttt{USER}, \texttt{TECHNICIEN}, \texttt{ADMIN}), catégories, priorités, commentaires publics et notes internes, gestion sécurisée des pièces jointes sur disque local, ainsi que tableaux de bord et graphiques de suivi.
+La solution couvre le cycle de vie d'un ticket par une architecture découplée (front-end React 19 / Vite 8, back-end Java 17 / Spring Boot 3.2.5, PostgreSQL sur Supabase) : vérification d'e-mail par code OTP, authentification \textit{stateless} par jeton JWT, rôles \texttt{USER}, \texttt{TECHNICIEN} et \texttt{ADMIN}, catégories, priorités, commentaires publics et notes internes, pièces jointes sur disque local, tableaux de bord et graphiques de suivi.
 
 \section{Objectifs atteints}
 \label{sec:objectifs-atteints}
 Les objectifs définis au lancement du projet ont été globalement atteints :
 \begin{itemize}
     \item Les demandeurs disposent d'un portail autonome pour soumettre, filtrer et suivre leurs tickets et leurs échanges.
-    \item Les techniciens bénéficient d'une file dédiée, de l'auto-assignation des tickets disponibles, d'un mode consultation seule sur les tickets des collègues et de notes internes.
+    \item Les techniciens bénéficient d'une file dédiée, de l'auto-assignation des tickets disponibles, d'un mode lecture seule sur les tickets des collègues et de notes internes.
     \item Les administrateurs supervisent les utilisateurs, les catégories, l'affectation des tickets et les indicateurs clés de performance.
     \item Le projet intègre une base de tests automatisés back-end totalisant 111 méthodes \texttt{@Test} actives (104 tests isolés Mockito/MockMvc exécutés avec succès, 7 tests d'intégration \texttt{@SpringBootTest} nécessitant la base de données), complétée par des suites d'API Postman / \texttt{.http}.
 \end{itemize}
@@ -25,10 +25,11 @@ Les objectifs définis au lancement du projet ont été globalement atteints :
 \label{sec:apports}
 Sur le plan technique, ce projet nous a permis de consolider nos compétences en conception d'API REST sécurisées avec Spring Boot, Spring Security et JWT, en développement d'interfaces modulaires React avec Tailwind CSS et Recharts, ainsi qu'en modélisation et migration relationnelle vers PostgreSQL / Supabase.
 
-Sur le plan organisationnel, la conduite du projet selon une démarche Agile itérative avec Git et GitHub (branches fonctionnelles, revues et fusions sur \texttt{develop} et \texttt{main}) a renforcé notre maîtrise du travail collaboratif en équipe d'ingénierie.
+Sur le plan organisationnel, la conduite du projet selon une démarche Agile itérative avec Git et GitHub (branches fonctionnelles, revues et fusions sur \texttt{develop} et \texttt{main}) a renforcé notre maîtrise du travail collaboratif en équipe.
 
 \section{Perspectives}
 \label{sec:perspectives}
+\enlargethispage{4\baselineskip}
 Afin de faire évoluer la plateforme vers une mise en production complète et industrielle, plusieurs axes prioritaires se dégagent des tests et de l'audit technique :
 \begin{enumerate}
     \item \textbf{Durcissement du contrôle d'accès par rôle et de la vérification d'appartenance :} extraire systématiquement l'utilisateur créateur depuis le \texttt{SecurityContext} sur \nolinkurl{POST /api/tickets}, ajouter des contrôles d'appartenance côté serveur sur les routes de lecture et d'écriture (\nolinkurl{GET/PUT /api/tickets/**}), vérifier le rôle \texttt{TECHNICIEN} cible lors de l'assignation, introduire une machine à états stricte sur les transitions de statut, réactiver la vérification technicien dans \texttt{CommentaireService}, retirer toute valeur de repli sensible dans \texttt{application.yaml} et \texttt{JwtUtils}, désactiver \texttt{show-sql} en production et affiner les codes HTTP dans \texttt{GlobalExceptionHandler}.
@@ -37,7 +38,3 @@ Afin de faire évoluer la plateforme vers une mise en production complète et in
     \item \textbf{Extension des tests automatisés et intégration continue :} compléter les suites actuelles par des tests sur les classes restantes (services \texttt{AdminMetricsService} et \texttt{EmailService}, contrôleurs \texttt{CategorieController}, \texttt{CommentaireController} et \texttt{AttachementController}, filtre \texttt{JwtAuthenticationFilter}) et mettre en place des tests front-end unitaires et bout-en-bout (Vitest / Playwright) automatisés via un pipeline CI/CD.
     \item \textbf{Nouvelles fonctionnalités métier :} intégration de notifications en temps réel (WebSocket / SSE), workflow de réinitialisation de mot de passe oublié et journal d'audit des actions administratives.
 \end{enumerate}
-
-\section{Conclusion}
-\label{sec:conclusion-chap6}
-Ce chapitre a dressé le bilan technique et organisationnel de la plateforme Helpdesk réalisée au cours du stage et dégagé les priorités d'évolution vers un déploiement industriel. La conclusion générale vient synthétiser l'ensemble des apports du projet.

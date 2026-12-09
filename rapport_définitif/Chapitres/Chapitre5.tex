@@ -20,18 +20,24 @@ La stratégie de vérification s'est articulée autour de trois axes complément
 \label{sec:tests-automatises}
 Le dépôt back-end (\nolinkurl{helpdesk-backend/src/test/}) intègre \textbf{11 classes de tests JUnit~5} totalisant \textbf{111 méthodes \texttt{@Test} actives (104 tests isolés Mockito/MockMvc exécutés avec succès, 7 tests d'intégration \texttt{@SpringBootTest} nécessitant la base de données)}. Le tableau~\ref{tab:tests-automatises} en présente l'inventaire vérifié (en excluant 4 anciens tests commentés dans les blocs \texttt{/* ... */} de \texttt{TicketServiceTest} et \texttt{TicketControllerTest}).
 
-\begin{table}[htbp]
-\centering
-\singlespacing
-\caption{Inventaire des suites de tests automatisés et collections d'API du projet}
-\label{tab:tests-automatises}
-\vspace{0.15cm}
+\begingroup
 \footnotesize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}X|}
+\singlespacing
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}X|}
+\caption{Inventaire des suites de tests automatisés et collections d'API du projet}
+\label{tab:tests-automatises}\\
 \hline
 \textbf{Suite / Artefact} & \textbf{Type / Framework} & \textbf{Tests} & \textbf{Périmètre couvert} \\
 \hline
+\endfirsthead
+\multicolumn{4}{@{}l}{\textit{Suite du tableau~\ref{tab:tests-automatises}}}\\
+\hline
+\textbf{Suite / Artefact} & \textbf{Type / Framework} & \textbf{Tests} & \textbf{Périmètre couvert} \\
+\hline
+\endhead
+\hline
+\endfoot
 \texttt{TicketServiceTest} & Unitaire (JUnit 5, Mockito) & 15 & Création ticket, pagination, filtrage par créateur, assignation, statuts, clôture, réouverture (+ 2 commentés) \\
 \hline
 \texttt{FileStorageServiceTest} & Unitaire + Sécurité (\texttt{@TempDir}) & 14 & Téléversement PDF/PNG, taille $\le 5$~Mo, extensions/MIME, contrôle par rôle, 4 tests \textit{Path Traversal}, lecture et suppression \\
@@ -58,14 +64,14 @@ Collection Postman & API REST (\nolinkurl{postman/Helpdesk_Authentication.postma
 \hline
 Suites HTTP IDE & Fichiers \texttt{.http} (\nolinkurl{auth-email-verification-test.http}, \nolinkurl{attachments-test.http}) & -- & Tests manuels scriptés sur l'authentification OTP et les téléversements, téléchargements et suppressions de pièces jointes \\
 \hline
-\end{tabularx}
-\end{table}
+\end{xltabular}
+\endgroup
 
 Côté front-end, le projet utilise l'analyseur statique \texttt{oxlint} (\texttt{npm run lint}) et la compilation Vite (\texttt{npm run build}). En revanche, aucun framework de tests automatisés côté client (Vitest, Jest ou Playwright) n'est encore configuré dans \texttt{package.json}. Côté serveur, plusieurs classes restent sans tests dédiés : les services de métriques (\texttt{AdminMetricsService}), des catégories (\texttt{CategorieService}) et d'envoi d'e-mails (\texttt{EmailService}), les contrôleurs d'administration (\texttt{AdminController}), des catégories (\texttt{CategorieController}), des pièces jointes (\texttt{AttachementController}) et des commentaires (\texttt{CommentaireController}), ainsi que le filtre \texttt{JwtAuthenticationFilter}, la classe \texttt{TicketSpecification} et \texttt{GlobalExceptionHandler}.
 
 \section{Tests fonctionnels manuels et validation des rôles}
 \label{sec:tests-fonctionnels}
-En complément des tests automatisés back-end, des scénarios manuels ont été exécutés sur l'application complète afin de vérifier le comportement de chaque profil (Utilisateur, Technicien, Administrateur) et les échanges entre React, Spring Boot et Supabase.
+En complément des tests automatisés back-end, des scénarios manuels ont été exécutés sur l'application complète afin de vérifier le comportement de chaque profil (Demandeur, Technicien, Administrateur) et les échanges entre React, Spring Boot et Supabase.
 
 \subsection{Cas de tests fonctionnels}
 \label{subsec:cas-tests}
@@ -108,19 +114,19 @@ T10 & Pièce jointe & Téléverser, prévisualiser et télécharger un fichier c
 
 \subsection{Tests d'authentification et cas d'erreur}
 \label{subsec:tests-auth}
-Les tests d'authentification ont permis de vérifier la redirection vers le portail correspondant au rôle après connexion (comme illustré par la figure~\ref{fig:ui-dashboard-user} au chapitre~4 pour un compte \texttt{USER}) ainsi que le rejet explicite des tentatives invalides (compte inconnu, mot de passe erroné, compte non vérifié ou compte désactivé), illustré par la figure~\ref{fig:test-login-invalid}.
+Les tests d'authentification ont permis de vérifier la redirection vers le portail correspondant au rôle après connexion (comme illustré par la figure~\ref{fig:ui-dashboard-user} au chapitre~\ref{chap:realisation} pour un compte \texttt{USER}) ainsi que le rejet explicite des tentatives invalides (compte inconnu, mot de passe erroné, compte non vérifié ou compte désactivé), illustré par la figure~\ref{fig:test-login-invalid}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.58\textwidth]{cnxinvalid.png}
-    \caption{Message d'erreur affiché lors d'une tentative de connexion avec un mot de passe erroné}
+    \includegraphics[width=0.70\textwidth]{cnxinvalid.png}
+    \caption[Erreur de connexion (mot de passe erroné)]{Message d'erreur affiché lors d'une tentative de connexion avec un mot de passe erroné}
     \label{fig:test-login-invalid}
 \end{figure}
 
 \FloatBarrier
 \subsection{Tests du cycle de vie des tickets}
 \label{subsec:tests-tickets}
-Les opérations principales du cycle de vie des tickets ont également été validées sur l'interface et résumées dans le tableau~\ref{tab:tests-workflow-tickets}.
+En complément des scénarios T05 à T08 du tableau~\ref{tab:cas-tests-fonctionnels}, la clôture, la réouverture et le blocage des commentaires sur un ticket clôturé ont également été validés sur l'interface (tableau~\ref{tab:tests-workflow-tickets}).
 
 \begin{table}[htbp]
 \centering

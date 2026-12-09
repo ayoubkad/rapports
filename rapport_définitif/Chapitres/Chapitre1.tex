@@ -43,7 +43,7 @@ La solution doit offrir à chaque acteur un espace dédié et ergonomique, tout 
 Pour atteindre cet objectif général, plusieurs objectifs spécifiques ont été définis :
 \begin{itemize}
     \item Mettre en place un système d'inscription avec vérification de l'adresse e-mail par code OTP (\textit{One-Time Password}, mot de passe à usage unique à 6 chiffres) et authentification sécurisée par JWT.
-    \item Gérer les différents rôles (Utilisateur, Technicien, Administrateur) et les droits associés.
+    \item Gérer les différents rôles (Demandeur, Technicien, Administrateur) et les droits associés.
     \item Permettre aux utilisateurs de créer, consulter et suivre leurs tickets.
     \item Permettre aux techniciens de prendre en charge les tickets disponibles, de traiter les tickets qui leur sont attribués et de consulter ceux des autres techniciens en mode lecture seule.
     \item Encadrer le cycle de vie des tickets à travers les statuts (\texttt{NOUVEAU}, \texttt{EN\_COURS}, \texttt{RESOLU}, \texttt{CLOTURE}), les priorités et les catégories.
@@ -58,9 +58,9 @@ Pour atteindre cet objectif général, plusieurs objectifs spécifiques ont ét�
 \label{sec:acteurs}
 La plateforme Helpdesk s'adresse à trois catégories d'utilisateurs. Chaque profil dispose d'un portail dédié et de droits adaptés à ses responsabilités.
 
-\subsection{Utilisateur (Demandeur)}
+\subsection{Utilisateur (demandeur)}
 \label{subsec:utilisateur}
-L'utilisateur est la personne qui rencontre un problème technique ou souhaite formuler une demande d'assistance. Il peut notamment :
+Le rôle \texttt{USER} correspond au demandeur : la personne qui rencontre un problème technique ou souhaite formuler une demande d'assistance. Dans la suite du rapport, ce profil est désigné par le terme \textbf{demandeur}. Il peut notamment :
 \begin{itemize}
     \item s'inscrire, vérifier son adresse e-mail via le code OTP reçu et se connecter ;
     \item créer un ticket en précisant le titre, la description, la catégorie et la priorité ;
@@ -87,7 +87,7 @@ L'administrateur assure la gestion globale et la supervision de la plateforme. I
 \begin{itemize}
     \item consulter le tableau de bord de supervision, les indicateurs clés (KPI) et les graphiques statistiques ;
     \item superviser l'ensemble des tickets, les réassigner à un technicien, modifier leur statut, les clôturer ou les rouvrir ;
-    \item gérer les comptes utilisateurs (consultation, recherche, modification des informations, changement de rôle, activation, désactivation ou suppression côté API selon les règles de protection super-administrateur) ;
+    \item gérer les comptes utilisateurs (consultation, recherche, modification des informations, changement de rôle, activation, désactivation ou suppression côté API selon les règles de protection super administrateur) ;
     \item gérer les catégories d'incidents (ajout et suppression) ;
     \item suivre la charge de travail et le taux de résolution de chaque technicien ;
     \item intervenir sur les commentaires (publics ou notes internes) et les pièces jointes de tout ticket.
@@ -110,8 +110,8 @@ Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpe
             thick,
             fill=primaryColor!6,
             rounded corners=4pt,
-            minimum width=4.8cm,
-            minimum height=1cm,
+            minimum width=9.6cm,
+            minimum height=0.95cm,
             align=center,
             font=\small\sffamily
         },
@@ -121,8 +121,8 @@ Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpe
             thick,
             fill=white,
             rounded corners=4pt,
-            minimum width=4.4cm,
-            minimum height=0.95cm,
+            minimum width=9.6cm,
+            minimum height=0.9cm,
             align=center,
             font=\small\sffamily
         },
@@ -137,32 +137,26 @@ Cette organisation itérative, illustrée par la figure~\ref{fig:cycle-developpe
             dashed,
             color=secondaryColor
         },
-        node distance=0.8cm
+        node distance=0.48cm
     ]
-        % Backlog initial
         \node (backlog) [box] {\textbf{Backlog Produit}\\[-1pt]\scriptsize Recueil et priorisation des besoins};
+        \node (plan) [phase, below=of backlog] {\textbf{1. Planification de l'itération}\\[-1pt]\scriptsize Découpage et répartition des tâches};
+        \node (conception) [phase, below=of plan] {\textbf{2. Conception}\\[-1pt]\scriptsize API, modèle et maquettes};
+        \node (dev) [phase, below=of conception] {\textbf{3. Développement}\\[-1pt]\scriptsize Branches Git dédiées};
+        \node (test) [phase, below=of dev] {\textbf{4. Tests \& Intégration}\\[-1pt]\scriptsize Fusion sur \texttt{develop} et vérifications};
+        \node (revue) [phase, below=of test] {\textbf{5. Revue d'itération}\\[-1pt]\scriptsize Démonstration et ajustements};
+        \node (release) [box, below=0.95cm of revue] {\textbf{Validation \& Livraison Finale}\\[-1pt]\scriptsize Synchronisation sur \texttt{main}};
 
-        % Boucle d'itération
-        \node (plan) [phase, below=0.9cm of backlog] {\textbf{1. Planification de l'itération}\\[-1pt]\scriptsize Découpage et répartition des tâches};
-        \node (conception) [phase, below left=0.8cm and -0.4cm of plan] {\textbf{2. Conception}\\[-1pt]\scriptsize API, modèle et maquettes};
-        \node (dev) [phase, below right=0.8cm and -0.4cm of plan] {\textbf{3. Développement}\\[-1pt]\scriptsize Branches Git dédiées};
-        \node (test) [phase, below=2.3cm of plan] {\textbf{4. Tests \& Intégration}\\[-1pt]\scriptsize Fusion sur \texttt{develop} et vérifications};
-        \node (revue) [phase, below=0.8cm of test] {\textbf{5. Revue d'itération}\\[-1pt]\scriptsize Démonstration et ajustements};
-
-        % Livraison finale
-        \node (release) [box, below=0.9cm of revue] {\textbf{Validation \& Livraison Finale}\\[-1pt]\scriptsize Synchronisation sur \texttt{main}};
-
-        % Flux principal
         \draw[arrow] (backlog) -- (plan);
-        \draw[arrow] (plan.west) -| (conception.north);
-        \draw[arrow] (conception.east) -- (dev.west);
-        \draw[arrow] (dev.south) |- (test.east);
+        \draw[arrow] (plan) -- (conception);
+        \draw[arrow] (conception) -- (dev);
+        \draw[arrow] (dev) -- (test);
         \draw[arrow] (test) -- (revue);
-        \draw[arrow] (revue) -- node[right, font=\scriptsize\sffamily] {Incrément validé} (release);
+        \draw[arrow] (revue) -- (release);
+        \node[anchor=west, font=\scriptsize\sffamily, align=left] at ($(revue.south)!0.5!(release.north)+(0.35,0)$) {Incrément validé};
 
-        % Boucle de rétroaction Agile
-        \draw[feedback] (revue.west) -- ++(-2.4cm,0) |- node[pos=0.25, left, align=center, font=\scriptsize\sffamily] {Itération suivante\\(rétroaction \&\\ajustements)} (plan.west);
-
+        \draw[feedback] (revue.west) -- ++(-1.15cm,0) |- (plan.west);
+        \node[anchor=east, align=center, font=\scriptsize\sffamily] at ($(plan.west)!0.5!(revue.west)+(-1.35cm,0)$) {Itération suivante\\(rétroaction \&\\ajustements)};
     \end{tikzpicture}
     \caption{Cycle de développement itératif (approche Agile) adopté pour le projet}
     \label{fig:cycle-developpement}
