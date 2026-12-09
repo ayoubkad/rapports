@@ -110,13 +110,14 @@ T10 & Pièce jointe & Téléverser, prévisualiser et télécharger un fichier c
 \label{subsec:tests-auth}
 Les tests d'authentification ont permis de vérifier la redirection vers le portail correspondant au rôle après connexion (comme illustré par la figure~\ref{fig:ui-dashboard-user} au chapitre~4 pour un compte \texttt{USER}) ainsi que le rejet explicite des tentatives invalides (compte inconnu, mot de passe erroné, compte non vérifié ou compte désactivé), illustré par la figure~\ref{fig:test-login-invalid}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.72\textwidth]{cnxinvalid.png}
+    \includegraphics[width=0.58\textwidth]{cnxinvalid.png}
     \caption{Message d'erreur affiché lors d'une tentative de connexion avec un mot de passe erroné}
     \label{fig:test-login-invalid}
 \end{figure}
 
+\FloatBarrier
 \subsection{Tests du cycle de vie des tickets}
 \label{subsec:tests-tickets}
 Les opérations principales du cycle de vie des tickets ont également été validées sur l'interface et résumées dans le tableau~\ref{tab:tests-workflow-tickets}.
